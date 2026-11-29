@@ -67,6 +67,7 @@ svg{display:block}
 
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);border-bottom:1px solid var(--line);backdrop-filter:saturate(180%) blur(12px)}
+#cardItems{scroll-margin-top:74px}
 .tb-in{max-width:1320px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
 .brand-mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(160deg,#1b4a73,#0b2036);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;box-shadow:0 1px 2px rgba(16,24,40,.28)}
@@ -691,7 +692,7 @@ body[data-paper="letter"] #pageRule{}
     <div>
       <div class="eyebrow">견적 작성</div>
       <h1 id="writeTitle">새 견적서</h1>
-      <p class="lede">원가를 넣으면 판매 단가와 마진이 자동으로 계산됩니다. 가입도 설치도 없이 지금 바로 시작하세요.</p>
+      <p class="lede">원가를 넣고 목표 마진을 정하면 판매 단가가 채워지고, 얼마까지 깎아도 되는지 바닥선이 함께 계산됩니다.</p>
       <div class="hero-cta">
         <button class="btn demo" type="button" id="btnDemoFill">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
@@ -3566,6 +3567,70 @@ function startupQuote() {
   if (sampleMode && sampleQuotes.length) return deep(sampleQuotes[0]);
   return null;
 }
+/* =========================================================
+   랜딩 위젯 금액 받기 (Lite)
+   nexoralabs.kr 히어로의 「이 금액으로 무료 견적서 만들기」는
+   ?cost=..&price=..#cardItems 로 들어온다. 그 금액을 첫 품목 줄에 넣는다.
+   - 숫자만·양수·한도 안의 값만 받는다(그 밖의 값은 무시).
+   - 이미 쓰던 견적은 덮어쓰지 않는다: 빈 줄이 있으면 그 줄, 없으면 새 줄.
+   (아래 IF 마커는 Pro·Kit 빌드에서 이 블록만 지우고 나머지를 그대로 두기 위해
+    줄 끝에 붙였다 — 유료 티어 출력이 한 바이트도 바뀌지 않는다.)
+   ========================================================= */
+function landingAmounts() {
+  var out = { cost: null, price: null };
+  var qs = String(window.location.search || "").replace(/^\?/, "");
+  if (!qs) return out;
+  var pairs = qs.split("&");
+  for (var i = 0; i < pairs.length; i++) {
+    var eq = pairs[i].indexOf("=");
+    var key = eq < 0 ? pairs[i] : pairs[i].slice(0, eq);
+    var val = eq < 0 ? "" : pairs[i].slice(eq + 1);
+    try { key = decodeURIComponent(key); val = decodeURIComponent(val.replace(/\+/g, " ")); } catch (e) { continue; }
+    if (key !== "cost" && key !== "price") continue;
+    if (!/^[0-9]{1,10}$/.test(val)) continue;          // 10억 초과·소수·문자는 받지 않는다
+    var n = parseInt(val, 10);
+    if (!isFinite(n) || n <= 0 || n > 1000000000) continue;
+    out[key] = n;
+  }
+  return out;
+}
+
+function applyLandingAmounts(q) {
+  var a = landingAmounts();
+  if (a.cost === null && a.price === null) return null;
+  if (!q || sampleMode) return null;
+  var items = q.items;
+  var idx = -1;
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    if (!(it.name || "").trim() && !num(it.cost) && !num(it.sell)) { idx = i; break; }
+  }
+  var added = false;
+  if (idx === -1) {
+    if (items.length >= MAX_ROWS) return null;         // 자리가 없으면 아무것도 건드리지 않는다
+    items.push(newItem());
+    idx = items.length - 1;
+    added = true;
+  }
+  var row = items[idx];
+  if (a.cost !== null) row.cost = a.cost;
+  if (a.price !== null) {
+    row.sell = a.price;
+    /* 받은 판매 단가가 그대로 남도록 자동 계산을 끈다(원가만 받았으면 그대로 둔다) */
+    q.autoMargin = false;
+    if (a.cost !== null) {
+      var m = (a.price - a.cost) / a.price * 100;
+      if (isFinite(m)) q.marginTarget = Math.round(Math.max(0, Math.min(90, m)) * 10) / 10;
+    }
+  }
+  var say = [];
+  if (a.cost !== null) say.push("원가 " + fmt(a.cost) + "원");
+  if (a.price !== null) say.push("판매 " + fmt(a.price) + "원");
+  return {
+    added: added,
+    message: "랜딩에서 넘어온 금액을 " + (added ? "새 품목 줄로 추가했습니다" : "첫 품목 줄에 넣었습니다") + " — " + say.join(" · ")
+  };
+}
 
 function boot() {
   loadAll();
@@ -3575,6 +3640,7 @@ function boot() {
   setValue("paperSize", settings.paper);
   var q = startupQuote();
   if (!q) q = newQuote();
+  var landing = applyLandingAmounts(q);
   loadQuote(q, {});
   bindEvents();
   if (IS_PRO) initPad();
@@ -3583,7 +3649,43 @@ function boot() {
   renderList();
   showView("write");
   if (!storageOK) toast("이 브라우저에서는 저장이 제한됩니다. 시크릿 모드인지 확인하세요.");
+  if (landing) {
+    /* 받은 금액을 임시저장에 남기고 주소의 금액 파라미터를 지운다.
+       (새로 고쳐도 같은 금액이 다시 들어와 품목 줄이 늘어나지 않게) */
+    dirty = true;
+    saveDraft();
+    cleanLandingQuery();
+    setTimeout(function () { toast(landing.message); }, 450);
+  }
+  if (landingWantsItems()) setTimeout(focusItemsCard, 120);
+  window.addEventListener("hashchange", function () {
+    if (window.location.hash === "#cardItems") focusItemsCard();
+  });
   window.__nexoraReady = true;
+}
+
+function cleanLandingQuery() {
+  if (!window.history || !window.history.replaceState) return;
+  try {
+    var hash = window.location.hash === "#cardItems" ? "#cardItems" : "";
+    window.history.replaceState(null, "", window.location.pathname + hash);
+  } catch (e) {}
+}
+
+/* 랜딩 CTA는 #cardItems(또는 ?start=calc)로 바로 품목·원가로 보낸다.
+   상단에 업체·고객 폼이 있어도 계산하러 온 사람이 그 폼을 지나지 않게. */
+function landingWantsItems() {
+  return window.location.hash === "#cardItems" || /[?&]start=calc(&|$)/.test(window.location.search);
+}
+
+function focusItemsCard() {
+  var el = $("cardItems");
+  if (!el) return;
+  if (el.scrollIntoView) {
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); }
+  }
+  var inp = el.querySelector("input.i-cost") || el.querySelector("input");
+  if (inp) { try { inp.focus({ preventScroll: true }); } catch (e2) {} }
 }
 
 window.__nexora = {
@@ -3632,24 +3734,6 @@ else boot();
       } catch (e1) {}
     }
   } catch (e2) {}
-})();
-</script>
-<style>#cardItems{scroll-margin-top:82px}</style>
-<script>
-/* 랜딩 CTA("내 견적 무료로 계산해보기") 동선: 업체 정보 폼을 지나 품목·원가로 바로 */
-(function(){
-  function startCalc(){
-    var want = location.hash === "#cardItems" || /[?&]start=calc\b/.test(location.search);
-    if (!want) return;
-    var el = document.getElementById("cardItems");
-    if (!el) return;
-    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); }
-    var inp = el.querySelector("input.i-cost") || el.querySelector("input");
-    if (inp) { try { inp.focus({ preventScroll: true }); } catch (e2) {} }
-  }
-  window.addEventListener("hashchange", function(){ if (location.hash === "#cardItems") startCalc(); });
-  if (document.readyState === "complete") setTimeout(startCalc, 80);
-  else window.addEventListener("load", function(){ setTimeout(startCalc, 80); });
 })();
 </script>
 </body>

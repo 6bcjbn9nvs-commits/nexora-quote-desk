@@ -1415,6 +1415,20 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   };
   var nf = new Intl.NumberFormat("en-US");
 
+  /* 「이 금액으로 무료 견적서 만들기」는 지금 슬라이더의 원가·판매 단가를
+     lite-ko / lite-en 으로 그대로 넘긴다(?cost=..&price=..#cardItems). */
+  var ctas = calcEl.querySelectorAll(".calc-cta");
+  var ctaBase = [];
+  for (var ci = 0; ci < ctas.length; ci++) {
+    var href = ctas[ci].getAttribute("href") || "";
+    ctaBase.push(href.split("?")[0].split("#")[0]);
+  }
+  function syncCta() {
+    var cost = Math.round(Number(c.value) || 0), price = Math.round(Number(p.value) || 0);
+    var tail = "?cost=" + cost + "&price=" + price + "#cardItems";
+    for (var i = 0; i < ctas.length; i++) ctas[i].setAttribute("href", ctaBase[i] + tail);
+  }
+
   function isEn(){ return document.body.getAttribute("data-lang") === "en"; }
   function unit(){ return isEn() ? " KRW" : "원"; }
 
@@ -1440,6 +1454,7 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
     o.totalRow.classList.toggle("is-loss", loss);
     c.setAttribute("aria-valuetext", nf.format(cost) + unit());
     p.setAttribute("aria-valuetext", nf.format(price) + unit());
+    syncCta();
   }
 
   c.addEventListener("input", update);

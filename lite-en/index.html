@@ -63,6 +63,8 @@
   .ico{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
   /* ---------- top bar ---------- */
+  /* keeps the card heading below the sticky bar when the site links to #cardItems */
+  #cardItems{scroll-margin-top:80px}
   .topbar{position:sticky; top:0; z-index:30; background:rgba(255,255,255,.86); border-bottom:1px solid var(--line); backdrop-filter:saturate(180%) blur(12px)}
   .tb-in{max-width:1240px; margin:0 auto; padding:11px 24px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
   .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.03em; color:var(--ink)}
@@ -1147,7 +1149,9 @@
       tr.querySelector(".i-qty").value = data.qty === undefined ? 1 : data.qty;
       tr.querySelector(".i-unit").value = data.unit || "ea";
       tr.querySelector(".i-cost").value = data.cost === undefined || data.cost === 0 ? "" : data.cost;
-      tr.querySelector(".i-sell").value = data.sell === undefined ? "" : data.sell;
+      /* 파일·임시저장은 판매 단가를 price 로, 행을 만들 때는 sell 로 넘는다 — 둘 다 받는다 */
+      var sellValue = data.sell === undefined ? data.price : data.sell;
+      tr.querySelector(".i-sell").value = sellValue === undefined || sellValue === 0 ? "" : sellValue;
       tr.querySelector(".i-tax").checked = data.taxable !== false;
     } else {
       tr.querySelector(".i-unit").value = "ea";
@@ -2127,6 +2131,9 @@
     paintDraftHint();
     paintLight(lastTotalsLite);
     bindV2();
+    applyLandingAmounts();
+    focusLandingSection();
+    window.addEventListener("hashchange", function () { focusLandingSection(); });
   }
 
   var lastTotalsLite = null;
@@ -2197,6 +2204,91 @@
     });
   }
 
+  /* ---------- amounts handed over from the site hero widget ----------
+     nexoralabs.kr's 「Start a free estimate with this total」 opens this page as
+     ?cost=..&price=..#cardItems. Put those two numbers on the first line.
+     Only plain positive integers are accepted; a quote already in progress is
+     never overwritten — an empty line is used, otherwise a new line is added. */
+  function landingAmounts() {
+    var out = { cost: null, price: null };
+    var qs = String(window.location.search || "").replace(/^\?/, "");
+    if (!qs) return out;
+    var pairs = qs.split("&");
+    for (var i = 0; i < pairs.length; i++) {
+      var eq = pairs[i].indexOf("=");
+      var key = eq < 0 ? pairs[i] : pairs[i].slice(0, eq);
+      var val = eq < 0 ? "" : pairs[i].slice(eq + 1);
+      try { key = decodeURIComponent(key); val = decodeURIComponent(val.replace(/\+/g, " ")); } catch (e) { continue; }
+      if (key !== "cost" && key !== "price") continue;
+      if (!/^[0-9]{1,10}$/.test(val)) continue;
+      var n = parseInt(val, 10);
+      if (!isFinite(n) || n <= 0 || n > 1000000000) continue;
+      out[key] = n;
+    }
+    return out;
+  }
+
+  function cleanLandingQuery() {
+    if (!window.history || !window.history.replaceState) return;
+    try {
+      var hash = window.location.hash === "#cardItems" ? "#cardItems" : "";
+      window.history.replaceState(null, "", window.location.pathname + hash);
+    } catch (e) { /* ignore */ }
+  }
+
+  function focusLandingSection() {
+    if (!(window.location.hash === "#cardItems" || /[?&]start=calc(&|$)/.test(window.location.search))) return;
+    var el = $("cardItems");
+    if (!el) return;
+    setTimeout(function () {
+      if (el.scrollIntoView) {
+        try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); }
+      }
+      var inp = el.querySelector("input.i-cost") || el.querySelector("input");
+      if (inp) { try { inp.focus({ preventScroll: true }); } catch (e2) {} }
+    }, 120);
+  }
+
+  function applyLandingAmounts() {
+    var a = landingAmounts();
+    if (a.cost === null && a.price === null) return;
+    if (sampleActive) return;
+    var e = captureEstimate();
+    var items = e.items || [];
+    var idx = -1;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!(it.desc || "").trim() && !toNumber(it.cost) && !toNumber(it.price)) { idx = i; break; }
+    }
+    var added = false;
+    if (idx === -1) {
+      if (items.length >= MAX_ROWS) return;
+      items.push({ desc: "", cat: "mat", qty: 1, unit: "ea", cost: 0, price: 0, taxable: true });
+      idx = items.length - 1;
+      added = true;
+    }
+    if (a.cost !== null) items[idx].cost = a.cost;
+    if (a.price !== null) {
+      items[idx].price = a.price;
+      /* keep the price that came in: typing it would be blocked by “set from margin” */
+      e.autoMargin = false;
+      if (a.cost !== null) {
+        var m = (a.price - a.cost) / a.price * 100;
+        if (isFinite(m)) e.marginRate = Math.round(Math.max(0, Math.min(90, m)) * 10) / 10;
+      }
+    }
+    e.items = items;
+    applyEstimate(e);
+    saveDraft(true);
+    cleanLandingQuery();
+    var say = [];
+    if (a.cost !== null) say.push("cost " + money(toCents(a.cost)));
+    if (a.price !== null) say.push("price " + money(toCents(a.price)));
+    setTimeout(function () {
+      toast("Amounts from the site went into " + (added ? "a new line" : "the first line") + " — " + say.join(" · ") + ".");
+    }, 450);
+  }
+
   window.NexoraLite = {
     version: APP_VERSION,
     capture: captureEstimate,
@@ -2232,24 +2324,6 @@
       } catch (e1) {}
     }
   } catch (e2) {}
-})();
-</script>
-<style>#cardItems{scroll-margin-top:86px}</style>
-<script>
-/* Landing CTA ("Try my numbers — free"): skip the business form, land on the cost inputs */
-(function(){
-  function startCalc(){
-    var want = location.hash === "#cardItems" || /[?&]start=calc\b/.test(location.search);
-    if (!want) return;
-    var el = document.getElementById("cardItems");
-    if (!el) return;
-    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); }
-    var inp = el.querySelector("input.i-cost") || el.querySelector("input");
-    if (inp) { try { inp.focus({ preventScroll: true }); } catch (e2) {} }
-  }
-  window.addEventListener("hashchange", function(){ if (location.hash === "#cardItems") startCalc(); });
-  if (document.readyState === "complete") setTimeout(startCalc, 80);
-  else window.addEventListener("load", function(){ setTimeout(startCalc, 80); });
 })();
 </script>
 </body>
