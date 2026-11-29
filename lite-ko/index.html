@@ -3628,6 +3628,7 @@ function applyLandingAmounts(q) {
   if (a.price !== null) say.push("판매 " + fmt(a.price) + "원");
   return {
     added: added,
+    index: idx,
     message: "랜딩에서 넘어온 금액을 " + (added ? "새 품목 줄로 추가했습니다" : "첫 품목 줄에 넣었습니다") + " — " + say.join(" · ")
   };
 }
@@ -3657,9 +3658,9 @@ function boot() {
     cleanLandingQuery();
     setTimeout(function () { toast(landing.message); }, 450);
   }
-  if (landingWantsItems()) setTimeout(focusItemsCard, 120);
+  if (landingWantsItems()) setTimeout(function () { focusItemsCard(landing ? landing.index : -1); }, 120);
   window.addEventListener("hashchange", function () {
-    if (window.location.hash === "#cardItems") focusItemsCard();
+    if (window.location.hash === "#cardItems") focusItemsCard(-1);
   });
   window.__nexoraReady = true;
 }
@@ -3678,13 +3679,16 @@ function landingWantsItems() {
   return window.location.hash === "#cardItems" || /[?&]start=calc(&|$)/.test(window.location.search);
 }
 
-function focusItemsCard() {
+function focusItemsCard(rowIndex) {
   var el = $("cardItems");
   if (!el) return;
   if (el.scrollIntoView) {
     try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); }
   }
-  var inp = el.querySelector("input.i-cost") || el.querySelector("input");
+  /* 금액이 들어간 줄: 첫 줄이면 원가 칸에 커서(이어서 고치기).
+     이미 쓰던 견적에 새 줄로 넣었으면 그 줄의 품목명에 커서 — 남의 금액을 덮어쓰지 않게. */
+  var tr = (rowIndex === undefined || rowIndex < 0) ? $("itemRows").children[0] : $("itemRows").children[rowIndex];
+  var inp = tr ? (tr.querySelector(rowIndex > 0 ? "input.i-name" : "input.i-cost") || tr.querySelector("input")) : null;
   if (inp) { try { inp.focus({ preventScroll: true }); } catch (e2) {} }
 }
 

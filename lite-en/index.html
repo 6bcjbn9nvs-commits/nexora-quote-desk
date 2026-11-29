@@ -2244,10 +2244,17 @@
       if (el.scrollIntoView) {
         try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); }
       }
-      var inp = el.querySelector("input.i-cost") || el.querySelector("input");
+      /* a filled first line: the cursor goes in its cost; a line added under an
+         estimate already in use: the cursor goes in its description, so nothing
+         already typed gets overwritten */
+      var rowIndex = landingRow && landingRow.added ? landingRow.index : 0;
+      var tr = el.querySelectorAll(".item-row")[rowIndex];
+      var inp = tr ? (tr.querySelector(rowIndex > 0 ? ".i-name" : ".i-cost") || tr.querySelector("input")) : null;
       if (inp) { try { inp.focus({ preventScroll: true }); } catch (e2) {} }
     }, 120);
   }
+
+  var landingRow = null;
 
   function applyLandingAmounts() {
     var a = landingAmounts();
@@ -2279,6 +2286,7 @@
     }
     e.items = items;
     applyEstimate(e);
+    landingRow = { added: added, index: idx };
     saveDraft(true);
     cleanLandingQuery();
     var say = [];
