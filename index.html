@@ -5,11 +5,11 @@
 <script>window.__nxErr=[];window.addEventListener("error",function(e){window.__nxErr.push(String((e&&e.message)||e));});window.addEventListener("unhandledrejection",function(e){window.__nxErr.push("promise:"+String(e&&e.reason));});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>무료 인테리어 견적 프로그램 · 원가·마진 자동 계산기 | Nexora Quote Desk</title>
-<meta name="description" content="설치도 회원가입도 없이 링크 하나로 여는 인테리어·시공 견적 프로그램. 품목별 원가와 판매가, 목표 마진과 부가세를 한 화면에서 계산하고 견적서로 인쇄합니다. 무료 Lite는 바로, Business Kit은 구매 후 받은 액세스 코드로 엽니다.">
+<meta name="description" content="인테리어·창호·시공 업체를 위한 견적 프로그램. 원가·판매가·마진 계산부터 고객용 견적서 PDF까지, 설치·회원가입 없이 무료로 시작하세요.">
 <meta name="keywords" content="인테리어 견적 프로그램, 견적 계산기, 시공 견적서, 인테리어 마진 계산, 원가 계산기, 무료 견적 프로그램">
 <meta name="author" content="Nexora Labs">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#F7F8FA">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="naver-site-verification" content="ff5208e94c9151b25291d694fd2df793a9348379" />
 <link rel="canonical" href="https://nexoralabs.kr/">
@@ -21,7 +21,7 @@
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:site_name" content="Nexora Quote Desk">
 <meta property="og:title" content="무료 인테리어 견적 프로그램 · 원가·마진 자동 계산기 | Nexora Quote Desk">
-<meta property="og:description" content="원가와 목표 마진을 넣으면 판매 단가와 할인 바닥선이 계산되고, A4 견적서로 인쇄·PDF 저장까지. 설치 없이 브라우저에서 바로, 무료 Lite.">
+<meta property="og:description" content="인테리어·창호·시공 업체를 위한 견적 프로그램. 원가·판매가·마진 계산부터 고객용 견적서 PDF까지, 설치·회원가입 없이 무료로 시작하세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nexoralabs.kr/">
 <meta property="og:locale" content="ko_KR">
@@ -197,6 +197,7 @@ body[data-lang="en"] .ko{display:none !important}
 .hero h1 .hl{color:#34D399}
 .hero .lede{margin-top:18px;font-size:16.5px;line-height:1.72;color:#C0CBD9;max-width:540px;word-break:keep-all}
 .hero .lede b{color:#F8FAFC;font-weight:750}
+.hero .lede.sub{margin-top:7px;font-size:15px;color:#A9B6C7}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;color:#D6DFEA;
@@ -652,6 +653,173 @@ footer{background:#080E18;color:#93A1B4;padding:40px 0 46px;margin-top:16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
 @media print{.hd,.hero .glow,.hero .grid{display:none}}
+
+/* =========================================================================
+   theme v3 (2026-11-29) — 라이트·편안 톤
+   · 숨고·크몽처럼 흰 바탕 + 소프트 그레이 섹션 + 차분한 틸 포인트.
+   · 모든 색은 hex 고정. 다크모드에서도 색이 바뀌지 않는다(color-scheme:light).
+   ========================================================================= */
+:root{
+  color-scheme:light;
+  --ink:#1B2530; --text:#3C4757; --muted:#5D6876; --faint:#7A8695;
+  --line:#E6E9EE; --line2:#D9E0E8;
+  --bg:#FFFFFF; --bg2:#F7F8FA; --card:#FFFFFF;
+  --teal:#0B7F72; --teal2:#0A6A5F;
+  --mint:#0B7F72; --mint-deep:#0B7F72; --mint-soft:#E9F7F4; --mint-line:#BFE3DA;
+  --accent:#0B7F72; --accent2:#0A6A5F; --accent-soft:#E9F7F4; --accent-line:#BFE3DA;
+  --sh1:0 1px 2px rgba(24,39,58,.05),0 1px 3px rgba(24,39,58,.04);
+  --sh2:0 16px 40px -26px rgba(24,39,58,.28);
+  --sh3:0 26px 54px -30px rgba(24,39,58,.30);
+}
+@supports (color-scheme: only light){:root{color-scheme:only light}}
+body{background:#FFFFFF;color:#3C4757}
+::selection{background:#CDEFE7;color:#0B3B34}
+:focus-visible{outline:2px solid #0B7F72;outline-offset:3px}
+
+/* header */
+.hd{background:#FFFFFF;border-bottom:1px solid #E6E9EE}
+.mark{background:#0B7F72;color:#FFFFFF}
+.btag{background:#E9F7F4;color:#0B6157;border:1px solid #BFE3DA}
+.hd-nav a{color:#4A5563}
+.hd-nav a:hover{background:#F2F5F8;color:#1B2530}
+.hd-cta{background:#0B7F72;color:#FFFFFF}
+.hd-cta:hover{background:#0A6A5F}
+.langbtn{border-color:#D9E0E8;background:#FFFFFF;color:#1B2530}
+.langbtn:hover{border-color:#BCC6D2;background:#F7F8FA}
+
+/* buttons */
+.btn{border-color:#D9E0E8;background:#FFFFFF;color:#1B2530}
+.btn:hover{background:#F5F7FA;border-color:#BCC6D2}
+.btn.mint{background:#0B7F72;border-color:#0A6F63;color:#FFFFFF;
+  box-shadow:0 10px 20px -14px rgba(11,127,114,.55)}
+.btn.mint:hover{background:#0A6A5F;border-color:#0A6A5F}
+.btn.dark{background:#1B2530;border-color:#1B2530;color:#FFFFFF}
+.btn.dark:hover{background:#2A3745;border-color:#2A3745}
+.btn.onDark{background:#FFFFFF;border-color:#D2DAE3;color:#1B2530}
+.btn.onDark:hover{background:#F3F6F8;border-color:#BCC6D2}
+
+/* hero — 흰 바탕 + 은은한 민트 글로우 */
+.hero{color:#3C4757;background:linear-gradient(180deg,#F6FAF9 0%,#FFFFFF 62%,#FCFDFD 100%);
+  border-bottom:1px solid #EDF1F3}
+.hero .grid{background-image:linear-gradient(rgba(27,37,48,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(27,37,48,.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(760px 440px at 24% 0%,#000 0%,transparent 78%);
+          mask-image:radial-gradient(760px 440px at 24% 0%,#000 0%,transparent 78%)}
+.hero .glow{background:radial-gradient(closest-side,rgba(11,127,114,.10),rgba(11,127,114,0) 72%)}
+.hero .eyebrow{color:#0B7F72}
+.hero h1{color:#1B2530}
+.hero h1 .hl{color:#0B7F72}
+.hero .lede{color:#3C4757}
+.hero .lede b{color:#1B2530}
+.hero .lede.sub{color:#5D6876}
+.chip{color:#33404F;background:#FFFFFF;border:1px solid #DFE6ED}
+.chip svg{stroke:#0B7F72}
+.hero-note{color:#5D6876}
+.hero-note a{color:#0B7F72;border-bottom:1px solid #BFE3DA}
+.hero-note a:hover{color:#0A6A5F}
+
+/* hero flow + trades (숨고·크몽식 한눈 정보) */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:16px;font-size:12.5px;font-weight:650;color:#5D6876}
+.flow span{display:inline-flex;align-items:center;gap:6px}
+.flow b{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;
+  background:#E9F7F4;color:#0B6157;font-size:10px;font-weight:800;letter-spacing:0}
+.flow i{font-style:normal;color:#B4BFCA}
+.trades{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:18px;padding-top:16px;border-top:1px solid #EBEFF3}
+.trades-lbl{font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#7A8695;margin-right:2px}
+.trade{font-size:11.5px;font-weight:700;color:#41505F;background:#F4F7F9;border:1px solid #E6EAEF;
+  border-radius:99px;padding:3px 9px}
+.mock{border:1px solid #E1E7EE;box-shadow:0 22px 48px -30px rgba(24,39,58,.34)}
+.mock-total{background:#0B7F72}
+.mock-total > span{color:#D3EFE9}
+.mock-total > b{color:#FFFFFF}
+.mock-tag.ok{background:#ECF8F4;color:#0B6157;border-color:#C7E7DD}
+
+/* sections */
+.sec.tint{background:#F7F8FA;border-top:1px solid #EDF0F4;border-bottom:1px solid #EDF0F4}
+.sec.tint2{background:#F3F6FA;border-top:1px solid #EDF0F4;border-bottom:1px solid #EDF0F4}
+.shot{box-shadow:var(--sh2)}
+@media (min-width:901px){.shot .img-wrap{height:360px}}
+
+/* bento */
+.bt.a{background:linear-gradient(160deg,#F4FBF8,#EAF6F2 74%);border-color:#CDE8E1;color:#3C4757}
+.bt.a .bt-k{color:#0B7F72}
+.bt.a h3{color:#1B2530}
+.bt.a p{color:#3C4757}
+.bt.a p b{color:#1B2530}
+.bt.a .mini-row{background:#FFFFFF;border-color:#D9ECE6;color:#3C4757}
+.bt.a .mini-row b{color:#1B2530}
+.bt.a .mini-row.sum{background:#0B7F72;border-color:#0B7F72;color:#D3EFE9}
+.bt.a .mini-row.sum b{color:#FFFFFF}
+.bt.a .mini-arrow{color:#0B7F72}
+.bt.a .mini-arrow::after{background:#CBE5DE}
+.mini-row.sum{background:#0B7F72;border-color:#0B7F72;color:#D3EFE9}
+.mini-row.sum b{color:#FFFFFF}
+.gauge b{background:#0B7F72}
+.sample-tag{color:#65717F;background:#F2F5F8;border-color:#E3E8EE}
+
+/* pricing — Kit 카드도 라이트 민트 톤 */
+.pcard.kit{background:linear-gradient(170deg,#F5FBF9,#E9F6F2 78%);border-color:#C9E6DE;color:#3C4757;box-shadow:var(--sh2)}
+.pcard.kit .pcard-tag{background:#DAF2EB;color:#0B6157;border-color:#B7DFD4}
+.pcard.kit h3{color:#1B2530}
+.pcard.kit .price .num{color:#0B7F72}
+.pcard.kit .price .num small{color:#3F6B63}
+.pcard.kit .price .sub{color:#5C7671}
+.pcard.kit .desc{color:#3C4757}
+.pcard.kit .feats li{color:#33404F}
+.pcard.kit .feats svg{stroke:#0B7F72}
+.pcard.kit .pcard-note{color:#5C7671}
+.pcard.kit .pcard-note a{color:#0B7F72}
+.cmp-table thead th.kit{color:#0B4A42;background:#E1F4EF;border-bottom-color:#BFE3DA}
+.cmp-table td.kit{background:#F4FBF8;color:#17423C}
+
+/* roi */
+.roi-out{background:linear-gradient(170deg,#F4FAF8,#E8F5F1 82%);border:1px solid #D2E9E3;color:#3C4757}
+.roi-out .k{color:#5C7671}
+.roi-out .v{color:#1B2530}
+.roi-out .v small{color:#0B7F72}
+.roi-out .cell{border-top:1px dashed #CBE1DB}
+.roi-out .cell:last-child .v{color:#0B7F72}
+
+/* code band */
+.code-band{background:#F6F8FA;border:1px solid #E4E9EF;color:#3C4757;box-shadow:var(--sh1)}
+.code-band::after{background:radial-gradient(closest-side,rgba(11,127,114,.10),rgba(11,127,114,0) 72%)}
+.code-band .eyebrow{color:#0B7F72}
+.code-band h2{color:#1B2530}
+.code-band p{color:#3C4757}
+.code-box{background:#FFFFFF;border-color:#E1E7EE}
+.code-box .lbl{color:#64707E}
+.code-sample{color:#0B6157;background:#F1FAF7;border:1px dashed #BFE3DA}
+.code-hint{color:#3C4757}
+.code-list li{color:#3C4757}
+.code-list b{color:#1B2530}
+.code-foot{color:#64707E}
+.code-band a.mail{color:#0B7F72;border-bottom:1px solid #BFE3DA}
+
+/* custom build */
+.cust-act{background:#F4FAF8;border:1px solid #D5EAE4;color:#3C4757}
+.cust-act .lbl{color:#0B7F72}
+.cust-act p{color:#3C4757}
+.cust-act .small{color:#5C7671}
+
+/* small marks */
+.step-n{background:#E9F7F4;color:#0B6157}
+.help-list .k{background:#E9F7F4;color:#0B6157}
+.checklist .k{background:#0B7F72;color:#FFFFFF}
+.mig{border-left:3px solid #0B7F72}
+
+/* footer */
+footer{background:#F7F8FA;color:#5C6673;border-top:1px solid #E6E9EE}
+.f-brand{color:#1B2530}
+.f-brand .mark{background:#0B7F72;color:#FFFFFF}
+.f-links a:hover{color:#1B2530}
+
+@media (max-width:560px){
+  .flow{font-size:11.5px;gap:6px;margin-top:13px}
+  .trades{margin-top:14px;padding-top:12px;gap:5px}
+  .trade{font-size:11px;padding:2px 8px}
+  .trades-lbl{font-size:11px;width:100%;margin-bottom:2px}
+}
 </style>
 </head>
 <body data-lang="ko">
@@ -695,23 +863,40 @@ footer{background:#080E18;color:#93A1B4;padding:40px 0 46px;margin-top:16px}
     <div class="glow" aria-hidden="true"></div>
     <div class="hero-in">
       <div>
-        <div class="eyebrow"><span class="dot"></span><span class="ko">NEXORA LABS · 인테리어·시공 견적 도구</span><span class="en">NEXORA LABS · INTERIOR ESTIMATING</span></div>
-        <h1 class="ko">인테리어·시공 견적,<br><span class="hl">원가 계산부터 견적서까지</span></h1>
-        <h1 class="en">From job costs to<br><span class="hl">client-ready estimates</span></h1>
-        <p class="lede ko">품목별 원가와 목표 마진을 넣으면 <b>판매 단가와 얼마까지 깎아도 남는지</b>가 함께 계산되고, 부가세를 더해 A4 견적서로 인쇄·PDF 저장까지 이어집니다.</p>
-        <p class="lede en">Enter your line-item costs and target margin — the selling price and the lowest price you can discount to are worked out together, VAT included, ready to print as a one-page estimate or save as PDF.</p>
+        <div class="eyebrow"><span class="dot"></span><span class="ko">인테리어·시공 견적 프로그램</span><span class="en">Estimate software for contractors</span></div>
+        <h1 class="ko">원가 하나로 시작하는<br><span class="hl">마진 계산부터 견적서까지.</span></h1>
+        <h1 class="en">Start with one cost.<br><span class="hl">From margins to client-ready estimates.</span></h1>
+        <p class="lede ko">내가 쓰는 품목의 원가를 넣고 <b>판매가와 예상 마진</b>을 확인해 보세요.</p>
+        <p class="lede sub ko">마음에 들면 고객용 견적서까지. 가입 없이 무료로 시작하세요.</p>
+        <p class="lede en">Try a real item cost and see its <b>selling price and estimated margin</b>.</p>
+        <p class="lede sub en">Like what you see? Create a client-ready estimate. Free, with no signup.</p>
 
         <div class="cta">
-          <a class="btn mint lg ko" href="lite-ko/">무료 Lite 바로 시작</a>
-          <a class="btn mint lg en" href="lite-en/">Start free Lite</a>
-          <a class="btn onDark lg ko" href="#apps">Business Kit 39,000원 · 화면 먼저 보기</a>
-          <a class="btn onDark lg en" href="#apps">Business Kit · $27 · see it first</a>
+          <a class="btn mint lg ko" href="lite-ko/#cardItems">내 견적 무료로 계산해보기</a>
+          <a class="btn mint lg en" href="lite-en/#cardItems">Try my numbers — free</a>
+          <a class="btn onDark lg ko" href="#apps">Kit 39,000원 · 화면 먼저 보기</a>
+          <a class="btn onDark lg en" href="#apps">Preview the Business Kit — $27</a>
         </div>
 
         <div class="chips">
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">설치·회원가입 없음</span><span class="en">Nothing to install</span></span>
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">견적은 내 브라우저에 저장</span><span class="en">Saved in your browser</span></span>
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">아이폰 · 아이패드 · PC</span><span class="en">iPhone · iPad · desktop</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">설치 없음</span><span class="en">Nothing to install</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">회원가입 없음</span><span class="en">No signup</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">내 브라우저에 저장</span><span class="en">Saved in your browser</span></span>
+        </div>
+
+        <div class="flow">
+          <span><b>1</b><span class="ko">품목·원가 입력</span><span class="en">Enter your costs</span></span>
+          <i>→</i>
+          <span><b>2</b><span class="ko">판매가·마진 확인</span><span class="en">See price and margin</span></span>
+          <i>→</i>
+          <span><b>3</b><span class="ko">견적서 인쇄 · PDF</span><span class="en">Print or save PDF</span></span>
+        </div>
+
+        <div class="trades">
+          <span class="trades-lbl ko">이런 현장에 씁니다</span>
+          <span class="trades-lbl en">Built for jobs like</span>
+          <span class="trade ko">창호 교체</span><span class="trade ko">도배·도장</span><span class="trade ko">바닥·장판</span><span class="trade ko">철거·운반</span><span class="trade ko">부분 인테리어</span>
+          <span class="trade en">Window replacement</span><span class="trade en">Wallpaper &amp; paint</span><span class="trade en">Flooring</span><span class="trade en">Demolition &amp; haul-away</span><span class="trade en">Partial remodels</span>
         </div>
 
         <p class="hero-note ko">이미 구매하셨다면 <a href="kit-ko/">액세스 코드로 열기 →</a></p>
@@ -815,7 +1000,7 @@ footer{background:#080E18;color:#93A1B4;padding:40px 0 46px;margin-top:16px}
           <div class="bt-k">02 · MARGIN FLOOR</div>
           <h3 class="ko">얼마까지 깎아도 남는지</h3>
           <h3 class="en">How far you can discount</h3>
-          <p class="ko">목표 마진과 최소 마진을 직접 정하면, 그 아래로 내려가는 순간 마진 신호가 바뀝니다. 감으로 깎지 않아도 됩니다.</p>
+          <p class="ko">목표 마진과 최소 마진을 직접 정하면, 그 아래로 내려가는 순간 마진 신호가 바뀝니다. 감으로 깎지 않아도 됩니다. <span class="sample-tag ko">KIT</span><span class="sample-tag en">KIT</span></p>
           <p class="en">Set a target and a floor; the margin signal changes the moment a price drops below it. No guessing on the phone.</p>
           <div class="mini">
             <div class="gauge" aria-hidden="true"><i></i><b></b></div>
@@ -1126,7 +1311,7 @@ footer{background:#080E18;color:#93A1B4;padding:40px 0 46px;margin-top:16px}
   </section>
 
   <!-- ================= 10 CUSTOM BUILD ================= -->
-  <section id="custom" class="sec" style="padding-top:0">
+  <section id="custom" class="sec tint2" style="padding-top:0">
     <div class="wrap">
       <div class="cust">
         <details class="secf secf-cust" data-open-desktop="1">
@@ -1252,7 +1437,7 @@ footer{background:#080E18;color:#93A1B4;padding:40px 0 46px;margin-top:16px}
     label.textContent = (lang === "ko") ? "EN" : "한국어";
     document.title = (lang === "ko")
       ? "무료 인테리어 견적 프로그램 · 원가·마진 자동 계산기 | Nexora Quote Desk"
-      : "Nexora Quote Desk — cost to client-ready estimates, in your browser";
+      : "Free Contractor Estimate Software & Margin Calculator | Nexora Quote Desk";
     try { localStorage.setItem(KEY, lang); } catch (e) {}
     if (window.nxHubLang) window.nxHubLang(lang);
   }

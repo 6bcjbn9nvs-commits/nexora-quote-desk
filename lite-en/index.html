@@ -624,7 +624,7 @@
         </div>
       </section>
 
-      <section class="card">
+      <section class="card" id="cardItems">
         <div class="card-head">
           <div class="card-title"><span class="step">3</span><h2>Line items</h2></div>
           <span class="count-pill" id="lineCount">1 / 8 lines</span>
@@ -2232,6 +2232,24 @@
       } catch (e1) {}
     }
   } catch (e2) {}
+})();
+</script>
+<style>#cardItems{scroll-margin-top:86px}</style>
+<script>
+/* Landing CTA ("Try my numbers — free"): skip the business form, land on the cost inputs */
+(function(){
+  function startCalc(){
+    var want = location.hash === "#cardItems" || /[?&]start=calc\b/.test(location.search);
+    if (!want) return;
+    var el = document.getElementById("cardItems");
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); }
+    var inp = el.querySelector("input.i-cost") || el.querySelector("input");
+    if (inp) { try { inp.focus({ preventScroll: true }); } catch (e2) {} }
+  }
+  window.addEventListener("hashchange", function(){ if (location.hash === "#cardItems") startCalc(); });
+  if (document.readyState === "complete") setTimeout(startCalc, 80);
+  else window.addEventListener("load", function(){ setTimeout(startCalc, 80); });
 })();
 </script>
 </body>

@@ -691,7 +691,7 @@ body[data-paper="letter"] #pageRule{}
     <div>
       <div class="eyebrow">견적 작성</div>
       <h1 id="writeTitle">새 견적서</h1>
-      <p class="lede">원가를 넣고 목표 마진을 정하면 판매 단가가 채워지고, 얼마까지 깎아도 되는지 바닥선이 함께 계산됩니다.</p>
+      <p class="lede">원가를 넣으면 판매 단가와 마진이 자동으로 계산됩니다. 가입도 설치도 없이 지금 바로 시작하세요.</p>
       <div class="hero-cta">
         <button class="btn demo" type="button" id="btnDemoFill">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
@@ -3632,6 +3632,24 @@ else boot();
       } catch (e1) {}
     }
   } catch (e2) {}
+})();
+</script>
+<style>#cardItems{scroll-margin-top:82px}</style>
+<script>
+/* 랜딩 CTA("내 견적 무료로 계산해보기") 동선: 업체 정보 폼을 지나 품목·원가로 바로 */
+(function(){
+  function startCalc(){
+    var want = location.hash === "#cardItems" || /[?&]start=calc\b/.test(location.search);
+    if (!want) return;
+    var el = document.getElementById("cardItems");
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); }
+    var inp = el.querySelector("input.i-cost") || el.querySelector("input");
+    if (inp) { try { inp.focus({ preventScroll: true }); } catch (e2) {} }
+  }
+  window.addEventListener("hashchange", function(){ if (location.hash === "#cardItems") startCalc(); });
+  if (document.readyState === "complete") setTimeout(startCalc, 80);
+  else window.addEventListener("load", function(){ setTimeout(startCalc, 80); });
 })();
 </script>
 </body>
