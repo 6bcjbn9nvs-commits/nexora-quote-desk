@@ -3656,7 +3656,8 @@ function boot() {
     dirty = true;
     saveDraft();
     cleanLandingQuery();
-    setTimeout(function () { toast(landing.message); }, 450);
+    /* 복원 안내(500ms) 뒤에 띄워, 이미 쓰던 견적이 있어도 방금 받은 금액 안내가 마지막으로 보이게 */
+    setTimeout(function () { toast(landing.message); }, 900);
   }
   if (landingWantsItems()) setTimeout(function () { focusItemsCard(landing ? landing.index : -1); }, 120);
   window.addEventListener("hashchange", function () {
