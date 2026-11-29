@@ -8,4 +8,4 @@ Disallow: /kit-en/
 # 검색 결과에 오류 페이지가 노출되지 않도록 제외
 Disallow: /404.html
 
-Sitemap: https://6bcjbn9nvs-commits.github.io/nexora-quote-desk/sitemap.xml
+Sitemap: https://nexoralabs.kr/sitemap.xml

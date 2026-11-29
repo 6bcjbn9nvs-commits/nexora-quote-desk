@@ -2,7 +2,7 @@
 
 인테리어·시공 업체용 견적 도구 **Nexora Quote Desk v2.0**을 브라우저에서 바로 쓸 수 있도록 올려 둔 정적 사이트입니다. GitHub Pages로 서비스됩니다.
 
-- 사이트: https://6bcjbn9nvs-commits.github.io/nexora-quote-desk/
+- 사이트: https://nexoralabs.kr/
 
 ## 구성
 
