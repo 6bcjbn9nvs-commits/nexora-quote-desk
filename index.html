@@ -746,7 +746,7 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
           <div class="calc-field">
             <div class="cf-head">
               <label for="hcCost"><span class="ko">원가 합계</span><span class="en">Total cost</span></label>
-              <output class="cf-val" id="hcCostOut" for="hcCost"><b>2,940,000</b><span class="unit ko">원</span><span class="unit en">KRW</span></output>
+              <output class="cf-val" id="hcCostOut" for="hcCost"><b>2,940,000</b><span class="unit ko">원</span></output>
             </div>
             <input type="range" id="hcCost" min="100000" max="10000000" step="1000" value="2940000"
                    aria-label="원가 합계 / Total cost">
@@ -755,7 +755,7 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
           <div class="calc-field">
             <div class="cf-head">
               <label for="hcPrice"><span class="ko">판매 단가</span><span class="en">Selling price</span></label>
-              <output class="cf-val" id="hcPriceOut" for="hcPrice"><b>3,402,000</b><span class="unit ko">원</span><span class="unit en">KRW</span></output>
+              <output class="cf-val" id="hcPriceOut" for="hcPrice"><b>3,402,000</b><span class="unit ko">원</span></output>
             </div>
             <input type="range" id="hcPrice" min="100000" max="12000000" step="1000" value="3402000"
                    aria-label="판매 단가 / Selling price">
@@ -770,19 +770,19 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
           </div>
 
           <dl class="calc-sum">
-            <div><dt><span class="ko">공급가액 (원)</span><span class="en">Supply price (KRW)</span></dt><dd id="hcSupply">3,402,000</dd></div>
-            <div><dt><span class="ko">부가세 10% (원)</span><span class="en">VAT 10% (KRW)</span></dt><dd id="hcVat">340,200</dd></div>
+            <div><dt><span class="ko">공급가액 (원)</span><span class="en">Subtotal</span></dt><dd id="hcSupply">3,402,000</dd></div>
+            <div><dt><span class="ko">부가세 10% (원)</span><span class="en">Sales tax (optional)</span></dt><dd id="hcVat">340,200</dd></div>
           </dl>
 
           <div class="calc-total" id="hcTotalRow">
-            <span class="lbl"><span class="ko">총 합계</span><span class="en">Grand total</span></span>
-            <strong id="hcTotal"><b>3,742,200</b><small class="ko">원</small><small class="en">KRW</small></strong>
+            <span class="lbl"><span class="ko">총 합계</span><span class="en">Total (before tax)</span></span>
+            <strong id="hcTotal"><b>3,742,200</b><small class="ko">원</small></strong>
           </div>
 
           <a class="calc-cta ko" href="lite-ko/#cardItems"><span>이 금액으로 무료 견적서 만들기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></a>
           <a class="calc-cta en" href="lite-en/#cardItems"><span>Start a free estimate with this total</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></a>
           <p class="calc-note ko">예시 금액입니다(부가세 제외). 슬라이더로 바꿔 보세요 — 입력값은 저장되지 않습니다.</p>
-          <p class="calc-note en">Sample amounts, VAT excluded. Move the sliders — nothing you enter is stored.</p>
+          <p class="calc-note en">Sample amounts in USD. Sales tax is $0 by default — the free Lite adds it per line only if you set your state rate. Move the sliders: nothing you enter is stored.</p>
         </div>
         <p class="hero-note ko">이미 구매하셨다면 <a href="kit-ko/">액세스 코드로 열기 →</a></p>
         <p class="hero-note en">Already bought the Kit? <a href="kit-en/">Open it with your access code →</a></p>
@@ -1415,6 +1415,23 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   };
   var nf = new Intl.NumberFormat("en-US");
 
+  /* 언어별 슬라이더 설정. KO는 원화, EN은 미국 달러 예시 금액이다.
+     언어를 바꾸면 그 언어의 범위·기본값으로 다시 놓는다(환율 환산이 아니라 예시 값). */
+  var CFG = {
+    ko: { cost:  { min: 100000, max: 10000000, step: 1000, value: 2940000 },
+          price: { min: 100000, max: 12000000, step: 1000, value: 3402000 } },
+    en: { cost:  { min: 500, max: 50000, step: 2, value: 2940 },
+          price: { min: 500, max: 60000, step: 2, value: 3402 } }
+  };
+  var curLang = null;
+
+  function setRange(el, cfg){
+    el.setAttribute("min", cfg.min);
+    el.setAttribute("max", cfg.max);
+    el.setAttribute("step", cfg.step);
+    el.value = cfg.value;
+  }
+
   /* 「이 금액으로 무료 견적서 만들기」는 지금 슬라이더의 원가·판매 단가를
      lite-ko / lite-en 으로 그대로 넘긴다(?cost=..&price=..#cardItems). */
   var ctas = calcEl.querySelectorAll(".calc-cta");
@@ -1430,39 +1447,54 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   }
 
   function isEn(){ return document.body.getAttribute("data-lang") === "en"; }
-  function unit(){ return isEn() ? " KRW" : "원"; }
+  /* 금액 표기: KO는 숫자(단위는 옆 span이 원), EN은 $숫자. 음수는 -$ / -원 자리로. */
+  function money(v, en){
+    if (en) return (v < 0 ? "-$" : "$") + nf.format(Math.abs(v));
+    return nf.format(v);
+  }
+  function withUnit(v, en){ return money(v, en) + (en ? "" : "원"); }
 
   function update(){
+    var en = isEn();
     var cost = Number(c.value) || 0, price = Number(p.value) || 0;
-    var vat = Math.round(price * 0.1), total = price + vat, margin = price - cost;
+    /* KO는 공급가액의 10% 부가세, EN은 Lite와 같은 품목별 판매세 모델(기본 0%). */
+    var vat = en ? 0 : Math.round(price * 0.1), total = price + vat, margin = price - cost;
     var pct = price > 0 ? (margin / price) * 100 : 0;
     var costShare = price > 0 ? Math.min(1, cost / price) : 1;
     var marginShare = price > 0 ? Math.max(0, Math.min(1, margin / price)) : 0;
     var loss = margin < 0;
 
-    o.cost.textContent = nf.format(cost);
-    o.price.textContent = nf.format(price);
-    o.supply.textContent = nf.format(price);
-    o.vat.textContent = nf.format(vat);
-    o.total.textContent = nf.format(total);
-    o.margin.textContent = nf.format(margin) + unit();
+    o.cost.textContent = money(cost, en);
+    o.price.textContent = money(price, en);
+    o.supply.textContent = money(price, en);
+    o.vat.textContent = money(vat, en);
+    o.total.textContent = money(total, en);
+    o.margin.textContent = withUnit(margin, en);
     o.pct.textContent = (Math.round(pct * 10) / 10).toFixed(1) + "%";
     o.barCost.style.width = (costShare * 100).toFixed(2) + "%";
     o.barMargin.style.width = (marginShare * 100).toFixed(2) + "%";
     o.bar.classList.toggle("is-loss", loss);
     o.meta.classList.toggle("is-loss", loss);
     o.totalRow.classList.toggle("is-loss", loss);
-    c.setAttribute("aria-valuetext", nf.format(cost) + unit());
-    p.setAttribute("aria-valuetext", nf.format(price) + unit());
+    c.setAttribute("aria-valuetext", withUnit(cost, en));
+    p.setAttribute("aria-valuetext", withUnit(price, en));
     syncCta();
   }
 
   c.addEventListener("input", update);
   p.addEventListener("input", update);
 
-  /* 언어 전환 시 마진 표기 단위(원/KRW)도 함께 바꾼다. */
+  /* 언어 전환: 슬라이더 범위·기본값과 금액 표기(원/$, 부가세/판매세)가 함께 바뀐다. */
   var prev = window.nxHubLang;
-  window.nxHubLang = function(){ if (typeof prev === "function") prev.apply(null, arguments); update(); };
+  window.nxHubLang = function(){
+    var l = isEn() ? "en" : "ko";
+    if (l !== curLang) { curLang = l; setRange(c, CFG[l].cost); setRange(p, CFG[l].price); }
+    if (typeof prev === "function") prev.apply(null, arguments);
+    update();
+  };
+  curLang = isEn() ? "en" : "ko";
+  setRange(c, CFG[curLang].cost);
+  setRange(p, CFG[curLang].price);
   update();
 })();
 </script>
