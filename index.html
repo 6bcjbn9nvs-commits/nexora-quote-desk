@@ -752,9 +752,9 @@ h1,h2,h3,h4{word-break:keep-all}
 .shot.wide figcaption{background:#FFFFFF}
 @media (min-width:901px){
   .showcase{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .shot .img-wrap,.shot.wide .img-wrap{height:392px;border-right:none;border-bottom:1px solid var(--line);display:block;overflow:hidden}
+  .shot .img-wrap,.shot.wide .img-wrap{height:auto;border-right:none;border-bottom:1px solid var(--line);display:block;overflow:hidden;background:#FFFFFF}
   .shot.wide{display:block;grid-column:auto}
-  .shot.wide img{height:100%;width:100%;object-fit:cover;object-position:top center}
+  .shot img,.shot.wide img{width:100%;height:auto;object-fit:fill;object-position:top left}
   .shot.wide figcaption{display:block;padding:12px 14px 14px;justify-content:flex-start}
   .shot.wide figcaption b{font-size:14px;margin-bottom:3px}
   .shot.wide figcaption span{font-size:12.5px}
@@ -983,7 +983,7 @@ footer{background:#F7F8FA;color:#5C6673;border-top:1px solid #E6E9EE}
         <figure class="shot wide">
           <span class="img-wrap"><img src="kit-preview/hub-05-sheet.jpg" width="580" height="349" loading="lazy" decoding="async"
                alt="Quote Desk Business Kit A4 견적서 인쇄 화면 — 품목·공급가액·부가세·합계와 서명란"></span>
-          <figcaption><b class="ko">03 · A4 견적서 — 인쇄 / PDF</b><b class="en">03 · A4 estimate — print / PDF</b><span class="ko">품목과 공급가액·부가세·합계가 한 장에 정리되고, 그대로 인쇄하거나 PDF로 저장합니다. 화면 아래 계약금·잔금도 자동으로 계산됩니다.</span><span class="en">Items, price, VAT and total on one page, printed or saved as PDF. The deposit and balance below are calculated too.</span></figcaption>
+          <figcaption><b class="ko">A4 견적서 — 인쇄 / PDF</b><b class="en">A4 estimate — print / PDF</b><span class="ko">품목과 공급가액·부가세·합계가 한 장에 정리되고, 그대로 인쇄하거나 PDF로 저장합니다. 화면 아래 계약금·잔금도 자동으로 계산됩니다.</span><span class="en">Items, price, VAT and total on one page, printed or saved as PDF. The deposit and balance below are calculated too.</span></figcaption>
         </figure>
       </div>
 
