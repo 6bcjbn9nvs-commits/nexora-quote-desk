@@ -1894,6 +1894,9 @@ function formatMoneyField(el) {
     try {
       var pos = 0, seen = 0;
       while (pos < out.length && seen < digitsBefore) { if (/[0-9]/.test(out[pos])) seen++; pos++; }
+      /* [2026-11-29 E2E] "0"으로 포맷되면 커서를 0 뒤에 둔다. 커서가 0 앞에 있으면
+         다음에 치는 숫자가 0 앞에 붙어 250000 → 2,500,000 처럼 10배가 된다. */
+      if (out === "0") pos = 1;
       el.setSelectionRange(pos, pos);
     } catch (e) {}
   }
