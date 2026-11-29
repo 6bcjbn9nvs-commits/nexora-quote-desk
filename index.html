@@ -168,13 +168,13 @@ body[data-lang="en"] .ko{display:none !important}
 .mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .mock-field{background:#f7f9fc;border:1px solid #edf1f6;border-radius:8px;padding:7px 9px}
 .mock-field b{display:block;font-size:8.5px;font-weight:700;color:var(--faint);letter-spacing:.03em;margin-bottom:3px}
-.mock-field span{font-size:11.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.mock-field > span{font-size:11.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .mock-rows{margin-top:9px;border-top:1px dashed var(--line);padding-top:9px}
 .mock-row{display:flex;justify-content:space-between;font-size:10.5px;color:#5b6472;padding:3.5px 0}
 .mock-row b{color:var(--ink);font-variant-numeric:tabular-nums}
 .mock-total{display:flex;justify-content:space-between;align-items:center;margin-top:9px;background:linear-gradient(180deg,#f3f8fd,#eaf1f8);border:1px solid #dfe9f3;border-radius:9px;padding:8px 10px}
-.mock-total span{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#3a5876}
-.mock-total b{font-size:15px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.mock-total > span{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#3a5876}
+.mock-total > b{font-size:15px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
 .mock-foot{display:flex;gap:5px;margin-top:10px}
 .mock-tag{font-size:9px;font-weight:700;padding:3px 6px;border-radius:5px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
 
@@ -243,6 +243,7 @@ section.tight{padding:52px 0}
 .code-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
 .code-list li{display:flex;justify-content:space-between;gap:10px;font-size:12.3px;color:#c3d3e3}
 .code-list b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.8px;color:#fff;letter-spacing:.04em}
+.code-hint{margin:12px 0 0;font-size:12.3px;line-height:1.6;color:#c3d3e3}
 .code-foot{margin-top:14px;font-size:11.5px;color:#93a9c1;line-height:1.6}
 .code-band a.mail{color:#8fe3d8;border-bottom:1px solid rgba(143,227,216,.4)}
 
@@ -432,20 +433,20 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
       <div class="mock" aria-hidden="true">
         <div class="mock-bar"><i></i><i></i><i></i><span class="url">nexora-quote-desk</span></div>
         <div class="mock-b">
-          <div class="mock-hd"><span class="mock-title">견적 작성</span><span class="mock-pill">KIT</span></div>
+          <div class="mock-hd"><span class="mock-title"><span class="ko">견적 작성</span><span class="en">New estimate</span></span><span class="mock-pill">KIT</span></div>
           <div class="mock-grid">
-            <div class="mock-field"><b>고객명</b><span>김*수</span></div>
-            <div class="mock-field"><b>현장</b><span>서울 송파구 아파트 24평</span></div>
-            <div class="mock-field"><b>원가 합계</b><span>2,940,000</span></div>
-            <div class="mock-field"><b>판매 단가</b><span>3,742,200</span></div>
+            <div class="mock-field"><b><span class="ko">고객명</span><span class="en">Customer</span></b><span><span class="ko">김*수</span><span class="en">J. Kim</span></span></div>
+            <div class="mock-field"><b><span class="ko">현장</span><span class="en">Site</span></b><span><span class="ko">서울 송파구 아파트 24평</span><span class="en">2-bed flat, 86 m²</span></span></div>
+            <div class="mock-field"><b><span class="ko">원가 합계</span><span class="en">Total cost</span></b><span>2,940,000</span></div>
+            <div class="mock-field"><b><span class="ko">판매 단가</span><span class="en">Selling price</span></b><span>3,742,200</span></div>
           </div>
           <div class="mock-rows">
-            <div class="mock-row"><span>자재비</span><b>1,820,000</b></div>
-            <div class="mock-row"><span>노무비</span><b>1,120,000</b></div>
-            <div class="mock-row"><span>부가세 (10%)</span><b>340,200</b></div>
+            <div class="mock-row"><span><span class="ko">자재비</span><span class="en">Materials</span></span><b>1,820,000</b></div>
+            <div class="mock-row"><span><span class="ko">노무비</span><span class="en">Labor</span></span><b>1,120,000</b></div>
+            <div class="mock-row"><span><span class="ko">부가세 (10%)</span><span class="en">Tax (10%)</span></span><b>340,200</b></div>
           </div>
-          <div class="mock-total"><span>총 합계</span><b>3,742,200원</b></div>
-          <div class="mock-foot"><span class="mock-tag">마진 안전</span><span class="mock-tag">서명 완료</span><span class="mock-tag">PDF 준비</span></div>
+          <div class="mock-total"><span><span class="ko">총 합계</span><span class="en">Total</span></span><b><span class="ko">3,742,200원</span><span class="en">3,742,200</span></b></div>
+          <div class="mock-foot"><span class="mock-tag"><span class="ko">마진 안전</span><span class="en">Margin OK</span></span><span class="mock-tag"><span class="ko">서명 완료</span><span class="en">Signed</span></span><span class="mock-tag"><span class="ko">PDF 준비</span><span class="en">PDF ready</span></span></div>
         </div>
       </div>
     </div>
@@ -470,7 +471,7 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
               <div class="pcard-tag">FREE</div>
               <h3 style="margin-top:12px">Quote Lite</h3>
             </div>
-            <div class="price">0원<small>무료 · $0</small></div>
+            <div class="price"><span class="ko">0원</span><span class="en">$0</span><small><span class="ko">무료 · $0</span><span class="en">free</span></small></div>
           </div>
           <p class="desc ko">원가·마진 계산부터 견적서 인쇄까지, 견적의 기본 동선을 그대로 담았습니다. 코드 없이 바로 시작하세요.</p>
           <p class="desc en">Cost, margin and a printable estimate — the essential flow, free. No code needed.</p>
@@ -494,7 +495,7 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
               <div class="pcard-tag">BUSINESS KIT</div>
               <h3 style="margin-top:12px">Quote Desk Kit</h3>
             </div>
-            <div class="price">39,000원<small><span class="ko">$27 · 주력 상품</span><span class="en">$27 · the main product</span></small></div>
+            <div class="price"><span class="ko">39,000원</span><span class="en">$27</span><small><span class="ko">$27 · 주력 상품</span><span class="en">$27 · the main product</span></small></div>
           </div>
           <p class="desc ko">견적을 쓰는 도구를 넘어, 상담부터 서명·AS까지 이어지는 실무 한 벌. 구매자 코드로 열립니다.</p>
           <p class="desc en">More than a calculator: presets, customer scripts, signature and after-service paperwork in one kit.</p>
@@ -583,10 +584,10 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
           <div class="roi-in">
             <div class="roi-row roi-row-sel"><label for="roiProduct" class="ko">비교할 상품</label><label for="roiProduct" class="en">Product</label>
               <select id="roiProduct">
-                <option value="39000" selected>Business Kit · 39,000원</option>
-                <option value="19000">Quote Desk Pro · 19,000원</option>
-                <option value="20000">Pro → Kit 차액 · 20,000원</option>
-                <option value="0">Quote Lite · 0원</option>
+                <option value="39000" selected data-ko="Business Kit · 39,000원" data-en="Business Kit · $27">Business Kit · 39,000원</option>
+                <option value="19000" data-ko="Quote Desk Pro · 19,000원" data-en="Quote Desk Pro · $13">Quote Desk Pro · 19,000원</option>
+                <option value="20000" data-ko="Pro → Kit 차액 · 20,000원" data-en="Pro → Kit upgrade · $14">Pro → Kit 차액 · 20,000원</option>
+                <option value="0" data-ko="Quote Lite · 0원" data-en="Quote Lite · $0">Quote Lite · 0원</option>
               </select>
             </div>
             <div class="roi-row"><label for="roiRate" class="ko">내 업무시간 1시간의 가치 (원)</label><label for="roiRate" class="en">Value of one hour of my time (KRW)</label>
@@ -693,10 +694,12 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
           <div class="code-box">
             <div class="lbl ko">코드 형식 예시</div>
             <div class="lbl en">CODE FORMAT</div>
-            <div class="code-sample">GUMROAD-KIT-27</div>
+            <div class="code-sample">GUMROAD-••••</div>
+            <p class="code-hint ko">결제 영수증 또는 크몽 구매 안내에서 받은 액세스 코드를 입력하세요.</p>
+            <p class="code-hint en">Enter the access code from your payment receipt or your KMONG purchase message.</p>
             <ul class="code-list">
-              <li><span class="ko">크몽 구매</span><span class="en">KMONG</span><b>KMONG-KIT-39</b></li>
-              <li><span class="ko">Gumroad 구매</span><span class="en">Gumroad</span><b>GUMROAD-KIT-27</b></li>
+              <li><span class="ko">Gumroad 구매</span><span class="en">Gumroad</span><b>GUMROAD-••••</b></li>
+              <li><span class="ko">크몽 구매</span><span class="en">KMONG</span><b>KMONG-••••</b></li>
             </ul>
             <div class="code-foot ko">코드를 받지 못하셨다면 <a class="mail" href="mailto:nexoralabs.kr@gmail.com">nexoralabs.kr@gmail.com</a> 으로 구매 번호와 함께 알려주세요.</div>
             <div class="code-foot en">No code in your receipt? Write to <a class="mail" href="mailto:nexoralabs.kr@gmail.com">nexoralabs.kr@gmail.com</a> with your order number.</div>
@@ -821,6 +824,7 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
       ? "Nexora Quote Desk — 인테리어 견적 도구 웹 버전"
       : "Nexora Quote Desk — interior estimating, in your browser";
     try { localStorage.setItem(KEY, lang); } catch (e) {}
+    if (window.nxHubLang) window.nxHubLang(lang);
   }
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
@@ -842,28 +846,43 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
       oP=document.getElementById("roiMonths"), oV=document.getElementById("roiValue");
   if(!p||!r||!c||!s||!oM||!oB||!oP||!oV) return;
   var nf=new Intl.NumberFormat("ko-KR");
+  var T={
+    ko:{min:"분",hour:"시간",month:"개월",day:"일",won:"원",free:"무료 상품 — 본전 계산 없음",input:"입력값을 넣으면 계산됩니다"},
+    en:{min:"min",hour:"h",month:"months",day:"days",won:"KRW",free:"Free product — no break-even needed",input:"Enter the values to see the calculation"}
+  };
+  function nowLang(){ return document.body.getAttribute("data-lang")==="en"?"en":"ko"; }
+  function labels(){
+    var L=nowLang(), opts=p.options;
+    for(var i=0;i<opts.length;i++){
+      var v=opts[i].getAttribute("data-"+L);
+      if(v) opts[i].textContent=v;
+    }
+  }
   function num(el){ var v=parseFloat(String(el.value).replace(/[^0-9.]/g,"")); return (isFinite(v)&&v>=0)?v:0; }
   function fmt(min){
-    var m=Math.round(min);
-    if(m<60) return nf.format(m)+"<small>분</small>";
+    var t=T[nowLang()], m=Math.round(min);
+    if(m<60) return nf.format(m)+"<small>"+t.min+"</small>";
     var h=Math.floor(m/60), mm=m%60;
-    return nf.format(h)+"<small>시간</small>"+(mm?(" "+nf.format(mm)+"<small>분</small>"):"");
+    return nf.format(h)+"<small>"+t.hour+"</small>"+(mm?(" "+nf.format(mm)+"<small>"+t.min+"</small>"):"");
   }
   function calc(){
+    var t=T[nowLang()];
     var price=parseFloat(p.value)||0, rate=num(r), cnt=num(c), save=num(s);
     var perMonth=cnt*save, monthValue=perMonth/60*rate;
     oM.innerHTML=fmt(perMonth);
-    oV.innerHTML=nf.format(Math.round(monthValue))+"<small>원</small>";
-    if(price<=0){ oB.innerHTML="—"; oP.textContent="무료 상품 — 본전 계산 없음"; return; }
+    oV.innerHTML=nf.format(Math.round(monthValue))+"<small>"+t.won+"</small>";
+    if(price<=0){ oB.innerHTML="—"; oP.textContent=t.free; return; }
     var breakMin=(rate>0)?(price/rate*60):null;
     oB.innerHTML=(breakMin===null)?"—":fmt(breakMin);
-    if(breakMin===null||perMonth<=0){ oP.textContent="입력값을 넣으면 계산됩니다"; return; }
+    if(breakMin===null||perMonth<=0){ oP.textContent=t.input; return; }
     var months=breakMin/perMonth;
     oP.innerHTML=(months>=1)
-      ? nf.format(Math.round(months*10)/10)+"<small>개월</small>"
-      : nf.format(Math.round(months*30*10)/10)+"<small>일</small>";
+      ? nf.format(Math.round(months*10)/10)+"<small>"+t.month+"</small>"
+      : nf.format(Math.round(months*30*10)/10)+"<small>"+t.day+"</small>";
   }
+  window.nxHubLang=function(){ labels(); calc(); };
   [p,r,c,s].forEach(function(el){ el.addEventListener("input",calc); el.addEventListener("change",calc); });
+  labels();
   calc();
 })();
 </script>
