@@ -3690,6 +3690,17 @@ function bindEvents() {
 
   $("itemRows").addEventListener("input", onRowInput);
   $("itemRows").addEventListener("change", onRowInput);
+  /* [2026-11-29 E2E] 금액 칸이 "0"인 상태에서 클릭 후 입력하면 커서가 0 앞에 놓여
+     입력한 숫자 뒤에 0이 남아 10배가 되던 문제. "0"일 때 포커스/클릭하면 전체를 선택해
+     첫 입력이 0을 대체하도록 한다. 값이 있는 칸의 일반 수정은 그대로 둔다. */
+  function selectZeroMoney(t) {
+    if (!t || !t.classList) return;
+    if (!(t.classList.contains("i-cost") || t.classList.contains("i-sell"))) return;
+    if (t.value !== "0") return;
+    try { t.select(); } catch (e) {}
+  }
+  $("itemRows").addEventListener("focusin", function (e) { selectZeroMoney(e.target); });
+  $("itemRows").addEventListener("mouseup", function (e) { selectZeroMoney(e.target); });
   $("itemRows").addEventListener("click", function (e) {
     var del = e.target.closest && e.target.closest(".row-del");
     if (!del) return;
