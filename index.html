@@ -8,25 +8,35 @@
 <meta name="description" content="설치도 회원가입도 없이 링크 하나로 여는 인테리어·시공 견적 프로그램. 품목별 원가와 판매가, 목표 마진과 부가세를 한 화면에서 계산하고 견적서로 인쇄합니다. 무료 Lite는 바로, Business Kit은 구매 후 받은 액세스 코드로 엽니다.">
 <meta name="keywords" content="인테리어 견적 프로그램, 견적 계산기, 시공 견적서, 인테리어 마진 계산, 원가 계산기, 무료 견적 프로그램">
 <meta name="author" content="Nexora Labs">
-<meta name="theme-color" content="#0e2a47">
+<meta name="theme-color" content="#0e2a47" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1f33" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="naver-site-verification" content="ff5208e94c9151b25291d694fd2df793a9348379" />
 <link rel="canonical" href="https://nexoralabs.kr/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<meta name="apple-mobile-web-app-title" content="Quote Desk">
+<link rel="manifest" href="site.webmanifest">
 <meta property="og:site_name" content="Nexora Quote Desk">
 <meta property="og:title" content="무료 인테리어 견적 프로그램 · 원가·마진 자동 계산기 | Nexora Quote Desk">
-<meta property="og:description" content="링크 하나로 바로 쓰는 견적 도구. 원가·마진·부가세를 한 화면에서 계산하고 견적서로 인쇄. 무료 Lite 즉시 사용 · Business Kit은 액세스 코드로 열람.">
+<meta property="og:description" content="원가와 목표 마진을 넣으면 판매 단가와 할인 바닥선이 계산되고, A4 견적서로 인쇄·PDF 저장까지. 설치 없이 브라우저에서 바로, 무료 Lite.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nexoralabs.kr/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:image" content="https://nexoralabs.kr/og-image-ko.png">
+<meta property="og:image" content="https://nexoralabs.kr/og-ko-1200x630.png">
+<meta property="og:image:secure_url" content="https://nexoralabs.kr/og-ko-1200x630.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Nexora Quote Desk — 인테리어 견적, 링크 하나로 오늘 바로">
+<meta property="og:image:alt" content="Nexora Quote Desk — 원가 계산부터 A4 견적서까지, 브라우저에서 바로">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="무료 인테리어 견적 프로그램 · 원가·마진 자동 계산기 | Nexora Quote Desk">
-<meta name="twitter:description" content="링크 하나로 바로 쓰는 인테리어 견적 도구. 설치·회원가입 없이 원가·마진·부가세 계산과 견적서 인쇄까지.">
-<meta name="twitter:image" content="https://nexoralabs.kr/og-image-ko.png">
+<meta name="twitter:title" content="무료 인테리어 견적 프로그램 · 원가·마진 자동 계산기">
+<meta name="twitter:description" content="원가·마진·부가세를 한 화면에서 계산하고 A4 견적서로. 설치·회원가입 없이 브라우저에서 바로.">
+<meta name="twitter:image" content="https://nexoralabs.kr/og-ko-1200x630.png">
+<meta name="twitter:image:alt" content="Nexora Quote Desk 랜딩 화면과 실제 견적 계산 화면">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +47,7 @@
       "name": "Nexora Labs",
       "url": "https://nexoralabs.kr/",
       "email": "nexoralabs.kr@gmail.com",
-      "logo": "https://nexoralabs.kr/og-image-ko.png"
+      "logo": "https://nexoralabs.kr/apple-touch-icon.png"
     },
     {
       "@type": "WebSite",
@@ -80,282 +90,384 @@
   ]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e2a47'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <style>
+/* ============================================================
+   Nexora Quote Desk — landing (2026-11 redesign)
+   디자인 토큰: 색 3계열(네이비·청록·앰버), 회색 3단계, 간격 8의 배수
+   ============================================================ */
 :root{
-  --ink:#0b1220; --text:#1f2937; --muted:#5d6775; --faint:#8a95a3;
-  --line:#e6e9ef; --line-strong:#d4dae3; --bg:#f5f7fa; --card:#fff;
-  --brand:#0e2a47; --brand2:#173f63; --brand-soft:#eaf0f6;
-  --teal:#0d7f75; --teal-soft:#e6f4f1; --teal-line:#bfe3db;
-  --amber:#b45309; --amber-soft:#fdf4e7; --amber-line:#f0dcc0;
-  --radius:18px;
-  --shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.03);
-  --shadow-lg:0 24px 60px -32px rgba(11,18,32,.35);
+  --ink:#0a1524; --text:#1e2a38; --muted:#586578; --faint:#8a96a7;
+  --line:#e6eaf1; --line2:#d3dbe6; --bg:#f6f8fb; --card:#fff;
+  --brand:#0e2a47; --brand2:#173f63; --brand3:#2f5f8e; --brand-soft:#ebf1f8;
+  --teal:#0c7c72; --teal2:#0a9082; --teal-soft:#e7f4f1; --teal-line:#c3e6de;
+  --amber:#a85f0a; --amber-soft:#fdf5e9; --amber-line:#f2e0c6;
+  --r-xl:24px; --r-lg:18px; --r-md:13px; --r-sm:9px;
+  --sh1:0 1px 2px rgba(10,21,36,.05),0 1px 3px rgba(10,21,36,.04);
+  --sh2:0 16px 36px -26px rgba(10,21,36,.38);
+  --sh3:0 40px 90px -46px rgba(8,20,36,.5);
+  --maxw:1120px;
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--text);
-  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%;
-  font-feature-settings:"tnum";
+  font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.65;font-feature-settings:"tnum";
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   padding-bottom:env(safe-area-inset-bottom);
 }
-h1,h2,h3,h4{margin:0;font-weight:780;letter-spacing:-.03em;color:var(--ink);line-height:1.2}
+h1,h2,h3,h4{margin:0;color:var(--ink);line-height:1.22;letter-spacing:-.035em;font-weight:800}
+h1{line-height:1.14;letter-spacing:-.045em}
 p{margin:0}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;border-radius:0 0 10px 0;z-index:100}
 .skip:focus{left:0}
 .i18n{display:contents}
 body[data-lang="ko"] .en{display:none !important}
 body[data-lang="en"] .ko{display:none !important}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:3px;border-radius:6px}
 
 /* ---------- header ---------- */
-.hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);border-bottom:1px solid var(--line);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px)}
-.hd-in{max-width:1120px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:18px}
-.brand{display:flex;align-items:center;gap:9px;white-space:nowrap}
-.mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(158deg,#1b4a73,#0b2036);color:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:800;box-shadow:0 1px 2px rgba(16,24,40,.3)}
-.bname{font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
-.btag{font-size:9.5px;font-weight:800;letter-spacing:.11em;padding:3px 6px;border-radius:6px;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-line)}
-.hd-nav{display:flex;gap:2px;margin-left:8px}
-.hd-nav a{font-size:13px;font-weight:650;color:#5b6472;padding:7px 10px;border-radius:8px}
+.hd{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.82);border-bottom:1px solid var(--line);
+  backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px)}
+.hd-in{max-width:var(--maxw);margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;margin-right:6px}
+.mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(155deg,#1c4a74,#0a2036);color:#fff;
+  display:grid;place-items:center;font-size:14px;font-weight:800;letter-spacing:-.02em;
+  box-shadow:0 1px 2px rgba(10,21,36,.35),inset 0 1px 0 rgba(255,255,255,.16)}
+.bname{font-size:15.5px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.btag{font-size:9.5px;font-weight:800;letter-spacing:.12em;padding:3px 6px;border-radius:5px;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-line)}
+.hd-nav{display:flex;gap:2px;margin-left:10px}
+.hd-nav a{font-size:13.5px;font-weight:650;color:#556274;padding:8px 10px;border-radius:8px;transition:background .15s,color .15s}
 .hd-nav a:hover{background:#eef2f7;color:var(--ink)}
 .hd-sp{flex:1}
-.langbtn{appearance:none;font-family:inherit;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:9px;cursor:pointer}
-.langbtn:hover{border-color:#c3ccd7}
-.langbtn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.hd-cta{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;font-size:13.5px;font-weight:750;
+  background:linear-gradient(180deg,#0f8f84,#0a6f66);color:#fff;border:1px solid #0a6f66;
+  box-shadow:0 1px 2px rgba(10,111,102,.35),inset 0 1px 0 rgba(255,255,255,.15)}
+.hd-cta:hover{background:linear-gradient(180deg,#11a094,#0b7a70)}
+.langbtn{appearance:none;font-family:inherit;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);
+  background:#fff;color:var(--ink);font-size:12.5px;font-weight:700;padding:8px 11px;border-radius:9px;cursor:pointer}
+.langbtn:hover{border-color:#c2ccda;background:#fbfcfe}
+
+/* ---------- buttons ---------- */
+.btn{appearance:none;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--line2);background:#fff;color:var(--text);min-height:48px;padding:0 20px;border-radius:12px;
+  font-size:15px;font-weight:750;cursor:pointer;transition:background .15s,border-color .15s,transform .06s,box-shadow .15s;white-space:nowrap}
+.btn:hover{background:#fbfcfe;border-color:#c2ccda}
+.btn:active{transform:translateY(1px)}
+.btn.lg{min-height:54px;padding:0 24px;font-size:15.5px;border-radius:13px}
+.btn.teal{background:linear-gradient(180deg,#0f9187,#0a6f66);border-color:#0a6f66;color:#fff;
+  box-shadow:0 6px 16px -8px rgba(12,124,114,.75),inset 0 1px 0 rgba(255,255,255,.16)}
+.btn.teal:hover{background:linear-gradient(180deg,#12a196,#0b7a70)}
+.btn.primary{background:linear-gradient(180deg,#1a456b,#0e2a47);border-color:#0e2a47;color:#fff;
+  box-shadow:0 6px 16px -8px rgba(14,42,71,.8),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn.primary:hover{background:linear-gradient(180deg,#1f5079,#10314f)}
+.btn.block{width:100%}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
   background:
-    radial-gradient(900px 380px at 12% -12%,#e7effa 0%,rgba(245,247,250,0) 68%),
-    radial-gradient(700px 320px at 92% 0%,#e6f4f1 0%,rgba(245,247,250,0) 70%),
+    radial-gradient(1000px 440px at 8% -18%,#e4eefb 0%,rgba(246,248,251,0) 66%),
+    radial-gradient(760px 340px at 96% -6%,#e2f3ef 0%,rgba(246,248,251,0) 72%),
     #fff;
 }
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(14,42,71,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(14,42,71,.045) 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(700px 320px at 50% 10%,#000 20%,transparent 78%);-webkit-mask-image:radial-gradient(700px 320px at 50% 10%,#000 20%,transparent 78%)}
-.hero-in{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:64px 22px 58px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
-.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
-.hero h1{font-size:clamp(29px,4.2vw,44px);letter-spacing:-.045em;line-height:1.12}
-.hero .lede{margin-top:16px;font-size:15.5px;color:var(--muted);max-width:520px;line-height:1.7}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.cta-note{margin-top:10px;font-size:12.3px;color:var(--faint);line-height:1.65;max-width:520px;word-break:keep-all}
-.cta-note a{color:var(--brand2);font-weight:700;border-bottom:1px solid rgba(23,63,99,.28)}
-.cta-note a:hover{color:var(--brand)}
-.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-strong);background:#fff;color:var(--text);padding:13px 19px;border-radius:12px;font-size:14.5px;font-weight:720;font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s,transform .05s,box-shadow .15s}
-.btn:hover{background:#fafbfc;border-color:#c3ccd7}
-.btn:active{transform:translateY(1px)}
-.btn.primary{background:linear-gradient(180deg,#173f63,#0e2a47);border-color:#0e2a47;color:#fff;box-shadow:0 2px 10px -2px rgba(14,42,71,.5),inset 0 1px 0 rgba(255,255,255,.1)}
-.btn.primary:hover{background:linear-gradient(180deg,#1b4a73,#10314f)}
-.btn.teal{background:linear-gradient(180deg,#0f9187,#0b6b63);border-color:#0b6b63;color:#fff;box-shadow:0 2px 10px -2px rgba(13,127,117,.45),inset 0 1px 0 rgba(255,255,255,.12)}
-.btn.teal:hover{background:linear-gradient(180deg,#12a196,#0c766d)}
-.btn.lg{padding:15px 22px;font-size:15px;border-radius:13px}
-.btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;color:#475569;background:rgba(255,255,255,.85);border:1px solid var(--line);padding:5px 10px;border-radius:999px;box-shadow:var(--shadow)}
-.chip svg{width:13px;height:13px;stroke:var(--teal);stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(14,42,71,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(14,42,71,.05) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:radial-gradient(760px 380px at 46% 4%,#000 18%,transparent 76%);
+  -webkit-mask-image:radial-gradient(760px 380px at 46% 4%,#000 18%,transparent 76%)}
+.hero-in{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:68px 24px 64px;
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:60px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(12,124,114,.12)}
+.hero h1{font-size:clamp(32px,4.5vw,50px);color:var(--ink)}
+.hero h1 .hl{color:#0b7368;white-space:nowrap}
+.hero .lede{margin-top:20px;font-size:17px;line-height:1.72;color:var(--muted);max-width:530px;word-break:keep-all}
+.hero .lede b{color:var(--ink);font-weight:750}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:#465364}
+.chip svg{width:15px;height:15px;stroke:var(--teal);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero-note{margin-top:20px;font-size:12.8px;color:var(--faint);line-height:1.6;word-break:keep-all}
+.hero-note a{color:var(--brand2);font-weight:700;border-bottom:1px solid rgba(23,63,99,.25)}
+.hero-note a:hover{color:var(--brand);border-bottom-color:rgba(23,63,99,.6)}
 
-/* preview mock */
-.mock{position:relative;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-lg);overflow:hidden;transform:rotate(-.4deg)}
-.mock-bar{display:flex;align-items:center;gap:6px;padding:10px 13px;border-bottom:1px solid var(--line);background:#fcfdfe}
-.mock-bar i{width:8px;height:8px;border-radius:50%;background:#e2e8f0}
-.mock-bar .url{margin-left:8px;flex:1;font-size:10.5px;color:var(--faint);background:#f2f5f9;border-radius:6px;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mock-b{padding:14px}
-.mock-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.mock-title{font-size:12.5px;font-weight:800;color:var(--ink)}
-.mock-pill{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--teal);background:var(--teal-soft);border:1px solid var(--teal-line);padding:2px 7px;border-radius:5px}
-.mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.mock-field{background:#f7f9fc;border:1px solid #edf1f6;border-radius:8px;padding:7px 9px}
-.mock-field b{display:block;font-size:8.5px;font-weight:700;color:var(--faint);letter-spacing:.03em;margin-bottom:3px}
-.mock-field > span{font-size:11.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.mock-rows{margin-top:9px;border-top:1px dashed var(--line);padding-top:9px}
-.mock-row{display:flex;justify-content:space-between;font-size:10.5px;color:#5b6472;padding:3.5px 0}
+/* hero mock */
+.mock-wrap{position:relative}
+.mock-wrap::before{content:"";position:absolute;inset:-8% -6% -14% -2%;z-index:0;
+  background:radial-gradient(closest-side,rgba(14,42,71,.16),rgba(14,42,71,0) 72%);filter:blur(6px)}
+.mock{position:relative;z-index:1;border-radius:20px;background:#fff;border:1px solid var(--line);
+  box-shadow:var(--sh3);overflow:hidden}
+.mock-bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line);background:#fbfcfe}
+.mock-bar i{width:8px;height:8px;border-radius:50%;background:#e3e8f0}
+.mock-bar .url{margin-left:10px;flex:1;font-size:11px;color:var(--faint);background:#f1f4f9;border-radius:6px;padding:4px 9px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-b{padding:18px}
+.mock-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mock-title{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.mock-pill{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:var(--teal);background:var(--teal-soft);
+  border:1px solid var(--teal-line);padding:3px 7px;border-radius:5px}
+.mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mock-field{background:#f7f9fc;border:1px solid #ecf1f7;border-radius:9px;padding:9px 11px}
+.mock-field b{display:block;font-size:9px;font-weight:750;color:var(--faint);letter-spacing:.04em;margin-bottom:4px}
+.mock-field > span{font-size:13px;font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums}
+.mock-rows{margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
+.mock-row{display:flex;justify-content:space-between;font-size:11.5px;color:#556274;padding:4.5px 0}
 .mock-row b{color:var(--ink);font-variant-numeric:tabular-nums}
-.mock-total{display:flex;justify-content:space-between;align-items:center;margin-top:9px;background:linear-gradient(180deg,#f3f8fd,#eaf1f8);border:1px solid #dfe9f3;border-radius:9px;padding:8px 10px}
-.mock-total > span{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#3a5876}
-.mock-total > b{font-size:15px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
-.mock-foot{display:flex;gap:5px;margin-top:10px}
-.mock-tag{font-size:9px;font-weight:700;padding:3px 6px;border-radius:5px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
+.mock-total{display:flex;justify-content:space-between;align-items:center;margin-top:11px;
+  background:linear-gradient(180deg,#f2f8fd,#e8f0f8);border:1px solid #dde8f3;border-radius:10px;padding:10px 12px}
+.mock-total > span{font-size:10px;font-weight:800;letter-spacing:.05em;color:#36536f}
+.mock-total > b{font-size:17px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.mock-foot{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.mock-tag{font-size:9.5px;font-weight:750;padding:3px 7px;border-radius:5px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
+.mock-tag.ok{background:var(--teal-soft);color:var(--teal);border-color:var(--teal-line)}
 
 /* ---------- sections ---------- */
-section{padding:64px 0}
-section.tight{padding:52px 0}
-.sec-head{max-width:660px;margin-bottom:30px}
-.sec-head .eyebrow{margin-bottom:10px}
-.sec-head h2{font-size:clamp(22px,2.7vw,30px)}
-.sec-head p{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.7}
+.sec{padding:104px 0}
+.sec.alt{background:#eef2f8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:720px;margin-bottom:44px}
+.sec-head .eyebrow{margin-bottom:12px}
+.sec-head h2{font-size:clamp(25px,3vw,34px)}
+.sec-head p{margin-top:14px;color:var(--muted);font-size:16px;line-height:1.72;word-break:keep-all}
+.sec-head p b{color:var(--ink);font-weight:750}
 
-/* product cards */
-.apps{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.pcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s,border-color .18s}
-.pcard:hover{transform:translateY(-2px);box-shadow:0 18px 44px -28px rgba(16,24,40,.4);border-color:var(--line-strong)}
-.pcard.kit{background:linear-gradient(180deg,#fffdf9,#fff);border-color:#f0dcc0}
-.pcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
-.pcard-tag{font-size:10px;font-weight:800;letter-spacing:.12em;padding:4px 8px;border-radius:6px;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-line)}
+/* showcase */
+.showcase{display:grid;grid-template-columns:1.28fr 1fr;gap:18px}
+.shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh1);
+  transition:transform .18s,box-shadow .18s}
+.shot:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.shot-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:#fbfcfe}
+.shot-bar i{width:7px;height:7px;border-radius:50%;background:#e3e8f0}
+.shot-bar span{margin-left:8px;font-size:10.5px;color:var(--faint);font-weight:650;letter-spacing:.02em}
+.shot .img-wrap{display:block;height:392px;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.shot figcaption{padding:13px 16px 15px}
+.shot figcaption b{display:block;font-size:14.5px;color:var(--ink);letter-spacing:-.02em;margin-bottom:3px}
+.shot figcaption span{font-size:13px;color:var(--muted);line-height:1.62;display:block}
+.shot.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:stretch}
+.shot.wide .img-wrap{height:100%;min-height:250px;border-bottom:none;border-right:1px solid var(--line)}
+.shot.wide img{object-position:top center}
+.shot.wide figcaption{padding:26px 28px;display:flex;flex-direction:column;justify-content:center}
+.shot.wide figcaption b{font-size:16px;margin-bottom:6px}
+.shot.wide figcaption span{font-size:13.5px}
+.shots-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:22px}
+.shots-foot p{font-size:13px;color:var(--faint)}
+.link-arrow{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:750;color:var(--brand2);
+  border-bottom:1px solid rgba(23,63,99,.28);padding-bottom:2px}
+.link-arrow:hover{color:var(--brand);border-bottom-color:rgba(23,63,99,.6)}
+
+/* feature cards */
+.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px;box-shadow:var(--sh1)}
+.fcard-n{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--teal);margin-bottom:14px}
+.fcard h3{font-size:19px;margin-bottom:9px}
+.fcard p{font-size:14.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+.fcard p b{color:var(--ink);font-weight:750}
+.fcard .ex{margin-top:16px;padding:12px 14px;border-radius:10px;background:#f7f9fc;border:1px solid #ecf1f7;
+  font-size:12.8px;color:#3d4b5c;font-variant-numeric:tabular-nums;line-height:1.7}
+.fcard .ex b{color:var(--brand);font-weight:800}
+
+/* pricing */
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:30px;
+  box-shadow:var(--sh1);display:flex;flex-direction:column}
+.pcard.kit{background:linear-gradient(180deg,#fffdf8,#fff);border-color:#eedcc0;box-shadow:0 20px 50px -34px rgba(168,95,10,.5)}
+.pcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.pcard-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;padding:4px 9px;border-radius:6px;
+  background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-line)}
 .pcard.kit .pcard-tag{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
-.price{font-size:13px;font-weight:800;color:var(--ink);text-align:right;white-space:nowrap}
-.price small{display:block;font-size:10.5px;font-weight:600;color:var(--faint);letter-spacing:0}
-.pcard h3{font-size:20px;margin-bottom:8px}
-.pcard .desc{font-size:13.8px;color:var(--muted);line-height:1.65;min-height:46px}
-.feats{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
-.feats li{display:flex;gap:8px;font-size:13.2px;color:#3f4a58;line-height:1.5}
-.feats svg{width:15px;height:15px;flex:none;margin-top:2.5px;stroke:var(--teal);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.pcard.kit .feats svg{stroke:#b45309}
-.pcard-act{margin-top:22px;display:flex;flex-direction:column;gap:9px}
-.pcard-note{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.5}
+.pcard h3{font-size:22px;margin-top:12px}
+.price{text-align:right;white-space:nowrap}
+.price .num{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
+.price .num small{font-size:13px;font-weight:750;color:var(--muted);margin-left:2px}
+.price .sub{display:block;font-size:11.5px;font-weight:650;color:var(--faint);margin-top:3px}
+.pcard .desc{font-size:14.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+.feats{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.feats li{display:flex;gap:9px;font-size:14px;color:#3d4b5c;line-height:1.55;word-break:keep-all}
+.feats svg{width:16px;height:16px;flex:none;margin-top:3px;stroke:var(--teal);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pcard.kit .feats svg{stroke:#b46a10}
+.pcard-act{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:10px}
+.pcard-note{font-size:12px;color:var(--faint);text-align:center;line-height:1.55}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
-.step-n{width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:800;margin-bottom:12px}
-.step h4{font-size:15px;margin-bottom:6px}
-.step p{font-size:13px;color:var(--muted);line-height:1.65}
-.mig{margin-top:16px;display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:0 12px 12px 0;padding:14px 16px;font-size:12.8px;color:#4b5a6b;line-height:1.65;box-shadow:var(--shadow)}
-.mig b{color:var(--ink);font-weight:750}
-.mig svg{width:16px;height:16px;flex:none;margin-top:2px;stroke:var(--teal);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-
-/* iphone help */
-.help{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
-.help h3{font-size:21px;margin-bottom:10px}
-.help .desc{font-size:13.8px;color:var(--muted);line-height:1.7}
-.help-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
-.help-list li{display:flex;gap:10px;font-size:13.2px;color:#3f4a58;line-height:1.6}
-.help-list .k{flex:none;width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal);font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:2px}
-.help-list b{color:var(--ink);font-weight:750}
-.note-card{background:linear-gradient(180deg,#f7fafd,#fbfcfe);border:1px solid #e3ecf5;border-radius:14px;padding:20px}
-.note-card h4{font-size:13.5px;color:var(--brand2);margin-bottom:10px;letter-spacing:-.01em}
-.note-card p{font-size:12.8px;color:#4b5a6b;line-height:1.7}
-.note-card p + p{margin-top:8px}
-.note-card code{background:#eaf0f6;border:1px solid #dbe5ef;border-radius:5px;padding:1px 5px;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#24425f}
-
-/* code section */
-.code-band{background:linear-gradient(165deg,#0e2a47,#0a1c30 70%);color:#dfe8f2;border-radius:var(--radius);padding:40px;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
-.code-band::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 260px at 88% -10%,rgba(13,127,117,.35),transparent 70%);pointer-events:none}
-.code-band .in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:center}
-.code-band .eyebrow{color:#7fd8cd}
-.code-band .eyebrow .dot{background:#7fd8cd}
-.code-band h2{color:#fff;font-size:clamp(21px,2.6vw,28px)}
-.code-band p{margin-top:12px;font-size:14px;color:#b8c8da;line-height:1.75;max-width:520px}
-.code-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px;backdrop-filter:blur(6px)}
-.code-box .lbl{font-size:10.5px;font-weight:800;letter-spacing:.13em;color:#8ba6c2;margin-bottom:10px}
-.code-sample{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;letter-spacing:.06em;color:#fff;background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.28);border-radius:9px;padding:10px 12px;text-align:center}
-.code-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
-.code-list li{display:flex;justify-content:space-between;gap:10px;font-size:12.3px;color:#c3d3e3}
-.code-list b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.8px;color:#fff;letter-spacing:.04em}
-.code-hint{margin:12px 0 0;font-size:12.3px;line-height:1.6;color:#c3d3e3}
-.code-foot{margin-top:14px;font-size:11.5px;color:#93a9c1;line-height:1.6}
-.code-band a.mail{color:#8fe3d8;border-bottom:1px solid rgba(143,227,216,.4)}
-
-/* buy row */
-.buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
-.buy a{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
-.buy a:hover{border-color:#c9d5e2;transform:translateY(-2px)}
-.buy .n{font-size:13.5px;font-weight:750;color:var(--ink)}
-.buy .p{font-size:12px;color:var(--muted)}
-.buy .s{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--teal);margin-top:6px}
-
-/* custom build (1:1) */
-.cust{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:32px;align-items:center}
-.cust::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#12a196,#0b6b63)}
-.cust h2{font-size:clamp(20px,2.4vw,26px)}
-.cust .desc{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.75;max-width:560px}
-.cust-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
-.cust-list li{display:flex;gap:8px;font-size:13.2px;color:#3f4a58;line-height:1.55}
-.cust-list svg{width:15px;height:15px;flex:none;margin-top:2px;stroke:var(--teal);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.cust-act{background:linear-gradient(180deg,#f1faf8,#fbfdfc);border:1px solid var(--teal-line);border-radius:14px;padding:24px 22px;text-align:center}
-.cust-act .lbl{font-size:10.5px;font-weight:800;letter-spacing:.13em;color:var(--teal)}
-.cust-act p{margin-top:10px;font-size:12.6px;color:#4b5a6b;line-height:1.7;text-align:left}
-.cust-act .btn{width:100%;margin-top:15px;white-space:normal;line-height:1.4;text-align:center}
-.cust-act .small{margin-top:10px;font-size:11px;color:var(--faint);line-height:1.6}
-#apps,#compare,#how,#iphone,#code,#custom{scroll-margin-top:74px}
-
-/* footer */
-footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
-.f-in{max-width:1120px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
-.f-brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:800;font-size:14px;letter-spacing:-.02em}
-.f-brand .mark{background:linear-gradient(158deg,#2a5d8c,#12314c)}
-.f-note{font-size:11.8px;line-height:1.75;max-width:520px}
-.f-note b{color:#d6e2ee;font-weight:700}
-.f-links{display:flex;gap:14px;font-size:11.8px;flex-wrap:wrap}
-.f-links a:hover{color:#fff}
-
-/* ---------- compare ---------- */
-.cmp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
-.cmp-head h2{font-size:clamp(21px,2.6vw,28px)}
-.cmp-head p{margin-top:9px;color:var(--muted);font-size:14px;line-height:1.7;max-width:680px}
-.cmp-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:22px;font-size:13.6px}
-.cmp-table th,.cmp-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-.cmp-table thead th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:800;background:#fafbfd;border-bottom:1px solid var(--line-strong)}
-.cmp-table thead th small{display:block;font-size:11px;letter-spacing:0;text-transform:none;color:var(--faint);font-weight:600;margin-top:2px}
-.cmp-table th:first-child{width:32%;color:#3f4a58;font-weight:700;font-size:13.2px}
+/* compare */
+.cmp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);padding:34px;box-shadow:var(--sh1)}
+.cmp-head h2{font-size:clamp(23px,2.8vw,29px)}
+.cmp-head p{margin-top:12px;color:var(--muted);font-size:15.5px;line-height:1.72;max-width:700px;word-break:keep-all}
+.cmp-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:24px;font-size:14px}
+.cmp-table th,.cmp-table td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp-table thead th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:800;
+  background:#fafbfd;border-bottom:1px solid var(--line2)}
+.cmp-table thead th small{display:block;font-size:11.5px;letter-spacing:0;text-transform:none;color:var(--faint);font-weight:650;margin-top:2px}
+.cmp-table th:first-child{width:30%;color:#3d4b5c;font-weight:750;font-size:13.5px}
 .cmp-table thead th:first-child{color:var(--faint);font-weight:800;font-size:11px}
 .cmp-table thead th.kit{color:var(--amber);background:var(--amber-soft);border-bottom-color:var(--amber-line)}
-.cmp-table td.kit{background:#fffdf8;color:#3d3527;font-weight:600}
+.cmp-table td.kit{background:#fffdf8;color:#3f3524;font-weight:650}
 .cmp-table td.dim{color:var(--faint)}
 .cmp-table tbody tr:last-child td{border-bottom:none}
-.cmp-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.cmp-note{margin-top:12px;font-size:12px;color:var(--faint);line-height:1.65}
+.cmp-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.cmp-note{margin-top:14px;font-size:12.5px;color:var(--faint);line-height:1.65;word-break:keep-all}
+.cmp-note a{color:var(--brand2);font-weight:700}
 
-@media (max-width:760px){
-  .cmp-card{padding:22px 16px}
-  .cmp-table{font-size:12.6px}
-  .cmp-table th,.cmp-table td{padding:9px 7px}
-  .cmp-table th:first-child{width:36%}
-  .cmp-acts .btn{flex:1 1 100%}
+/* roi */
+.roi-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh1);padding:30px}
+.roi-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;margin-top:4px}
+.roi-in{display:grid;gap:14px;align-content:start}
+.roi-row{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;align-items:center}
+.roi-row-sel{grid-template-columns:minmax(0,1fr) 224px}
+.roi-row label{font-size:14px;font-weight:650;color:#3b4a5a}
+.roi-row input,.roi-row select{width:100%;font-family:inherit;font-size:15px;padding:10px 11px;border:1px solid var(--line2);
+  border-radius:10px;background:#fff;color:var(--ink)}
+.roi-row input:focus,.roi-row select:focus{outline:2px solid rgba(23,63,99,.22);outline-offset:1px;border-color:var(--brand2)}
+.roi-out{background:linear-gradient(180deg,#f8fbfd,#edf3f9);border:1px solid var(--line);border-radius:14px;padding:20px}
+.roi-out .k{font-size:12px;font-weight:700;color:var(--faint)}
+.roi-out .v{font-size:23px;font-weight:800;color:var(--ink);letter-spacing:-.025em;margin-top:3px}
+.roi-out .v small{font-size:13px;font-weight:700;color:var(--muted);margin-left:3px}
+.roi-out .cell{padding:11px 0;border-top:1px dashed var(--line2)}
+.roi-out .cell:first-child{border-top:none;padding-top:0}
+.roi-note{margin-top:16px;font-size:12.5px;color:var(--faint);line-height:1.7;word-break:keep-all}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px;box-shadow:var(--sh1)}
+.step-n{width:30px;height:30px;border-radius:9px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;
+  font-size:13px;font-weight:800;margin-bottom:14px}
+.step h4{font-size:16.5px;margin-bottom:7px}
+.step p{font-size:14px;color:var(--muted);line-height:1.7;word-break:keep-all}
+.mig{margin-top:20px;display:flex;gap:11px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-left:3px solid var(--teal);border-radius:0 12px 12px 0;padding:16px 18px;font-size:13.5px;color:#4a5869;
+  line-height:1.7;box-shadow:var(--sh1);word-break:keep-all}
+.mig b{color:var(--ink);font-weight:750}
+.mig svg{width:18px;height:18px;flex:none;margin-top:2px;stroke:var(--teal);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* iphone help */
+.help{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:32px;align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:34px;box-shadow:var(--sh1)}
+.help h3{font-size:23px;margin-bottom:10px}
+.help .desc{font-size:14.5px;color:var(--muted);line-height:1.72;word-break:keep-all}
+.help-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.help-list li{display:flex;gap:11px;font-size:14px;color:#3d4b5c;line-height:1.65;word-break:keep-all}
+.help-list .k{flex:none;width:22px;height:22px;border-radius:7px;background:var(--teal-soft);color:var(--teal);
+  font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.help-list b{color:var(--ink);font-weight:750}
+.note-card{background:linear-gradient(180deg,#f7fafd,#fbfcfe);border:1px solid #e2ebf5;border-radius:15px;padding:24px}
+.note-card h4{font-size:14.5px;color:var(--brand2);margin-bottom:12px}
+.note-card p{font-size:13.5px;color:#4a5869;line-height:1.75;word-break:keep-all}
+.note-card p + p{margin-top:10px}
+.note-card b{color:var(--ink);font-weight:750}
+
+/* access code band */
+.code-band{background:linear-gradient(160deg,#12324f,#0a1c2e 68%);color:#dfe8f2;border-radius:var(--r-xl);padding:44px;
+  position:relative;overflow:hidden;box-shadow:var(--sh3)}
+.code-band::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(620px 260px at 90% -14%,rgba(18,161,150,.34),transparent 70%)}
+.code-band .in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center}
+.code-band .eyebrow{color:#7fd8cd;margin-bottom:12px}
+.code-band .eyebrow .dot{background:#7fd8cd;box-shadow:0 0 0 3px rgba(127,216,205,.16)}
+.code-band h2{color:#fff;font-size:clamp(22px,2.8vw,30px)}
+.code-band p{margin-top:14px;font-size:14.5px;color:#b7c8db;line-height:1.75;max-width:520px;word-break:keep-all}
+.code-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px;backdrop-filter:blur(6px)}
+.code-box .lbl{font-size:10.5px;font-weight:800;letter-spacing:.13em;color:#8ba6c2;margin-bottom:10px}
+.code-sample{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:.09em;color:#fff;
+  background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.28);border-radius:10px;padding:11px 13px;text-align:center}
+.code-hint{margin:12px 0 0;font-size:12.5px;line-height:1.65;color:#c3d3e3}
+.code-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.code-list li{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:#c3d3e3}
+.code-list b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#fff;letter-spacing:.04em}
+.code-foot{margin-top:14px;font-size:12px;color:#93a9c1;line-height:1.65}
+.code-band a.mail{color:#8fe3d8;border-bottom:1px solid rgba(143,227,216,.4)}
+
+/* custom build */
+.cust{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);
+  box-shadow:var(--sh1);padding:38px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center}
+.cust::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#12a196,#0b6b63)}
+.cust h2{font-size:clamp(21px,2.5vw,27px)}
+.cust .desc{margin-top:12px;font-size:14.5px;color:var(--muted);line-height:1.75;max-width:560px;word-break:keep-all}
+.cust-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px}
+.cust-list li{display:flex;gap:9px;font-size:14px;color:#3d4b5c;line-height:1.6;word-break:keep-all}
+.cust-list svg{width:16px;height:16px;flex:none;margin-top:2px;stroke:var(--teal);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cust-act{background:linear-gradient(180deg,#f1faf8,#fbfdfc);border:1px solid var(--teal-line);border-radius:16px;padding:26px 24px;text-align:center}
+.cust-act .lbl{font-size:10.5px;font-weight:800;letter-spacing:.13em;color:var(--teal)}
+.cust-act p{margin-top:12px;font-size:13px;color:#4a5869;line-height:1.72;text-align:left;word-break:keep-all}
+.cust-act .btn{margin-top:16px;white-space:normal;line-height:1.45;text-align:center}
+.cust-act .small{margin-top:10px;font-size:11.5px;color:var(--faint);line-height:1.6}
+
+/* buy + refund */
+.buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.buy a{display:flex;flex-direction:column;gap:5px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;
+  box-shadow:var(--sh1);transition:border-color .15s,transform .15s,box-shadow .15s}
+.buy a:hover{border-color:#c6d2e1;transform:translateY(-2px);box-shadow:var(--sh2)}
+.buy .n{font-size:14.5px;font-weight:750;color:var(--ink);letter-spacing:-.02em}
+.buy .p{font-size:12.8px;color:var(--muted);line-height:1.55}
+.buy .s{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--teal);margin-top:8px}
+.checklist{margin:14px 0 0;padding:0;display:grid;gap:11px}
+.checklist li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3d4b5c;line-height:1.7;word-break:keep-all}
+.checklist b{color:var(--ink);font-weight:750}
+.checklist .k{flex:none;width:19px;height:19px;border-radius:50%;background:var(--brand-soft);color:var(--brand2);
+  font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.refund-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:30px;box-shadow:var(--sh1);margin-top:22px}
+.refund-card h3{font-size:18px}
+
+/* footer */
+footer{background:#0a1826;color:#9cb0c5;padding:44px 0 52px;margin-top:24px}
+.f-in{max-width:var(--maxw);margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+.f-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:15px;letter-spacing:-.02em}
+.f-brand .mark{background:linear-gradient(155deg,#2a5d8c,#12314c)}
+.f-note{font-size:12.5px;line-height:1.75;max-width:540px}
+.f-note b{color:#d6e2ee;font-weight:700}
+.f-links{display:flex;gap:16px;font-size:12.5px;flex-wrap:wrap}
+.f-links a:hover{color:#fff}
+.f-badges{margin-top:16px}
+
+/* anchors */
+#apps,#compare,#roi,#how,#iphone,#code,#custom,#preview,#features,#refund{scroll-margin-top:80px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-in{grid-template-columns:1fr;gap:44px;padding:56px 24px 64px}
+  .mock-wrap{max-width:520px}
+  .sec{padding:80px 0}
 }
 @media (max-width:900px){
-  .hero-in{grid-template-columns:1fr;gap:30px;padding:46px 22px 44px}
-  .mock{order:2;max-width:480px}
-  .apps{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-  .help{grid-template-columns:1fr;padding:24px}
-  .cust{grid-template-columns:1fr;padding:24px;gap:22px}
-  .code-band{padding:28px}
-  .code-band .in{grid-template-columns:1fr;gap:22px}
-  .buy{grid-template-columns:1fr}
-  section{padding:46px 0}
   .hd-nav{display:none}
+  .apps,.f3,.steps,.help,.cust,.code-band .in,.roi-grid{grid-template-columns:1fr}
+  .showcase{grid-template-columns:1fr}
+  .shot .img-wrap{height:240px;max-height:240px}
+  .shot img{height:100%}
+  .shot.wide{grid-template-columns:1fr}
+  .shot.wide .img-wrap{min-height:0;border-right:none;border-bottom:1px solid var(--line)}
+  .shot.wide figcaption{padding:16px 18px}
+  .code-band{padding:28px}
+  .help,.cust{padding:26px}
+  .cmp-card,.roi-card,.refund-card{padding:22px 18px}
+  .sec{padding:56px 0}
+  .sec-head{margin-bottom:28px}
+  .sec-head p{font-size:15px}
 }
-/* ---------- buyer trust (구매 전 확인) ---------- */
-.trust{margin-top:15px;display:grid;gap:7px;max-width:540px}
-.trust .t{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#41505f;line-height:1.55;word-break:keep-all}
-.trust .t svg{width:14px;height:14px;flex:none;margin-top:2px;stroke:var(--brand2);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.trust .t b{font-weight:750;color:var(--ink)}
-.preview-link{display:inline-flex;align-items:center;gap:7px;margin-top:13px;font-size:13px;font-weight:750;color:var(--brand2);border-bottom:1px solid rgba(23,63,99,.3);padding-bottom:1px}
-.preview-link:hover{color:var(--brand)}
-.split{margin-top:11px;font-size:12.6px;color:#41505f;line-height:1.55;word-break:keep-all;max-width:540px}
-.split b{color:var(--ink);font-weight:750}
-
-/* ---------- ROI calculator ---------- */
-.roi-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
-.roi-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:6px}
-.roi-in{display:grid;gap:12px;align-content:start}
-.roi-row{display:grid;grid-template-columns:minmax(0,1fr) 138px;gap:10px;align-items:center}
-.roi-row-sel{grid-template-columns:minmax(0,1fr) 218px}
-.roi-row label{font-size:13px;font-weight:650;color:#3b4a5a}
-.roi-row input,.roi-row select{width:100%;font-family:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line-strong);border-radius:9px;background:#fff;color:var(--ink)}
-.roi-row input:focus,.roi-row select:focus{outline:2px solid rgba(23,63,99,.25);outline-offset:1px;border-color:var(--brand2)}
-.roi-out{background:linear-gradient(180deg,#f7fafc,#edf3f9);border:1px solid var(--line);border-radius:14px;padding:18px}
-.roi-out .k{font-size:11.5px;font-weight:700;color:var(--faint);letter-spacing:.02em}
-.roi-out .v{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-top:2px}
-.roi-out .v small{font-size:12.5px;font-weight:650;color:var(--muted);margin-left:3px}
-.roi-out .cell{padding:10px 0;border-top:1px dashed var(--line-strong)}
-.roi-out .cell:first-child{border-top:none;padding-top:0}
-.roi-note{margin-top:14px;font-size:11.8px;color:var(--faint);line-height:1.7}
-.checklist{margin:12px 0 0;padding:0;display:grid;gap:9px}
-.checklist li{list-style:none;display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#3b4a5a;line-height:1.6}
-.checklist b{color:var(--ink)}
-.checklist .k{flex:none;width:17px;height:17px;border-radius:50%;background:var(--brand-soft);color:var(--brand2);font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
-@media (max-width:760px){
-  .roi-card{padding:20px 16px}
-  .roi-grid{grid-template-columns:1fr;gap:18px}
-  .roi-row{grid-template-columns:1fr 112px}
-  .roi-row-sel{grid-template-columns:1fr;gap:6px}
-  .roi-out .v{font-size:19px}
+@media (max-width:480px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .hd-in{padding:9px 18px;gap:10px}
+  .bname{font-size:14.5px}
+  .btag{display:none}
+  .hd-cta{height:34px;padding:0 11px;font-size:12.5px}
+  .hero h1{font-size:31px}
+  .hero .lede{font-size:15.5px;margin-top:16px}
+  .cta{gap:10px;margin-top:24px}
+  .cta .btn{width:100%}
+  .chips{gap:8px 14px;margin-top:20px}
+  .chip{font-size:12.5px}
+  .mock-b{padding:14px}
+  .mock-total > b{font-size:16px}
+  .price .num{font-size:23px}
+  .f-in{flex-direction:column}
+  .f-in > div:last-child{text-align:left !important}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
+@media print{.hd,.hero::after{display:none}}
 </style>
 </head>
 <body data-lang="ko">
@@ -370,22 +482,22 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
       <span class="btag">WEB</span>
     </a>
     <nav class="hd-nav" aria-label="주요 섹션">
-      <a href="#apps" class="ko">제품</a>
-      <a href="#apps" class="en">Products</a>
+      <a href="#apps" class="ko">제품·가격</a>
+      <a href="#apps" class="en">Plans</a>
       <a href="#compare" class="ko">Lite vs Kit</a>
       <a href="#compare" class="en">Lite vs Kit</a>
       <a href="#roi" class="ko">본전 계산</a>
       <a href="#roi" class="en">Break-even</a>
       <a href="#how" class="ko">사용법</a>
-      <a href="#how" class="en">How to use</a>
-      <a href="#iphone" class="ko">아이폰 안내</a>
-      <a href="#iphone" class="en">iPhone guide</a>
+      <a href="#how" class="en">How it works</a>
       <a href="#code" class="ko">액세스 코드</a>
       <a href="#code" class="en">Access code</a>
       <a href="#custom" class="ko">맞춤 제작</a>
       <a href="#custom" class="en">Custom build</a>
     </nav>
     <span class="hd-sp"></span>
+    <a class="hd-cta ko" href="lite-ko/">무료로 시작</a>
+    <a class="hd-cta en" href="lite-en/">Start free</a>
     <button class="langbtn" id="langBtn" type="button" aria-label="언어 바꾸기 / Switch language">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>
       <span id="langLabel">EN</span>
@@ -395,93 +507,165 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
 
 <main id="main">
 
-  <!-- ================= HERO ================= -->
+  <!-- ================= 01 HERO ================= -->
   <div class="hero">
     <div class="hero-in">
       <div>
-        <div class="eyebrow"><span class="dot"></span><span class="ko">NEXORA LABS · 인테리어 견적 도구</span><span class="en">NEXORA LABS · INTERIOR ESTIMATING</span></div>
-        <h1 class="ko">인테리어·시공 견적서,<br>링크 하나로 오늘 바로</h1>
-        <h1 class="en">Estimates for interior<br>&amp; construction crews</h1>
-        <p class="lede ko">원가와 목표 마진을 넣으면 판매 단가와 <b>얼마까지 깎아도 남는지</b>가 같이 계산되고, A4 견적서로 인쇄·PDF 저장까지 됩니다. 설치·회원가입 없이 지금 열리고, 견적은 내 기기 브라우저에만 저장되며 JSON으로 다른 기기로 옮길 수 있습니다.</p>
-        <p class="lede en">Enter your cost and target margin — the selling price and the lowest price you can discount to are worked out together, then print or save a one-page estimate as PDF. No install, no sign-up, and your estimates stay <b>on your device</b>, never on a server.</p>
+        <div class="eyebrow"><span class="dot"></span><span class="ko">NEXORA LABS · 인테리어·시공 견적 도구</span><span class="en">NEXORA LABS · INTERIOR ESTIMATING</span></div>
+        <h1 class="ko">인테리어·시공 견적,<br><span class="hl">원가 계산부터 견적서까지</span></h1>
+        <h1 class="en">From job costs to<br><span class="hl">client-ready estimates</span></h1>
+        <p class="lede ko">품목별 원가와 목표 마진을 넣으면 <b>판매 단가와 얼마까지 깎아도 남는지</b>가 함께 계산되고, 부가세를 더해 A4 견적서로 인쇄·PDF 저장까지 이어집니다.</p>
+        <p class="lede en">Enter your line-item costs and target margin — the selling price and the lowest price you can discount to are worked out together, VAT included, ready to print as a one-page estimate or save as PDF.</p>
+
         <div class="cta">
           <a class="btn teal lg ko" href="lite-ko/">무료 Lite 바로 시작</a>
           <a class="btn teal lg en" href="lite-en/">Start free Lite</a>
-          <a class="btn primary lg ko" href="https://nexoralabs112.gumroad.com/l/business-kit?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=quote_desk_kit&amp;utm_content=hub_hero" target="_blank" rel="noopener">Business Kit 39,000원 구매</a>
-          <a class="btn primary lg en" href="https://nexoralabs112.gumroad.com/l/business-kit?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=quote_desk_kit&amp;utm_content=hub_hero" target="_blank" rel="noopener">Buy Business Kit · $27</a>
+          <a class="btn lg ko" href="#apps">Business Kit 39,000원 · 화면 먼저 보기</a>
+          <a class="btn lg en" href="#apps">Business Kit · $27 · see it first</a>
         </div>
-        <a class="preview-link ko" href="kit-preview/">구매 전에 Kit 화면 먼저 보기 (실제 화면 5장) →</a>
-        <a class="preview-link en" href="kit-preview/#en">See the Kit screens before you buy (5 real screenshots) →</a>
-        <p class="split ko"><b>Lite 0원</b> — 견적 1건 · 기본 계산 · 견적서 출력 &nbsp;|&nbsp; <b>Kit 39,000원 (1회 결제)</b> — 여러 건 저장 · 문자 40종 · 서명 · 대시보드</p>
-        <p class="split en"><b>Lite $0</b> — one quote · core calculator · PDF &nbsp;|&nbsp; <b>Kit $27</b> — saved estimates · 20 scripts · signature · dashboard</p>
-        <div class="trust">
-          <div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko"><b>설치 불필요</b> · 데이터는 내 기기 · 백업 파일(JSON) 언제든 내보내기</span><span class="en"><b>Nothing to install</b> · data stays on your device · export to JSON anytime</span></div>
-          <div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">기본 기능의 <b>오류 수정 지원</b> · 맞춤 제작은 별도</span><span class="en"><b>Bug fixes</b> for what ships with it · custom work is separate</span></div>
-          <div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko"><b>환불</b>: 파일 받기 전 전액, 받은 뒤 제한(파일 오류는 확인 후 교환·환불) <a href="#refund" style="color:var(--brand2);text-decoration:underline">자세히</a></span><span class="en"><b>Refunds</b>: full before delivery, limited after (broken files exchanged or refunded after we check) <a href="#refund" style="color:var(--brand2);text-decoration:underline">details</a></span></div>
-        </div>
-        <p class="cta-note ko">이미 구매하셨다면 <a href="kit-ko/">액세스 코드로 열기 →</a> · $27은 카드사 환율로 원화 청구</p>
-        <p class="cta-note en">Already bought the Kit? <a href="kit-en/">Open it with your access code →</a></p>
-        <p class="cta-note ko" style="margin-top:4px">품목·서식이 다르면 <a href="https://soomgo.com/profile/users/19533701?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=custom_build&amp;utm_content=hub_hero">1:1 맞춤 제작 문의 →</a></p>
-        <p class="cta-note en" style="margin-top:4px">Items or forms differ? <a href="https://soomgo.com/profile/users/19533701?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=custom_build&amp;utm_content=hub_hero_en">Ask for a custom build →</a></p>
+
         <div class="chips">
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">설치 없음</span><span class="en">Nothing to install</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">설치·회원가입 없음</span><span class="en">Nothing to install</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">견적은 내 브라우저에 저장</span><span class="en">Saved in your browser</span></span>
           <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">아이폰 · 아이패드 · PC</span><span class="en">iPhone · iPad · desktop</span></span>
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">데이터는 내 기기에만</span><span class="en">Data stays on your device</span></span>
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">오프라인 동작</span><span class="en">Works offline</span></span>
         </div>
+
+        <p class="hero-note ko">이미 구매하셨다면 <a href="kit-ko/">액세스 코드로 열기 →</a></p>
+        <p class="hero-note en">Already bought the Kit? <a href="kit-en/">Open it with your access code →</a></p>
       </div>
 
-      <div class="mock" aria-hidden="true">
-        <div class="mock-bar"><i></i><i></i><i></i><span class="url">nexora-quote-desk</span></div>
-        <div class="mock-b">
-          <div class="mock-hd"><span class="mock-title"><span class="ko">견적 작성</span><span class="en">New estimate</span></span><span class="mock-pill">KIT</span></div>
-          <div class="mock-grid">
-            <div class="mock-field"><b><span class="ko">고객명</span><span class="en">Customer</span></b><span><span class="ko">김*수</span><span class="en">J. Kim</span></span></div>
-            <div class="mock-field"><b><span class="ko">현장</span><span class="en">Site</span></b><span><span class="ko">서울 송파구 아파트 24평</span><span class="en">2-bed flat, 86 m²</span></span></div>
-            <div class="mock-field"><b><span class="ko">원가 합계</span><span class="en">Total cost</span></b><span>2,940,000</span></div>
-            <div class="mock-field"><b><span class="ko">판매 단가</span><span class="en">Selling price</span></b><span>3,402,000</span></div>
+      <div class="mock-wrap">
+        <div class="mock" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i><span class="url">nexoralabs.kr/lite-ko</span></div>
+          <div class="mock-b">
+            <div class="mock-hd"><span class="mock-title"><span class="ko">견적 작성</span><span class="en">New estimate</span></span><span class="mock-pill">KIT</span></div>
+            <div class="mock-grid">
+              <div class="mock-field"><b><span class="ko">고객명</span><span class="en">Customer</span></b><span><span class="ko">김*수</span><span class="en">J. Kim</span></span></div>
+              <div class="mock-field"><b><span class="ko">현장</span><span class="en">Site</span></b><span><span class="ko">서울 송파구 아파트 24평</span><span class="en">2-bed flat, 86 m²</span></span></div>
+              <div class="mock-field"><b><span class="ko">원가 합계</span><span class="en">Total cost</span></b><span>2,940,000</span></div>
+              <div class="mock-field"><b><span class="ko">판매 단가</span><span class="en">Selling price</span></b><span>3,402,000</span></div>
+            </div>
+            <div class="mock-rows">
+              <div class="mock-row"><span><span class="ko">자재비</span><span class="en">Materials</span></span><b>1,820,000</b></div>
+              <div class="mock-row"><span><span class="ko">노무비</span><span class="en">Labor</span></span><b>1,120,000</b></div>
+              <div class="mock-row"><span><span class="ko">부가세 (10%)</span><span class="en">Tax (10%)</span></span><b>340,200</b></div>
+            </div>
+            <div class="mock-total"><span><span class="ko">총 합계</span><span class="en">Total</span></span><b><span class="ko">3,742,200원</span><span class="en">3,742,200</span></b></div>
+            <div class="mock-foot"><span class="mock-tag ok"><span class="ko">마진 안전</span><span class="en">Margin OK</span></span><span class="mock-tag"><span class="ko">할인 바닥선</span><span class="en">Discount floor</span></span><span class="mock-tag ok"><span class="ko">PDF 준비</span><span class="en">PDF ready</span></span></div>
           </div>
-          <div class="mock-rows">
-            <div class="mock-row"><span><span class="ko">자재비</span><span class="en">Materials</span></span><b>1,820,000</b></div>
-            <div class="mock-row"><span><span class="ko">노무비</span><span class="en">Labor</span></span><b>1,120,000</b></div>
-            <div class="mock-row"><span><span class="ko">부가세 (10%)</span><span class="en">Tax (10%)</span></span><b>340,200</b></div>
-          </div>
-          <div class="mock-total"><span><span class="ko">총 합계</span><span class="en">Total</span></span><b><span class="ko">3,742,200원</span><span class="en">3,742,200</span></b></div>
-          <div class="mock-foot"><span class="mock-tag"><span class="ko">마진 안전</span><span class="en">Margin OK</span></span><span class="mock-tag"><span class="ko">서명 완료</span><span class="en">Signed</span></span><span class="mock-tag"><span class="ko">PDF 준비</span><span class="en">PDF ready</span></span></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= APPS ================= -->
-  <section id="apps">
+  <!-- ================= 02 실제 화면 ================= -->
+  <section id="preview" class="sec">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow"><span class="dot"></span><span class="ko">제품</span><span class="en">PRODUCTS</span></div>
+        <div class="eyebrow"><span class="dot"></span><span class="ko">실제 화면</span><span class="en">WHAT IT LOOKS LIKE</span></div>
+        <h2 class="ko">말로 설명하기 전에, 화면을 먼저 보세요</h2>
+        <h2 class="en">See the screens before you read another word</h2>
+        <p class="ko">아래는 홍보용 그림이 아니라 <b>지금 쓰이는 Business Kit 화면을 샘플 데이터로 띄워 그대로 캡처한 것</b>입니다. 실제 고객 정보는 들어 있지 않습니다. 견적 입력, 마진 대시보드, A4 견적서가 같은 화면 안에서 이어집니다.</p>
+        <p class="en">These are captures of the <b>Business Kit as it runs today, opened with sample data</b> — no real customer information. Estimate entry, the margin dashboard and the one-page A4 estimate live in one screen.</p>
+      </div>
+
+      <div class="showcase">
+        <figure class="shot">
+          <div class="shot-bar"><i></i><i></i><i></i><span>01 · <span class="ko">견적 입력</span><span class="en">Estimate entry</span></span></div>
+          <span class="img-wrap"><img src="kit-preview/hub-01-quote.jpg" width="820" height="697" loading="lazy" decoding="async"
+               alt="Quote Desk Business Kit 견적 입력 화면 — 고객·현장 정보, 품목 4줄, 오른쪽 원가·마진·부가세 합계"></span>
+          <figcaption><b class="ko">견적 입력 — 품목·원가·판매 단가</b><b class="en">Estimate entry — items, cost, price</b><span class="ko">품목을 넣으면 오른쪽에서 원가·마진·부가세·합계가 같이 계산됩니다.</span><span class="en">Add line items and cost, margin, VAT and total update on the right.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-bar"><i></i><i></i><i></i><span>02 · <span class="ko">마진 대시보드</span><span class="en">Dashboard</span></span></div>
+          <span class="img-wrap"><img src="kit-preview/hub-04-dashboard.jpg" width="758" height="536" loading="lazy" decoding="async"
+               alt="Quote Desk Business Kit 마진 대시보드 — 발행 건수·공급가·수주·평균 마진과 월별 그래프"></span>
+          <figcaption><b class="ko">마진 대시보드</b><b class="en">Margin dashboard</b><span class="ko">이번 달 발행·수주·마진을 저장된 견적에서 집계합니다.</span><span class="en">Sent, won and margin for the month, totalled from saved estimates.</span></figcaption>
+        </figure>
+        <figure class="shot wide">
+          <span class="img-wrap"><img src="kit-preview/hub-05-sheet.jpg" width="580" height="349" loading="lazy" decoding="async"
+               alt="Quote Desk Business Kit A4 견적서 인쇄 화면 — 품목·공급가액·부가세·합계와 서명란"></span>
+          <figcaption><b class="ko">03 · A4 견적서 — 인쇄 / PDF</b><b class="en">03 · A4 estimate — print / PDF</b><span class="ko">품목과 공급가액·부가세·합계가 한 장에 정리되고, 그대로 인쇄하거나 PDF로 저장합니다. 화면 아래 계약금·잔금도 자동으로 계산됩니다.</span><span class="en">Items, price, VAT and total on one page, printed or saved as PDF. The deposit and balance below are calculated too.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="shots-foot">
+        <p class="ko">Kit 기준 화면입니다. 무료 Lite는 같은 화면에서 품목 12줄·견적 1건까지 쓸 수 있습니다.</p>
+        <p class="en">Screens from the Kit. The free Lite uses the same screen, up to 8 line items and one estimate.</p>
+        <a class="link-arrow ko" href="kit-preview/">화면 5장 전체 보기 →</a>
+        <a class="link-arrow en" href="kit-preview/#en">See all five screens →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 무엇을 계산하나 ================= -->
+  <section id="features" class="sec alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow"><span class="dot"></span><span class="ko">하는 일</span><span class="en">WHAT IT DOES</span></div>
+        <h2 class="ko">견적에서 돈이 새는 곳 세 군데를 계산합니다</h2>
+        <h2 class="en">It does the three calculations where estimating loses money</h2>
+        <p class="ko">견적은 결국 숫자 세 개입니다. 원가, 얼마에 팔지, 얼마까지 깎아도 되는지. 이 셋을 한 화면에서 같이 계산합니다.</p>
+        <p class="en">An estimate is three numbers: what it costs you, what you sell it for, and how low you can go. This calculates all three in one screen.</p>
+      </div>
+
+      <div class="f3">
+        <div class="fcard">
+          <div class="fcard-n">01 · COST → PRICE</div>
+          <h3 class="ko">원가에서 판매 단가</h3>
+          <h3 class="en">Cost into a selling price</h3>
+          <p class="ko">품목별 원가와 목표 마진을 넣으면 판매 단가가 채워집니다. 자재비·노무비를 나눠 넣어도 합계가 바로 나옵니다.</p>
+          <p class="en">Enter line costs and a target margin and the selling price fills in. Split materials and labour; the total follows.</p>
+          <div class="ex ko">자재비 <b>1,820,000</b> + 노무비 <b>1,120,000</b> → 원가 <b>2,940,000</b></div>
+          <div class="ex en">Materials <b>1,820,000</b> + labour <b>1,120,000</b> → cost <b>2,940,000</b></div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-n">02 · MARGIN FLOOR</div>
+          <h3 class="ko">얼마까지 깎아도 남는지</h3>
+          <h3 class="en">How far you can discount</h3>
+          <p class="ko">목표 마진과 최소 마진을 직접 정하면, 그 아래로 내려가는 순간 마진 신호가 바뀝니다. 감으로 깎지 않아도 됩니다.</p>
+          <p class="en">Set a target and a floor; the margin signal changes the moment a price drops below it. No guessing on the phone.</p>
+          <div class="ex ko">원가 <b>2,940,000</b> · 판매 단가 <b>3,402,000</b> → 마진 <b>462,000</b></div>
+          <div class="ex en">Cost <b>2,940,000</b> · price <b>3,402,000</b> → margin <b>462,000</b></div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-n">03 · VAT → PAPER</div>
+          <h3 class="ko">부가세를 더해 견적서로</h3>
+          <h3 class="en">VAT added, onto paper</h3>
+          <p class="ko">부가세 10%를 더한 총 합계가 계산되고, 그대로 A4 견적서로 인쇄하거나 PDF로 저장해 고객에게 보냅니다.</p>
+          <p class="en">VAT at 10% is added for the grand total, then printed as an A4 estimate or saved as a PDF to send.</p>
+          <div class="ex ko">공급가 <b>3,402,000</b> + 부가세 <b>340,200</b> → 총 합계 <b>3,742,200</b></div>
+          <div class="ex en">Price <b>3,402,000</b> + VAT <b>340,200</b> → total <b>3,742,200</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 제품·가격 ================= -->
+  <section id="apps" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow"><span class="dot"></span><span class="ko">제품·가격</span><span class="en">PLANS</span></div>
         <h2 class="ko">무료로 시작하고, 필요할 때 Kit으로</h2>
         <h2 class="en">Start free, upgrade to the Kit when you need it</h2>
-        <p class="ko">두 제품 모두 같은 화면에서 열립니다. Lite는 누구나 바로, Business Kit은 구매 후 받은 액세스 코드로 엽니다.</p>
-        <p class="en">Both open in the same window. Lite is open to everyone; the Business Kit unlocks with the access code you receive after purchase.</p>
+        <p class="ko">두 제품 모두 같은 화면에서 열립니다. <b>Lite는 누구나 바로</b>, Business Kit은 구매 후 받은 액세스 코드로 엽니다. 가격은 1회 결제입니다.</p>
+        <p class="en">Both open in the same window. <b>Lite is open to everyone</b>; the Business Kit unlocks with the access code from your purchase. One-time payment.</p>
       </div>
 
       <div class="apps">
-        <!-- Lite -->
         <div class="pcard">
           <div class="pcard-top">
-            <div>
-              <div class="pcard-tag">FREE</div>
-              <h3 style="margin-top:12px">Quote Lite</h3>
-            </div>
-            <div class="price"><span class="ko">0원</span><span class="en">$0</span><small><span class="ko">무료 · $0</span><span class="en">free</span></small></div>
+            <div><div class="pcard-tag">FREE</div><h3>Quote Lite</h3></div>
+            <div class="price"><div class="num"><span class="ko">0원</span><span class="en">$0</span></div><span class="sub ko">영구 무료</span><span class="sub en">free forever</span></div>
           </div>
-          <p class="desc ko">원가·마진 계산부터 견적서 인쇄까지, 견적의 기본 동선을 그대로 담았습니다. 코드 없이 바로 시작하세요.</p>
+          <p class="desc ko">원가·마진 계산부터 견적서 인쇄까지, 견적의 기본 동선을 그대로 담았습니다. 코드 없이 지금 바로.</p>
           <p class="desc en">Cost, margin and a printable estimate — the essential flow, free. No code needed.</p>
           <ul class="feats">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">품목·원가·판매가 계산, 마진 신호등</span><span class="en">Line items, cost and margin signal</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">품목·원가·판매가 계산, 마진 신호등 (품목 12줄)</span><span class="en">Line items, cost and margin signal (8 lines)</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">면적 환산(평↔㎡), 부가세 포함 계산</span><span class="en">Area conversion and VAT handling</span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">견적서 미리보기와 인쇄 / PDF</span><span class="en">Estimate preview, print or save as PDF</span></li>
           </ul>
-          <div class="pcard-act" style="margin-top:auto">
+          <div class="pcard-act">
             <a class="btn teal ko" href="lite-ko/">한국어 Lite 열기</a>
             <a class="btn teal en" href="lite-en/">Open Lite (English)</a>
             <span class="pcard-note ko">로그인 없이 즉시 실행</span>
@@ -489,49 +673,48 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
           </div>
         </div>
 
-        <!-- Kit -->
         <div class="pcard kit">
           <div class="pcard-top">
-            <div>
-              <div class="pcard-tag">BUSINESS KIT</div>
-              <h3 style="margin-top:12px">Quote Desk Kit</h3>
-            </div>
-            <div class="price"><span class="ko">39,000원</span><span class="en">$27</span><small><span class="ko">$27 · 주력 상품</span><span class="en">$27 · the main product</span></small></div>
+            <div><div class="pcard-tag"><span class="ko">BUSINESS KIT · 주력</span><span class="en">BUSINESS KIT · MAIN</span></div><h3>Quote Desk Kit</h3></div>
+            <div class="price"><div class="num"><span class="ko">39,000<small>원</small></span><span class="en">$27</span></div><span class="sub ko">1회 결제 · 계속 사용</span><span class="sub en">one payment, keep it</span></div>
           </div>
           <p class="desc ko">견적을 쓰는 도구를 넘어, 상담부터 서명·AS까지 이어지는 실무 한 벌. 구매자 코드로 열립니다.</p>
           <p class="desc en">More than a calculator: presets, customer scripts, signature and after-service paperwork in one kit.</p>
           <ul class="feats">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">업종 프리셋 3종 (인테리어·창호·시공)</span><span class="en">3 industry presets (interior, windows, build)</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">고객 응대 문자 40종 (문의·견적·미응답·AS 11가지 상황)</span><span class="en">20 customer scripts across 7 moments, from first reply to warranty</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">현장 서명 패드, 저장·백업·복원, 견적서 PDF</span><span class="en">On-site signature, save/backup, PDF output</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">품목 500줄 · 견적 여러 건 저장·검색·상태 관리</span><span class="en">50 line items · many saved estimates, searchable, status</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">고객 응대 문자 40종 (11가지 상황) · 이름·금액 자동 치환</span><span class="en">40 customer scripts across 11 moments, names and amounts filled in</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">업종 프리셋 3종 · 현장 서명 패드 · 전체 백업·복원</span><span class="en">3 trade presets · on-site signature pad · full backup</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="ko">이번 달 발행·수주·마진 대시보드</span><span class="en">Sent, won and margin dashboard for the month</span></li>
           </ul>
-          <div class="pcard-act" style="margin-top:auto">
+          <div class="pcard-act">
             <a class="btn primary ko" href="https://nexoralabs112.gumroad.com/l/business-kit?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=quote_desk_kit&amp;utm_content=hub_card_kit" target="_blank" rel="noopener">39,000원으로 구매하기</a>
             <a class="btn primary en" href="https://nexoralabs112.gumroad.com/l/business-kit?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=quote_desk_kit&amp;utm_content=hub_card_kit" target="_blank" rel="noopener">Buy the Kit · $27</a>
             <a class="btn ko" href="kit-ko/">액세스 코드로 열기</a>
             <a class="btn en" href="kit-en/">Unlock with access code</a>
             <span class="pcard-note ko">Gumroad 카드 결제 · 코드는 구매 메일로</span>
             <span class="pcard-note en">Card payment on Gumroad · code by email</span>
+            <p class="pcard-note ko" style="margin-top:2px">데이터는 내 브라우저에 저장 · JSON 내보내기 · <a href="#refund" style="color:var(--brand2);font-weight:700">환불·지원 범위 보기</a></p>
+            <p class="pcard-note en" style="margin-top:2px">Saved in your browser · JSON export · <a href="#refund" style="color:var(--brand2);font-weight:700">refunds &amp; support</a></p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= COMPARE ================= -->
-  <section id="compare" class="tight" style="padding-top:0">
+  <!-- ================= 05 COMPARE ================= -->
+  <section id="compare" class="sec" style="padding-top:0">
     <div class="wrap">
       <div class="cmp-card">
         <div class="cmp-head">
           <div class="eyebrow"><span class="dot"></span><span class="ko">LITE vs BUSINESS KIT</span><span class="en">LITE vs BUSINESS KIT</span></div>
           <h2 class="ko">무료 Lite로 충분한가요?</h2>
           <h2 class="en">Is the free Lite enough?</h2>
-          <p class="ko">오늘 견적 한 장을 내는 데는 Lite로 충분합니다. 그런데 견적이 쌓이고, 문자와 서명이 붙고, 지난달 마진을 되짚는 순간부터는 Kit이 필요합니다. 실제로 막히는 지점은 아래 네 가지입니다.</p>
-          <p class="en">Lite is enough to send one estimate today. Once estimates pile up — messages, signatures and last month's margin come with them — you need the Kit. These are the four places people actually get stuck.</p>
+          <p class="ko">오늘 견적 한 장을 내는 데는 Lite로 충분합니다. 그런데 견적이 쌓이고, 문자와 서명이 붙고, 지난달 마진을 되짚는 순간부터는 Kit이 필요합니다. 실제로 막히는 지점은 아래 여덟 가지입니다.</p>
+          <p class="en">Lite is enough to send one estimate today. Once estimates pile up — messages, signatures and last month's margin come with them — you need the Kit. These are the eight places people actually get stuck.</p>
         </div>
 
         <table class="cmp-table ko">
-          <thead><tr><th>기능</th><th>Lite <small>무료</small></th><th class="kit">Business Kit <small>39,000원</small></th></tr></thead>
+          <thead><tr><th>기능</th><th>Lite <small>무료</small></th><th class="kit">Business Kit <small>39,000원 · 1회</small></th></tr></thead>
           <tbody>
             <tr><td>품목 줄 수</td><td class="dim">12줄</td><td class="kit">500줄</td></tr>
             <tr><td>견적 저장</td><td class="dim">작성 중 1건만 (이력 없음)</td><td class="kit">여러 건 저장 · 검색 · 발행/수주/보류 관리</td></tr>
@@ -545,11 +728,11 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
         </table>
 
         <table class="cmp-table en">
-          <thead><tr><th>Capability</th><th>Lite <small>free</small></th><th class="kit">Business Kit <small>$27</small></th></tr></thead>
+          <thead><tr><th>Capability</th><th>Lite <small>free</small></th><th class="kit">Business Kit <small>$27 · one payment</small></th></tr></thead>
           <tbody>
             <tr><td>Line items per estimate</td><td class="dim">8</td><td class="kit">50</td></tr>
             <tr><td>Saved estimates</td><td class="dim">One draft only</td><td class="kit">Many, searchable, with status (sent / won / on hold)</td></tr>
-            <tr><td>Customer messages</td><td class="dim">One copy-as-text summary</td><td class="kit">20 scripts · 7 moments · auto-filled names and amounts</td></tr>
+            <tr><td>Customer messages</td><td class="dim">One copy-as-text summary</td><td class="kit">40 scripts · 11 moments · names and amounts filled in</td></tr>
             <tr><td>Trade presets</td><td class="dim">—</td><td class="kit">3 (interior, windows, general contracting)</td></tr>
             <tr><td>On-site signature</td><td class="dim">—</td><td class="kit">Signature pad, saved onto the estimate</td></tr>
             <tr><td>Backup &amp; restore</td><td class="dim">One estimate as JSON</td><td class="kit">Full backup and restore</td></tr>
@@ -564,14 +747,14 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
           <a class="btn primary lg ko" href="https://nexoralabs112.gumroad.com/l/business-kit?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=quote_desk_kit&amp;utm_content=hub_compare" target="_blank" rel="noopener">Business Kit 39,000원 구매</a>
           <a class="btn primary lg en" href="https://nexoralabs112.gumroad.com/l/business-kit?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=quote_desk_kit&amp;utm_content=hub_compare" target="_blank" rel="noopener">Get the Business Kit · $27</a>
         </div>
-        <p class="cmp-note ko">한 번 결제하면 계속 쓰는 라이선스입니다. 구매 후 받은 액세스 코드를 <a href="kit-ko/" style="color:var(--brand2);font-weight:700">Business Kit 페이지</a>에 입력하면 바로 열립니다.</p>
-        <p class="cmp-note en">One payment, a permanent licence. Enter the access code from your receipt on the <a href="kit-en/" style="color:var(--brand2);font-weight:700">Business Kit page</a> and it opens.</p>
+        <p class="cmp-note ko">한 번 결제하면 계속 쓰는 라이선스입니다. 구매 후 받은 액세스 코드를 <a href="kit-ko/">Business Kit 페이지</a>에 입력하면 바로 열립니다.</p>
+        <p class="cmp-note en">One payment, a permanent licence. Enter the access code from your receipt on the <a href="kit-en/">Business Kit page</a> and it opens.</p>
       </div>
     </div>
   </section>
 
-  <!-- ================= ROI (구매자 본전 계산) ================= -->
-  <section id="roi" class="tight" style="padding-top:0">
+  <!-- ================= 06 ROI ================= -->
+  <section id="roi" class="sec alt" style="padding-top:72px;padding-bottom:72px">
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow"><span class="dot"></span><span class="ko">본전 계산</span><span class="en">BREAK-EVEN</span></div>
@@ -611,13 +794,13 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
     </div>
   </section>
 
-  <!-- ================= HOW ================= -->
-  <section id="how" class="tight" style="background:#eef2f7">
+  <!-- ================= 07 HOW ================= -->
+  <section id="how" class="sec">
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow"><span class="dot"></span><span class="ko">사용법</span><span class="en">HOW IT WORKS</span></div>
-        <h2 class="ko">세 단계면 끝</h2>
-        <h2 class="en">Three steps</h2>
+        <h2 class="ko">세 단계면 견적서 한 장이 나옵니다</h2>
+        <h2 class="en">Three steps to a finished estimate</h2>
       </div>
       <div class="steps">
         <div class="step">
@@ -650,8 +833,8 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
     </div>
   </section>
 
-  <!-- ================= IPHONE ================= -->
-  <section id="iphone">
+  <!-- ================= 08 IPHONE ================= -->
+  <section id="iphone" class="sec" style="padding-top:0">
     <div class="wrap">
       <div class="help">
         <div>
@@ -673,15 +856,15 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
           <p class="en">Tap <b>Print / PDF</b>, then <b>pinch to zoom</b> the preview — the hidden <b>Share</b> button appears. Choose <b>Save to Files</b>.</p>
           <p class="ko">받는 분께 보낼 때는 카카오톡·메일 첨부로 바로 보내면 됩니다. 종이 없이도 서명된 견적서를 주고받을 수 있습니다.</p>
           <p class="en">Send it straight through KakaoTalk or mail — a signed estimate, no paper needed.</p>
-          <p class="ko" style="margin-top:12px;color:#5b7288"><b>주의</b> — 시크릿 모드에서는 저장이 되지 않을 수 있습니다. 일반 탭에서 사용하세요.</p>
-          <p class="en" style="margin-top:12px;color:#5b7288"><b>Note</b> — private browsing may block saving. Use a normal tab.</p>
+          <p class="ko" style="color:#5b7288"><b>주의</b> — 시크릿 모드에서는 저장이 되지 않을 수 있습니다. 일반 탭에서 사용하세요.</p>
+          <p class="en" style="color:#5b7288"><b>Note</b> — private browsing may block saving. Use a normal tab.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= CODE ================= -->
-  <section id="code" class="tight">
+  <!-- ================= 09 ACCESS CODE ================= -->
+  <section id="code" class="sec" style="padding-top:0">
     <div class="wrap">
       <div class="code-band">
         <div class="in">
@@ -710,59 +893,8 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
     </div>
   </section>
 
-  <!-- ================= BUY ================= -->
-  <section class="tight" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head" style="margin-bottom:20px">
-        <h2 class="ko" style="font-size:19px">다른 제품과 구매처</h2>
-        <h2 class="en" style="font-size:19px">More products &amp; where to buy</h2>
-      </div>
-      <div class="buy">
-        <a href="https://nexoralabs112.gumroad.com/l/business-kit?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=quote_desk_kit&amp;utm_content=hub_buy_kit" target="_blank" rel="noopener">
-          <span class="n">Nexora Business Kit</span>
-          <span class="p ko">$27 · 프리셋 3종 · 문자 40종 · 서명·백업</span>
-          <span class="p en">$27 · 3 presets, 20 scripts, signature, backup</span>
-          <span class="s">GUMROAD →</span>
-        </a>
-        <a href="https://nexoralabs112.gumroad.com/l/jvtjwl?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=quote_desk_pro&amp;utm_content=hub_buy_pro" target="_blank" rel="noopener">
-          <span class="n">Nexora Quote Desk Pro</span>
-          <span class="p ko">$13 · 견적·저장·백업·PDF</span>
-          <span class="p en">$13 · quotes, saving, backup, PDF</span>
-          <span class="s">GUMROAD →</span>
-        </a>
-        <a href="https://nexoralabs112.gumroad.com/l/quote-lite?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=quote_lite&amp;utm_content=hub_buy_lite" target="_blank" rel="noopener">
-          <span class="n">Quote Lite <span style="font-weight:600;color:var(--faint)">/ files</span></span>
-          <span class="p ko">$0+ · 파일로도 받아 두기</span>
-          <span class="p en">$0+ · get the file version too</span>
-          <span class="s">GUMROAD →</span>
-        </a>
-        <!-- 크몽 상품(#879602) 심사 승인 후 이 카드를 다시 노출할 것 (승인 전에는 경쟁사 검색결과로 유출됨)
-        <a href="https://kmong.com/search?keyword=%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4%20%EA%B2%AC%EC%A0%81%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8" target="_blank" rel="noopener">
-          <span class="n">크몽에서 찾기</span>
-          <span class="p">검색어 그대로: 인테리어 견적 프로그램</span>
-          <span class="s">KMONG →</span>
-        </a>
-        -->
-      </div>
-      <p class="cmp-note ko" style="margin-top:14px">결제는 Gumroad 카드 결제로 진행되며 해외 결제($27)는 카드사 환율로 원화 청구됩니다. 결제 후 받은 액세스 코드를 <a href="kit-ko/" style="color:var(--brand2);font-weight:700">Business Kit 페이지</a>에 입력하세요.</p>
-      <p class="cmp-note en" style="margin-top:14px">Payment is a card payment on Gumroad; $27 is billed in KRW at your card issuer's rate. Enter the access code from your receipt on the <a href="kit-en/" style="color:var(--brand2);font-weight:700">Business Kit page</a>.</p>
-
-      <div class="roi-card" id="refund" style="margin-top:20px">
-        <h3 class="ko" style="font-size:16px">구매 전에 확인하실 것</h3>
-        <h3 class="en" style="font-size:16px">Before you buy</h3>
-        <ul class="checklist">
-          <li><span class="k">1</span><span class="ko"><b>먼저 무료로 확인</b> — Lite로 같은 계산·견적서 출력을 지금 해보실 수 있습니다. Kit은 구매 전에 <a href="kit-preview/" style="color:var(--brand2);font-weight:700">화면 미리보기</a>로 제공되는 화면을 먼저 보실 수 있습니다.</span><span class="en"><b>Try before paying</b> — the Lite does the same calculation and estimate printing today. The Kit comes with a <a href="kit-preview/#en" style="color:var(--brand2);font-weight:700">screen preview</a> you can open before buying.</span></li>
-          <li><span class="k">2</span><span class="ko"><b>데이터는 인질이 아닙니다</b> — 견적은 이 브라우저(내 기기)에만 저장되고, Kit은 전체 백업과 JSON 내보내기를 언제든 할 수 있습니다.</span><span class="en"><b>Your data is not hostage</b> — estimates stay in this browser on your device, and the Kit can export a full backup or JSON at any time.</span></li>
-          <li><span class="k">3</span><span class="ko"><b>지원 범위</b> — 기본 제공 기능이 설명과 다르게 작동할 때 오류 수정을 지원합니다. 업종·서식에 맞춘 개별 제작, 새 기능 추가는 별도(맞춤 제작)입니다.</span><span class="en"><b>What support covers</b> — bug fixes when a shipped feature does not work as described. Custom work or new features for your trade or form are a separate engagement.</span></li>
-          <li><span class="k">4</span><span class="ko"><b>환불</b> — 파일을 받기 전에는 전액 환불, 받은 뒤에는 디지털 상품 특성상 제한됩니다. 다만 파일이 열리지 않거나 설명과 다르게 작동하면 확인 후 교환·환불해 드립니다. 크몽·Gumroad 각 판매처의 환불 정책이 우선합니다.</span><span class="en"><b>Refunds</b> — full refund before the file is delivered; limited after, as is usual for digital files. If the file does not open or does not work as described, we check and exchange or refund. The marketplace's own policy (Gumroad, KMONG) applies first.</span></li>
-          <li><span class="k">5</span><span class="ko"><b>이용 환경</b> — Windows·Mac의 Chrome·Edge·Safari에서 동작합니다. 아이폰·아이패드는 견적 작성과 PDF 저장까지 지원하며, 큰 표 편집은 PC를 권합니다. 시크릿 모드에서는 저장이 되지 않을 수 있습니다.</span><span class="en"><b>Where it runs</b> — Chrome, Edge and Safari on Windows and Mac. iPhone and iPad can write estimates and save PDFs; wide tables are easier on a PC. Private browsing may block saving.</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= CUSTOM BUILD (숨고 1:1) ================= -->
-  <section id="custom" class="tight" style="padding-top:0">
+  <!-- ================= 10 CUSTOM BUILD ================= -->
+  <section id="custom" class="sec" style="padding-top:0">
     <div class="wrap">
       <div class="cust">
         <div>
@@ -791,14 +923,66 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
       </div>
     </div>
   </section>
+
+  <!-- ================= 11 BUY + BEFORE YOU BUY ================= -->
+  <section id="refund" class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:24px">
+        <div class="eyebrow"><span class="dot"></span><span class="ko">구매처</span><span class="en">WHERE TO BUY</span></div>
+        <h2 class="ko" style="font-size:23px">다른 제품과 구매처</h2>
+        <h2 class="en" style="font-size:23px">More products &amp; where to buy</h2>
+      </div>
+      <div class="buy">
+        <a href="https://nexoralabs112.gumroad.com/l/business-kit?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=quote_desk_kit&amp;utm_content=hub_buy_kit" target="_blank" rel="noopener">
+          <span class="n">Nexora Business Kit</span>
+          <span class="p ko">$27 · 프리셋 3종 · 문자 40종 · 서명·백업</span>
+          <span class="p en">$27 · 3 presets, 40 scripts, signature, backup</span>
+          <span class="s">GUMROAD →</span>
+        </a>
+        <a href="https://nexoralabs112.gumroad.com/l/jvtjwl?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=quote_desk_pro&amp;utm_content=hub_buy_pro" target="_blank" rel="noopener">
+          <span class="n">Nexora Quote Desk Pro</span>
+          <span class="p ko">$13 · 견적·저장·백업·PDF</span>
+          <span class="p en">$13 · quotes, saving, backup, PDF</span>
+          <span class="s">GUMROAD →</span>
+        </a>
+        <a href="https://nexoralabs112.gumroad.com/l/quote-lite?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=quote_lite&amp;utm_content=hub_buy_lite" target="_blank" rel="noopener">
+          <span class="n">Quote Lite <span style="font-weight:600;color:var(--faint)">/ files</span></span>
+          <span class="p ko">$0+ · 파일로도 받아 두기</span>
+          <span class="p en">$0+ · get the file version too</span>
+          <span class="s">GUMROAD →</span>
+        </a>
+        <!-- 크몽 상품(#879602) 심사 승인 후 이 카드를 다시 노출할 것 (승인 전에는 경쟁사 검색결과로 유출됨)
+        <a href="https://kmong.com/search?keyword=%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4%20%EA%B2%AC%EC%A0%81%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8" target="_blank" rel="noopener">
+          <span class="n">크몽에서 찾기</span>
+          <span class="p">검색어 그대로: 인테리어 견적 프로그램</span>
+          <span class="s">KMONG →</span>
+        </a>
+        -->
+      </div>
+      <p class="cmp-note ko" style="margin-top:16px;font-size:13px">결제는 Gumroad 카드 결제로 진행되며 해외 결제($27)는 카드사 환율로 원화 청구됩니다. 결제 후 받은 액세스 코드를 <a href="kit-ko/">Business Kit 페이지</a>에 입력하세요.</p>
+      <p class="cmp-note en" style="margin-top:16px;font-size:13px">Payment is a card payment on Gumroad; $27 is billed in KRW at your card issuer's rate. Enter the access code from your receipt on the <a href="kit-en/">Business Kit page</a>.</p>
+
+      <div class="refund-card">
+        <h3 class="ko">구매 전에 확인하실 것</h3>
+        <h3 class="en">Before you buy</h3>
+        <ul class="checklist">
+          <li><span class="k">1</span><span class="ko"><b>먼저 무료로 확인</b> — Lite로 같은 계산·견적서 출력을 지금 해보실 수 있습니다. Kit은 구매 전에 <a href="kit-preview/" style="color:var(--brand2);font-weight:700">화면 미리보기</a>로 제공되는 화면을 먼저 보실 수 있습니다.</span><span class="en"><b>Try before paying</b> — the Lite does the same calculation and estimate printing today. The Kit comes with a <a href="kit-preview/#en" style="color:var(--brand2);font-weight:700">screen preview</a> you can open before buying.</span></li>
+          <li><span class="k">2</span><span class="ko"><b>데이터는 인질이 아닙니다</b> — 견적은 이 브라우저(내 기기)에만 저장되고, Kit은 전체 백업과 JSON 내보내기를 언제든 할 수 있습니다.</span><span class="en"><b>Your data is not hostage</b> — estimates stay in this browser on your device, and the Kit can export a full backup or JSON at any time.</span></li>
+          <li><span class="k">3</span><span class="ko"><b>지원 범위</b> — 기본 제공 기능이 설명과 다르게 작동할 때 오류 수정을 지원합니다. 업종·서식에 맞춘 개별 제작, 새 기능 추가는 별도(맞춤 제작)입니다.</span><span class="en"><b>What support covers</b> — bug fixes when a shipped feature does not work as described. Custom work or new features for your trade or form are a separate engagement.</span></li>
+          <li><span class="k">4</span><span class="ko"><b>환불</b> — 파일을 받기 전에는 전액 환불, 받은 뒤에는 디지털 상품 특성상 제한됩니다. 다만 파일이 열리지 않거나 설명과 다르게 작동하면 확인 후 교환·환불해 드립니다. 크몽·Gumroad 각 판매처의 환불 정책이 우선합니다.</span><span class="en"><b>Refunds</b> — full refund before the file is delivered; limited after, as is usual for digital files. If the file does not open or does not work as described, we check and exchange or refund. The marketplace's own policy (Gumroad, KMONG) applies first.</span></li>
+          <li><span class="k">5</span><span class="ko"><b>이용 환경</b> — Windows·Mac의 Chrome·Edge·Safari에서 동작합니다. 아이폰·아이패드는 견적 작성과 PDF 저장까지 지원하며, 큰 표 편집은 PC를 권합니다. 시크릿 모드에서는 저장이 되지 않을 수 있습니다.</span><span class="en"><b>Where it runs</b> — Chrome, Edge and Safari on Windows and Mac. iPhone and iPad can write estimates and save PDFs; wide tables are easier on a PC. Private browsing may block saving.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="f-in">
     <div>
       <div class="f-brand"><span class="mark">N</span>Nexora Labs</div>
-      <p class="f-note ko" style="margin-top:12px">Nexora Quote Desk는 인테리어·시공 업체용 견적 보조 도구입니다. 계산 결과와 세율은 실제 계약 전에 반드시 확인하세요. 입력한 견적 데이터는 서버로 전송되지 않고 사용하시는 브라우저에만 저장됩니다.</p>
-      <p class="f-note en" style="margin-top:12px">Nexora Quote Desk is an estimating helper for interior and construction businesses. Always verify figures and tax rates before contracting. Your data is never sent to a server; it stays in your browser.</p>
+      <p class="f-note ko" style="margin-top:14px">Nexora Quote Desk는 인테리어·시공 업체용 견적 보조 도구입니다. 계산 결과와 세율은 실제 계약 전에 반드시 확인하세요. 입력한 견적 데이터는 서버로 전송되지 않고 사용하시는 브라우저에만 저장됩니다.</p>
+      <p class="f-note en" style="margin-top:14px">Nexora Quote Desk is an estimating helper for interior and construction businesses. Always verify figures and tax rates before contracting. Your data is never sent to a server; it stays in your browser.</p>
     </div>
     <div style="text-align:right">
       <div class="f-links">
@@ -807,8 +991,8 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
         <a href="privacy/" class="ko">개인정보 처리방침</a><a href="privacy/" class="en">Privacy policy</a>
         <a href="mailto:nexoralabs.kr@gmail.com">nexoralabs.kr@gmail.com</a>
       </div>
-      <p class="f-note" style="margin-top:12px">© 2026 Nexora Labs. All rights reserved.</p>
-      <p style="margin-top:14px"><a href="https://startupfa.me/s/nexora-labs?utm_source=nexoralabs.kr" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=classic&amp;theme=default" alt="Nexora Quote Desk - Featured on Startup Fame" width="171" height="54" loading="lazy" style="border:0;vertical-align:middle"></a> <a href="https://openhunts.com" target="_blank" rel="noopener"><img src="https://cdn.openhunts.com/badges/club.webp" alt="OpenHunts Club Member" height="40" loading="lazy" style="border:0;vertical-align:middle;margin-left:6px"></a></p>
+      <p class="f-note" style="margin-top:14px">© 2026 Nexora Labs. All rights reserved.</p>
+      <p class="f-badges"><a href="https://startupfa.me/s/nexora-labs?utm_source=nexoralabs.kr" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=classic&amp;theme=default" alt="Nexora Quote Desk - Featured on Startup Fame" width="171" height="54" loading="lazy" style="border:0;vertical-align:middle"></a> <a href="https://openhunts.com" target="_blank" rel="noopener"><img src="https://cdn.openhunts.com/badges/club.webp" alt="OpenHunts Club Member" height="40" loading="lazy" style="border:0;vertical-align:middle;margin-left:6px"></a></p>
     </div>
   </div>
 </footer>
@@ -823,8 +1007,8 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
     document.documentElement.lang = lang;
     label.textContent = (lang === "ko") ? "EN" : "한국어";
     document.title = (lang === "ko")
-      ? "Nexora Quote Desk — 인테리어 견적 도구 웹 버전"
-      : "Nexora Quote Desk — interior estimating, in your browser";
+      ? "무료 인테리어 견적 프로그램 · 원가·마진 자동 계산기 | Nexora Quote Desk"
+      : "Nexora Quote Desk — cost to client-ready estimates, in your browser";
     try { localStorage.setItem(KEY, lang); } catch (e) {}
     if (window.nxHubLang) window.nxHubLang(lang);
   }
@@ -835,7 +1019,7 @@ footer{background:#0b1826;color:#9fb2c6;padding:38px 0 46px;margin-top:20px}
     var nav = (navigator.language || "ko").toLowerCase();
     apply(nav.indexOf("ko") === 0 ? "ko" : "en");
   }
-  btn.addEventListener("click", function(){
+  if (btn) btn.addEventListener("click", function(){
     apply(document.body.getAttribute("data-lang") === "ko" ? "en" : "ko");
   });
 })();

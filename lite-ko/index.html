@@ -320,7 +320,7 @@ table.q .empty td{color:#aaa;text-align:center;padding:20px 8px}
 .q-notes{flex:1;min-width:0;font-size:10.1px;color:#444;line-height:1.7}
 .q-notes b{display:block;margin-bottom:4px;color:#222;font-size:9px;letter-spacing:.09em}
 .q-notes span{white-space:pre-line}
-.q-totals{width:45%;min-width:258px;flex:none;border-top:2px solid #0e2a47}
+.q-totals{width:45%;min-width:258px;flex:none;border-top:2px solid #0e2a47;margin-left:auto}
 .q-totals .r{display:flex;justify-content:space-between;gap:16px;padding:6.5px 8px;font-size:11.1px;border-bottom:1px solid #eef0f3}
 .q-totals .r .v{font-variant-numeric:tabular-nums;white-space:nowrap}
 .q-totals .r.big{border-bottom:none;font-size:14.5px;font-weight:800;padding-top:8px}
@@ -335,6 +335,38 @@ table.q .empty td{color:#aaa;text-align:center;padding:20px 8px}
 .sheet-accept .blank{flex:1;border-bottom:1px solid #a7b0ba;height:56px}
 .sheet-accept .date{flex:0 0 130px;border-bottom:1px solid #a7b0ba;height:56px;font-size:10px;color:#4b5563;display:flex;align-items:flex-end;padding-bottom:2px}
 .sheet-foot{margin-top:20px;padding-top:9px;border-top:1px solid #e8ebef;display:flex;justify-content:space-between;gap:12px;font-size:9.2px;color:#7b8590;flex-wrap:wrap}
+
+/* ---------- 견적서 서식 2종: 클래식 격자 · 공급자 강조형 ---------- */
+.sheet{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet[data-tpl="classic"]{border:2px solid #16233a;border-radius:0;padding:22px 24px 20px;box-shadow:0 16px 40px -26px rgba(11,18,32,.5)}
+.sheet[data-tpl="classic"] .is-ph{color:#8b97a6}
+.sheet[data-tpl="classic"] .sheet-top{display:grid;grid-template-columns:minmax(0,1fr) 214px;gap:0;align-items:stretch;border:1px solid #16233a;border-top:5px double #16233a;padding:0}
+.sheet[data-tpl="classic"] .sheet-top .co{background:#16233a;color:#fff;padding:13px 15px;gap:10px}
+.sheet[data-tpl="classic"] .sheet-top .co h1{color:#fff;font-size:19.5px;letter-spacing:.005em}
+.sheet[data-tpl="classic"] .sheet-top .co p{color:#c6d3e2;margin-top:5px;line-height:1.62}
+.sheet[data-tpl="classic"] .sheet-top .co img{background:#fff;padding:3px;border-radius:2px;max-height:52px}
+.sheet[data-tpl="classic"] .sheet-title{background:#fff;text-align:center;border-left:1px solid #16233a;padding:11px 10px 9px;display:flex;flex-direction:column;justify-content:center}
+.sheet[data-tpl="classic"] .sheet-title strong{color:#16233a;letter-spacing:.3em;font-size:20px;border-top:2px solid #16233a;border-bottom:2px solid #16233a;padding:7px 0 6px;text-indent:.3em}
+.sheet[data-tpl="classic"] .sheet-title .meta{text-align:left;margin-top:9px;color:#3b4757;font-size:10.2px;line-height:1.75}
+.sheet[data-tpl="classic"] .sheet-parties{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;margin:0;border:1px solid #16233a;border-top:0;border-radius:0;background:#fff}
+.sheet[data-tpl="classic"] .sheet-parties .box{padding:9px 11px 8px;border-right:1px solid #16233a}
+.sheet[data-tpl="classic"] .sheet-parties .box:last-child{border-right:0}
+.sheet[data-tpl="classic"] .sheet-parties h4{background:#eef1f5;border-bottom:1px solid #16233a;margin:-9px -11px 7px;padding:3.5px 11px;color:#16233a;font-size:8.4px;letter-spacing:.16em}
+.sheet[data-tpl="classic"] table.q{border:1px solid #16233a;margin-top:12px}
+.sheet[data-tpl="classic"] table.q th{background:#16233a;color:#fff;border:0;border-right:1px solid #40506a;letter-spacing:.1em}
+.sheet[data-tpl="classic"] table.q th:last-child{border-right:0}
+.sheet[data-tpl="classic"] table.q td{border:0;border-right:1px solid #cfd6e0;border-bottom:1px solid #cfd6e0}
+.sheet[data-tpl="classic"] table.q td:last-child{border-right:0}
+.sheet[data-tpl="classic"] table.q tbody tr:last-child td{border-bottom:0}
+.sheet[data-tpl="classic"] table.q tr:nth-child(even) td{background:#f6f8fa}
+.sheet[data-tpl="classic"] .q-totals{border:1px solid #16233a;border-top:2px solid #16233a;width:46%;min-width:250px;padding:0}
+.sheet[data-tpl="classic"] .q-totals .r{border-bottom:1px solid #d5dbe4;padding:6px 9px}
+.sheet[data-tpl="classic"] .q-totals .r.due{background:#eef1f5}
+.sheet[data-tpl="classic"] .q-totals .r.big{background:#16233a;color:#fff;border-bottom:0;padding:8px 9px}
+.sheet[data-tpl="classic"] .sheet-accept{border-top:1px solid #16233a;padding-top:12px}
+.sheet[data-tpl="classic"] .sheet-accept .sig-img,.sheet[data-tpl="classic"] .sheet-accept .blank,.sheet[data-tpl="classic"] .sheet-accept .date{border-bottom:1px solid #16233a}
+.sheet[data-tpl="classic"] .sheet-foot{border-top:1px solid #16233a;color:#5b6472}
+.dlg-note{font-size:11.5px;color:var(--faint);line-height:1.55;margin:8px 0 2px}
 .footer{margin-top:28px;text-align:center;font-size:11.5px;color:#9aa3b2;line-height:1.8}
 
 /* ---------- KPI / dashboard ---------- */
@@ -498,6 +530,7 @@ input.invalid{border-color:var(--red)!important;background:var(--red-soft)!impor
   .kpi .sub{font-size:10px}
   .secondary-kpis{grid-template-columns:1fr}
   .sheet{padding:20px 16px;min-width:560px}
+  .sheet[data-tpl="classic"]{padding:14px 12px}
   .sheet-top{flex-direction:column;gap:10px}
   .sheet-title{text-align:left}
   .q-bottom{flex-direction:column}
@@ -534,6 +567,13 @@ input.invalid{border-color:var(--red)!important;background:var(--red-soft)!impor
   /* 값이 비어 안내 문구만 남은 자리는 종이에 찍지 않는다 */
   .is-ph{visibility:hidden}
   .q-notes.is-empty{display:none}
+  /* 클래식 서식: 격자 유지, 인쇄에서도 배경색 그대로 */
+  .sheet[data-tpl="classic"]{border:1.5px solid #16233a;padding:12px 13px}
+  .sheet[data-tpl="classic"] .sheet-top{border-top:4px double #16233a;padding-top:0}
+  .sheet[data-tpl="classic"] .sheet-top .co h1{font-size:16.5px}
+  .sheet[data-tpl="classic"] .sheet-title strong{font-size:17px}
+  .sheet[data-tpl="classic"] table.q{font-size:9.6px}
+  .sheet[data-tpl="classic"] table.q th{font-size:8px}
 }
 body[data-paper="letter"] #pageRule{}
 
@@ -750,6 +790,7 @@ body[data-paper="letter"] #pageRule{}
             
             <button class="btn sm" type="button" id="btnArea">면적 · 수량 계산</button>
             
+            
             <button class="btn sm" type="button" id="btnExportOne">1건 내보내기</button>
             <button class="btn sm" type="button" id="btnImportOne">1건 가져오기</button>
             <input id="quoteFile" type="file" accept=".json,application/json" hidden>
@@ -858,6 +899,7 @@ body[data-paper="letter"] #pageRule{}
       <div class="preview-head">
         <h2>견적서 미리보기</h2>
         <div class="tools">
+          
           <label class="sr" for="paperSize">용지</label>
           <select id="paperSize"><option value="a4">A4</option><option value="letter">Letter</option></select>
           <span class="hint">인쇄하면 이 화면만 종이 한 장으로 출력됩니다</span>
@@ -995,6 +1037,7 @@ body[data-paper="letter"] #pageRule{}
       <div class="grid g2">
         <div class="field"><label for="set_unit">면적 기본 단위</label><select id="set_unit"><option value="㎡">㎡</option><option value="평">평</option><option value="sq ft">sq ft</option></select></div>
         <div class="field"><label for="set_paper">인쇄 용지</label><select id="set_paper"><option value="a4">A4</option><option value="letter">Letter</option></select></div>
+        
       </div>
       <div class="divider"></div>
       <div class="check-row"><span style="flex:1">샘플 데이터를 다시 보고 싶다면 아래 버튼을 누르세요. 실제 데이터는 그대로 둡니다.</span><button class="btn sm" type="button" id="btnSampleAgain">샘플 다시 보기</button></div>
@@ -1052,6 +1095,8 @@ body[data-paper="letter"] #pageRule{}
     </div>
   </div>
 </dialog>
+
+
 
 <dialog id="areaDialog">
   <div class="dlg-in">
@@ -1223,7 +1268,7 @@ function defaultSettings() {
     company: { name: "", owner: "", tel: "", bizno: "", addr: "", account: "", email: "", logo: "" },
     target: 25, min: 15,
     vatMode: "separate", tax: 10, deposit: 30,
-    unit: "㎡", paper: "a4", liteSeq: 0,
+    unit: "㎡", paper: "a4", template: "modern", liteSeq: 0,
     sampleDismissed: false,
     migratedV1: false,
     createdAt: nowISO()
@@ -1246,6 +1291,7 @@ function sanitizeSettings(raw) {
   out.deposit = clampNum(raw.deposit, 0, 100);
   if (["㎡", "평", "sq ft"].indexOf(raw.unit) !== -1) out.unit = raw.unit;
   if (["a4", "letter"].indexOf(raw.paper) !== -1) out.paper = raw.paper;
+  if (["modern", "classic"].indexOf(raw.template) !== -1) out.template = raw.template;
   out.liteSeq = Math.round(clampNum(raw.liteSeq, 0, 999999));
   out.sampleDismissed = !!raw.sampleDismissed;
   out.migratedV1 = !!raw.migratedV1;
@@ -2136,6 +2182,7 @@ function updatePreview(t) {
   var notesEl = $("pv_note");
   if (notesEl && notesEl.parentNode) notesEl.parentNode.classList.toggle("is-empty", !(current.note && current.note.trim()));
   setPreviewText("pv_account", co.account, "입금 계좌를 입력하세요");
+  applyTemplate();
   if (IS_PRO) updatePrintSignature();
 }
 
@@ -2515,6 +2562,231 @@ function exportCurrent() {
   var name = "Nexora_Quote_KO_" + safeName(current.no || "draft") + "_" + todayISO(0).replace(/-/g, "") + ".json";
   if (download(name, JSON.stringify(payload, null, 2))) toast("견적 1건을 내보냈습니다. 고객 개인정보와 원가가 포함된 업무용 파일입니다.");
   else toast("파일을 만들지 못했습니다. 브라우저 설정을 확인하세요.");
+}
+
+/* =========================================================
+   견적서 서식 (2종)
+   ========================================================= */
+function applyTemplate() {
+  var tpl = settings.template === "classic" ? "classic" : "modern";
+  var sheet = $("quoteSheet");
+  if (sheet) sheet.setAttribute("data-tpl", tpl);
+  var a = $("tplSel");
+  if (a && a.value !== tpl) a.value = tpl;
+  var b = $("set_tpl");
+  if (b && b.value !== tpl) b.value = tpl;
+}
+function setTemplate(v, quiet) {
+  var next = v === "classic" ? "classic" : "modern";
+  var changed = settings.template !== next;
+  settings.template = next;
+  if (changed) saveSettings();
+  applyTemplate();
+  if (!quiet && changed) {
+    toast(next === "classic" ? "견적서 서식을 ‘클래식 격자형’으로 바꿨습니다." : "견적서 서식을 ‘모던 심플형’으로 바꿨습니다.");
+  }
+}
+
+/* =========================================================
+   CSV 내보내기 · 불러오기
+   엑셀에서 한글이 깨지지 않도록 UTF-8 BOM + CRLF로 쓴다.
+   ========================================================= */
+var CSV_BOM = "\ufeff";
+var CSV_HEAD = ["품목", "수량", "단위", "원가단가", "판매단가", "구분"];
+
+function csvCell(v) {
+  var s = (v === null || v === undefined) ? "" : String(v);
+  /* 수식 삽입 방지: 글자 셀이 = + - @ 로 시작하면 앞에 ' 를 붙인다 */
+  if (typeof v === "string" && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function csvText(rows) {
+  var out = [];
+  for (var i = 0; i < rows.length; i++) {
+    var cells = [];
+    for (var j = 0; j < rows[i].length; j++) cells.push(csvCell(rows[i][j]));
+    out.push(cells.join(","));
+  }
+  return CSV_BOM + out.join("\r\n") + "\r\n";
+}
+function catLabel(c) { return c === "labor" ? "인건" : c === "etc" ? "기타" : "자재"; }
+function statusLabel(s) { return STATUS[s] ? STATUS[s].label : "초안"; }
+function round1(v) { return Math.round(num(v) * 10) / 10; }
+
+function exportLedgerCSV() {
+  if (sampleMode) { toast("샘플 데이터는 내보내지 않습니다. [샘플 비우고 시작] 후 사용하세요."); return; }
+  if (!quotes.length) { toast("내보낼 저장된 견적이 없습니다."); return; }
+  var rows = [[
+    "견적번호", "상태", "견적일", "유효기간", "고객", "연락처", "공사 현장", "품목 수",
+    "공급가액", "부가세", "합계", "원가 합계", "예상 마진", "마진율(%)", "후속 연락일", "최근 수정", "고객 서명"
+  ]];
+  var list = quotes.slice().sort(function (a, b) { return String(a.no).localeCompare(String(b.no)); });
+  for (var i = 0; i < list.length; i++) {
+    var q = list[i], t = calcQuote(q), cnt = 0;
+    for (var k = 0; k < q.items.length; k++) if (q.items[k].name) cnt++;
+    rows.push([
+      q.no || "", statusLabel(q.status), q.issuedAt || "", q.validUntil || "",
+      q.customer || "", q.contact || "", q.site || "", cnt,
+      Math.round(t.net), Math.round(t.vat), Math.round(t.total), Math.round(t.cost),
+      Math.round(t.profit), t.marginRate === null ? "" : round1(t.marginRate),
+      q.followUp || "", String(q.updatedAt || "").slice(0, 16), q.signature ? "있음" : "없음"
+    ]);
+  }
+  var name = "Nexora_견적대장_" + todayISO(0).replace(/-/g, "") + ".csv";
+  if (download(name, csvText(rows), "text/csv;charset=utf-8")) {
+    toast("견적 " + list.length + "건을 CSV로 내보냈습니다. 엑셀에서 바로 열립니다.");
+  } else toast("CSV 파일을 만들지 못했습니다. 브라우저 설정을 확인하세요.");
+}
+
+function exportItemsCSV() {
+  syncForm();
+  var t = calcQuote(current);
+  var rows = [["견적번호", "No", "품목", "공종", "구분", "수량", "단위", "원가 단가", "판매 단가", "금액", "원가 금액", "마진액", "마진율(%)"]];
+  var n = 0;
+  for (var i = 0; i < current.items.length; i++) {
+    var it = current.items[i], ln = t.lines[i];
+    if (!it.name) continue;
+    n++;
+    rows.push([
+      current.no || "", n, it.name, it.trade || "기타", catLabel(it.cat), it.qty, it.unit || "",
+      it.cost, ln.sellUnit, Math.round(ln.amount), Math.round(ln.costAmount),
+      Math.round(ln.amount - ln.costAmount), ln.marginRate === null ? "" : round1(ln.marginRate)
+    ]);
+  }
+  if (!n) { toast("내보낼 품목이 없습니다. 품목을 먼저 입력하세요."); return; }
+  var name = "Nexora_품목_" + safeName(current.no || "draft") + "_" + todayISO(0).replace(/-/g, "") + ".csv";
+  if (download(name, csvText(rows), "text/csv;charset=utf-8")) {
+    toast("품목 " + n + "건을 CSV로 내보냈습니다. 원가와 마진이 함께 들어갑니다.");
+  } else toast("CSV 파일을 만들지 못했습니다. 브라우저 설정을 확인하세요.");
+}
+
+function parseCSVRows(text) {
+  var s = String(text === null || text === undefined ? "" : text).replace(/^\ufeff/, "");
+  var rows = [], row = [], cell = "", inq = false, i = 0;
+  while (i < s.length) {
+    var c = s.charAt(i);
+    if (inq) {
+      if (c === '"') {
+        if (s.charAt(i + 1) === '"') { cell += '"'; i += 2; continue; }
+        inq = false; i++; continue;
+      }
+      cell += c; i++; continue;
+    }
+    if (c === '"') { inq = true; i++; continue; }
+    if (c === ",") { row.push(cell); cell = ""; i++; continue; }
+    if (c === "\r") { i++; continue; }
+    if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; i++; continue; }
+    cell += c; i++;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+function csvHeaderMap(row) {
+  var map = {}, found = 0;
+  for (var i = 0; i < row.length; i++) {
+    var k = String(row[i] === null || row[i] === undefined ? "" : row[i]).replace(/\s+/g, "").toLowerCase();
+    if (!k) continue;
+    if (/품목|품명|name|item/.test(k)) { map.name = i; found++; }
+    else if (/수량|qty|quantity|개수/.test(k)) { map.qty = i; found++; }
+    else if (/단위|unit/.test(k)) { map.unit = i; found++; }
+    else if (/원가|cost/.test(k)) { map.cost = i; found++; }
+    else if (/판매|sell|price|단가/.test(k)) { map.sell = i; found++; }
+    else if (/구분|분류|cat/.test(k)) { map.cat = i; found++; }
+    else if (/공종|trade/.test(k)) { map.trade = i; found++; }
+    else if (/마진|margin/.test(k)) { map.margin = i; found++; }
+  }
+  /* 머리글은 이름표가 2개 이상 붙은 줄만 인정한다.
+     '테스트 품목,3,개,10000' 같은 첫 품목 줄을 머리글로 삼키지 않도록. */
+  return (found >= 2 && map.name !== undefined) ? map : null;
+}
+function csvNumber(v) {
+  var s = String(v === null || v === undefined ? "" : v).replace(/[^0-9.\-]/g, "");
+  if (!s || s === "-" || s === ".") return NaN;
+  var n = Number(s);
+  return isFinite(n) ? n : NaN;
+}
+function importItemsFromText(text) {
+  var rows = parseCSVRows(text);
+  var items = [], skipped = 0, r = 0;
+  if (!rows.length) return { items: items, skipped: 0 };
+  var map = csvHeaderMap(rows[0]);
+  var hasHead = !!map;
+  if (map) r = 1; else map = { name: 0, qty: 1, unit: 2, cost: 3, sell: 4, cat: 5 };
+  var keep = 0;
+  for (var i = 0; i < current.items.length; i++) if (current.items[i].name || current.items[i].cost || current.items[i].sell) keep++;
+  var room = MAX_ROWS - keep;
+  for (; r < rows.length; r++) {
+    var row = rows[r] || [];
+    var blank = true;
+    for (var b = 0; b < row.length; b++) if (String(row[b]).trim() !== "") { blank = false; break; }
+    if (blank) continue;
+    var name = txt(row[map.name], 100).trim();
+    if (!name || name === "합계") { skipped++; continue; }
+    if (items.length >= room) { skipped++; continue; }
+    var qty = csvNumber(row[map.qty]);
+    var cost = csvNumber(row[map.cost]);
+    var sell = map.sell === undefined ? NaN : csvNumber(row[map.sell]);
+    /* 머리글 없는 자료에서 숫자가 하나도 없는 줄은 메모·잡음으로 보고 건너뛴다 */
+    if (!hasHead && !isFinite(qty) && !isFinite(cost) && !isFinite(sell)) { skipped++; continue; }
+    if (!isFinite(qty) || qty <= 0) qty = 1;
+    if (!isFinite(cost) || cost < 0) cost = 0;
+    if (!isFinite(sell) || sell < 0) sell = 0;
+    var catRaw = map.cat === undefined ? "" : String(row[map.cat] === undefined ? "" : row[map.cat]);
+    var cat = /인건|labor/.test(catRaw) ? "labor" : (/기타|etc/.test(catRaw) ? "etc" : "mat");
+    var tradeRaw = map.trade === undefined ? "" : String(row[map.trade] === undefined ? "" : row[map.trade]).trim();
+    items.push({
+      name: name,
+      trade: TRADES.indexOf(tradeRaw) !== -1 ? tradeRaw : "기타",
+      cat: cat,
+      qty: Math.min(qty, 1000000),
+      unit: txt(map.unit === undefined ? "" : row[map.unit], 12).trim(),
+      cost: Math.min(cost, 1000000000),
+      sell: Math.min(sell, 1000000000)
+    });
+  }
+  return { items: items, skipped: skipped };
+}
+function applyCSVItems(text) {
+  var res = importItemsFromText(text || "");
+  if (!res.items.length) {
+    toast("불러올 품목을 찾지 못했습니다. 첫 줄에 ‘품목, 수량, 단위, 원가단가’ 순서로 넣어 주세요.");
+    return false;
+  }
+  var keep = [];
+  for (var i = 0; i < current.items.length; i++) {
+    var it = current.items[i];
+    if (it.name || it.cost || it.sell) keep.push(it);
+  }
+  current.items = keep.concat(res.items);
+  if (!current.items.length) current.items = [newItem()];
+  renderRows();
+  touch();
+  toast(res.items.length + "건을 불러왔습니다." + (res.skipped ? " " + res.skipped + "건은 형식이 맞지 않아 건너뛰었습니다." : ""));
+  return true;
+}
+function openCsvDialog() {
+  var ta = $("csvText");
+  if (ta) ta.value = "";
+  var note = $("csvNote");
+  if (note) {
+    note.textContent = "불러온 품목은 지금 견적의 품목 목록 뒤에 추가됩니다. 판매 단가를 비워 두면 원가와 목표 마진으로 채웁니다.";
+  }
+  $("csvDialog").showModal();
+}
+function readCsvFile(file) {
+  if (!file) return;
+  if (file.size > 2097152) { toast("2MB를 넘는 파일은 불러올 수 없습니다."); return; }
+  var reader = new FileReader();
+  reader.onload = function () {
+    var ta = $("csvText");
+    if (ta) ta.value = String(reader.result || "").slice(0, 200000);
+    var n = parseCSVRows(String(reader.result || "")).length;
+    var note = $("csvNote");
+    if (note) note.textContent = "파일에서 " + Math.max(0, n - 1) + "줄을 읽었습니다. 내용을 확인하고 [불러오기]를 누르세요.";
+  };
+  reader.onerror = function () { toast("파일을 읽지 못했습니다."); };
+  reader.readAsText(file, "utf-8");
 }
 
 function importQuoteFile(file) {
@@ -2978,6 +3250,22 @@ function bindEvents() {
   }
   $("itemRows").addEventListener("focusin", function (e) { selectZeroMoney(e.target); });
   $("itemRows").addEventListener("mouseup", function (e) { selectZeroMoney(e.target); });
+  /* 포커스를 스크립트·자동완성으로 받아 select가 풀린 경우까지 막는다:
+     "0"이 남은 칸에서 첫 숫자를 치면 그 0을 지우고 그 숫자로 시작한다. */
+  $("itemRows").addEventListener("keydown", function (e) {
+    var t = e.target;
+    if (!t || !t.classList) return;
+    if (!(t.classList.contains("i-cost") || t.classList.contains("i-sell"))) return;
+    if (t.value !== "0") return;
+    if (!/^[0-9]$/.test(e.key || "")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (t.selectionStart === 0 && t.selectionEnd === 0) {
+      e.preventDefault();
+      t.value = e.key;
+      try { t.setSelectionRange(1, 1); } catch (err) {}
+      t.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
   $("itemRows").addEventListener("click", function (e) {
     var t = e.target;
     setTimeout(function () { selectZeroMoney(t); }, 0);
@@ -3184,6 +3472,8 @@ function bindEvents() {
   $("btnCopyClose").addEventListener("click", function () { $("copyDialog").close(); });
   $("btnCopyGo").addEventListener("click", function () { copyTextNow($("copyText").value); });
   if ($("kitGroup")) $("kitGroup").addEventListener("change", renderKit);
+  
+  
   $("paperSize").addEventListener("change", function () {
     settings.paper = this.value; saveSettings(); applyPaper();
     toast("인쇄 용지를 " + (this.value === "letter" ? "Letter" : "A4") + "로 바꿨습니다.");
@@ -3281,6 +3571,7 @@ function boot() {
   loadAll();
   syncCompany();
   applyPaper();
+  applyTemplate();
   setValue("paperSize", settings.paper);
   var q = startupQuote();
   if (!q) q = newQuote();

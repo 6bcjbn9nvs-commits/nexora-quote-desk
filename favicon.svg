@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nexora Labs">
+  <defs>
+    <linearGradient id="nx" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#225884"/>
+      <stop offset="1" stop-color="#091e33"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#nx)"/>
+  <path fill="#fff" d="M16.5 17h7.5v30h-7.5zM40 17h7.5v30H40zM23 17h10.3l14.2 30h-10.3z"/>
+</svg>

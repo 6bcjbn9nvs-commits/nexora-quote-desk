@@ -1,0 +1,16 @@
+{
+  "name": "Nexora Quote Desk",
+  "short_name": "Quote Desk",
+  "description": "인테리어·시공 원가·마진 계산과 A4 견적서 출력",
+  "start_url": "/lite-ko/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#0e2a47",
+  "lang": "ko",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
