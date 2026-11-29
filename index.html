@@ -749,8 +749,16 @@ h1,h2,h3,h4{word-break:keep-all}
 .sec.tint{background:#F7F8FA;border-top:1px solid #EDF0F4;border-bottom:1px solid #EDF0F4}
 .sec.tint2{background:#F3F6FA;border-top:1px solid #EDF0F4;border-bottom:1px solid #EDF0F4}
 .shot{box-shadow:var(--sh2)}
-@media (min-width:901px){.shot .img-wrap{height:360px}}
-.shot.wide figcaption{background:#F8FAFB}
+.shot.wide figcaption{background:#FFFFFF}
+@media (min-width:901px){
+  .showcase{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .shot .img-wrap,.shot.wide .img-wrap{height:392px;border-right:none;border-bottom:1px solid var(--line);display:block;overflow:hidden}
+  .shot.wide{display:block;grid-column:auto}
+  .shot.wide img{height:100%;width:100%;object-fit:cover;object-position:top center}
+  .shot.wide figcaption{display:block;padding:12px 14px 14px;justify-content:flex-start}
+  .shot.wide figcaption b{font-size:14px;margin-bottom:3px}
+  .shot.wide figcaption span{font-size:12.5px}
+}
 
 /* bento */
 .bt.a{background:linear-gradient(160deg,#F4FBF8,#EAF6F2 74%);border-color:#CDE8E1;color:#3C4757}
