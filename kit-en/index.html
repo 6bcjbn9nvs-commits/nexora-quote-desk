@@ -2,9 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- nx-analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RQG9XZQW8C"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RQG9XZQW8C');</script>
+<!-- nx-analytics
+     GA4는 이 사이트(nexoralabs.kr)에서 열릴 때만 불러온다.
+     구매자가 파일을 내려받아 자기 컴퓨터에서 열면(file://) 외부 요청을 한 건도 보내지 않는다 —
+     '설치 불필요·오프라인 단일 파일·데이터는 내 기기'라는 제품 설명과 같은 동작. -->
+<script>
+(function(){
+  var h = location.hostname || "";
+  if (h !== "nexoralabs.kr" && !/\.nexoralabs\.kr$/.test(h)) return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=G-RQG9XZQW8C";
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", "G-RQG9XZQW8C");
+})();
+</script>
 <script src="/assets/nx-analytics.js" defer></script>
 <script>window.__nxErr=[];window.addEventListener("error",function(e){window.__nxErr.push(String((e&&e.message)||e));});window.addEventListener("unhandledrejection",function(e){window.__nxErr.push("promise:"+String(e&&e.reason));});</script>
 <meta name="robots" content="noindex,nofollow">

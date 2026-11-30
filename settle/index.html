@@ -233,7 +233,10 @@ tr.detail>td{background:#f7fafd;padding:0;border-bottom:1px solid var(--line);wh
 }
 /* 모바일(≤900px): 시연 콘솔을 한 열로 내리고, 넓은 표는 컨테이너 안에서 가로 스크롤 */
 @media (max-width:900px){
-  .app{grid-template-columns:1fr;max-width:100%}
+  /* minmax(0,1fr): 사이드바의 min-content(넓은 라벨·버튼)가 열 폭을 밀어내
+     360~375px 기기에서 문서가 가로로 넘치던 문제를 막는다. */
+  .app{grid-template-columns:minmax(0,1fr);max-width:100%}
+  .side{min-width:0}
   .side{padding:12px 0 8px}
   .brand{padding:0 14px 10px;margin-bottom:8px}
   .nav{flex-direction:row;overflow-x:auto;padding:2px 10px 4px;gap:4px;-webkit-overflow-scrolling:touch}
