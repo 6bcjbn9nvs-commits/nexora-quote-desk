@@ -434,6 +434,8 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
   /* 모바일: 헤더는 고정하지 않고 1줄 바로 압축, 프로그램은 '메뉴' 패널로 */
   .hd{position:relative}
   .hd-in{padding:10px 16px;gap:10px}
+  /* 1줄 바는 로고 + 메뉴만 (도입 상담 CTA는 히어로·하단 바가 담당) */
+  .hd .hd-cta{display:none}
   .menubtn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;
     border:1px solid var(--line2);border-radius:10px;background:#FFFFFF;color:var(--ink);
     font-size:13px;font-weight:750;letter-spacing:-.02em;cursor:pointer;flex:none;font-family:inherit}
@@ -455,7 +457,6 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
 }
 @media (max-width:640px){
   .hd-in{padding:10px 16px;gap:10px}
-  .hd-cta{display:none}
   .wrap{padding:0 16px}
   .hero-in{padding:38px 16px 46px}
   .hero h1{font-size:30px}
