@@ -162,9 +162,24 @@ body[data-lang="en"] .ko{display:none !important}
 .bname{font-size:15px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
 .btag{font-size:9px;font-weight:800;letter-spacing:.14em;padding:3px 6px;border-radius:4px;
   background:var(--brand-tint);color:var(--brand);border:1px solid var(--brand-line)}
-.hd-nav{display:flex;gap:2px;margin-left:10px}
-.hd-nav a{font-size:13px;font-weight:650;color:#4B5651;padding:8px 10px;border-radius:8px}
+.hd-nav{display:flex;align-items:center;gap:2px;margin-left:10px}
+.hd-nav a{font-size:13px;font-weight:650;color:#4B5651;padding:8px 10px;border-radius:8px;white-space:nowrap}
 .hd-nav a:hover{background:var(--bg2);color:var(--ink)}
+/* 프로그램 스위처: 지금 보고 있는 프로그램만 색으로 표시 */
+.hd-nav a.prog{border:1px solid transparent}
+.hd-nav a.prog:hover{background:var(--bg2);border-color:var(--line)}
+.hd-nav a.prog.on{background:var(--brand-tint);border-color:var(--brand-line);color:var(--brand);font-weight:750}
+.hd-nav a.prog.on:hover{background:var(--brand-tint);border-color:var(--brand-line)}
+.hd-sep{width:1px;height:18px;background:var(--line2);margin:0 7px;flex:none}
+/* 모바일 프로그램 메뉴(≤900px): 헤더 아래 2×2, 44px 이상 터치 영역 */
+.progbar{display:none}
+@media (max-width:1080px) and (min-width:901px){
+  .hd-in{gap:10px}
+  .hd-nav{margin-left:6px}
+  .hd-nav a{padding:8px 8px;font-size:12.5px}
+  /* 좁은 데스크톱: 프로그램 4개만 남기고 페이지 바로가기(가격)·구분선은 숨긴다 */
+  .hd-nav .anc,.hd-sep{display:none}
+}
 .hd-sp{flex:1}
 .hd-cta{display:inline-flex;align-items:center;height:36px;padding:0 15px;border-radius:10px;white-space:nowrap;
   font-size:13px;font-weight:750;background:var(--ink);color:#FFFFFF;transition:background .15s}
@@ -567,8 +582,29 @@ details.fold-desktop > summary{display:flex}
 .cust-act .btn.lg,.cust-act .btn.line{display:flex;width:100%;max-width:340px;margin-left:auto;margin-right:auto}
 .cust-act .btn.line{background:transparent;border-color:#3C6B5D;color:#CBEDE0}
 .cust-act .btn.line:hover{background:#14322A;border-color:#4F8577;color:#E8FAF2}
-.cust-act .price{margin-top:12px;font-size:11px;color:#94A79E;line-height:1.65;letter-spacing:.01em}
+.cust-act .price{margin-top:12px;font-size:11px;color:#94A79E;line-height:1.65;letter-spacing:.01em;
+  white-space:normal}  /* .price 공통 nowrap 이 EN 모바일에서 카드를 밀어내던 문제 방지 */
 .cust-act .small{margin-top:10px;font-size:11px;color:#8D9C95;line-height:1.6}
+/* CTA 안에서 가격 괄호가 줄 중간에 끊기지 않게 */
+.nb{white-space:nowrap}
+/* 맞춤 제작 섹션 아래 B2B 바로가기 띠 */
+.b2b-band{display:flex;align-items:center;gap:14px;margin-top:14px;padding:16px 20px;border-radius:16px;
+  border:1px solid var(--brand-line);background:linear-gradient(135deg,#E8F4EF 0%,#F5FAF7 70%);
+  transition:border-color .15s,box-shadow .15s,transform .15s}
+.b2b-band:hover{border-color:var(--brand);box-shadow:0 10px 26px -20px rgba(11,111,92,.55);transform:translateY(-1px)}
+.b2b-band .bi{width:36px;height:36px;flex:none;border-radius:10px;background:#FFFFFF;border:1px solid var(--brand-line);
+  display:grid;place-items:center;color:var(--brand)}
+.b2b-band .bi svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.b2b-band .tx{min-width:0}
+.b2b-band b{display:block;font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.b2b-band span.d{display:block;margin-top:2px;font-size:12.5px;color:#4B5651;line-height:1.55;word-break:keep-all}
+.b2b-band .go{margin-left:auto;flex:none;font-size:12.5px;font-weight:800;color:var(--brand);white-space:nowrap}
+.b2b-band .go::after{content:" →"}
+@media (max-width:560px){
+  .b2b-band{flex-wrap:wrap;gap:10px 12px;padding:14px 16px}
+  .b2b-band .tx{flex:1 1 60%}
+  .b2b-band .go{margin-left:0;width:100%}
+}
 
 /* ---------- buy + refund ---------- */
 .buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
@@ -626,6 +662,14 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   .secf .sec-head h2{font-size:21px}
 
   .hd-nav{display:none}
+  /* 모바일: 헤더는 고정하지 않고(히어로·구매 CTA 공간 확보) 프로그램 메뉴를 2×2로 상시 노출 */
+  .hd{position:static}
+  .progbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 16px 12px;
+    border-bottom:1px solid var(--line);background:#FFFFFF}
+  .progbar a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;
+    padding:6px 8px;border:1px solid var(--line2);border-radius:10px;background:#FFFFFF;
+    font-size:13px;font-weight:750;color:var(--ink);letter-spacing:-.02em}
+  .progbar a.on{background:var(--brand-tint);border-color:var(--brand-line);color:var(--brand)}
   .apps,.steps,.help-grid,.cust,.code-band .in,.roi-grid{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr}
   .bt,.bt.a,.bt.b,.bt.c,.bt.d{grid-column:span 1}
@@ -665,6 +709,7 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   .calc-total strong small{font-size:13px}
   .calc-cta{font-size:13.5px;min-height:48px}
   .hd-cta{display:none}
+  .progbar{padding:2px 14px 10px}
   .btag{display:none}
   .langbtn{padding:6px 9px;font-size:11.5px}
   .calc-meta .lg-key{display:none}
@@ -676,6 +721,9 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
 }
 
 @media print{.hd,.hero .glow,.hero .grid,.hero .ruler{display:none}}
+@media (min-width:641px) and (max-width:900px){
+  .progbar{display:grid;grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
 <body data-lang="ko">
@@ -689,17 +737,18 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
       <span class="bname">Nexora Quote Desk</span>
       <span class="btag">WEB</span>
     </a>
-    <nav class="hd-nav" aria-label="주요 섹션">
-      <a href="#apps" class="ko">제품·가격</a>
-      <a href="#apps" class="en">Plans</a>
-      <a href="#compare" class="ko">Lite vs Kit</a>
-      <a href="#compare" class="en">Lite vs Kit</a>
-      <a href="#roi" class="ko">본전 계산</a>
-      <a href="#roi" class="en">Break-even</a>
-      <a href="#how" class="ko">사용법</a>
-      <a href="#how" class="en">How it works</a>
-      <a href="#custom" class="ko">맞춤 제작</a>
-      <a href="#custom" class="en">Custom build</a>
+    <nav class="hd-nav" aria-label="프로그램">
+      <a class="prog on ko" href="./" aria-current="page">견적서</a>
+      <a class="prog on en" href="./" aria-current="page">Quote Desk</a>
+      <a class="prog ko" href="settle/">정산 검산</a>
+      <a class="prog en" href="settle/">Settle check</a>
+      <a class="prog ko" href="b2b/">업무자동화 B2B</a>
+      <a class="prog en" href="b2b/">Automation B2B</a>
+      <a class="prog ko" href="#custom">맞춤 제작</a>
+      <a class="prog en" href="#custom">Custom build</a>
+      <span class="hd-sep" aria-hidden="true"></span>
+      <a class="anc ko" href="#apps">가격</a>
+      <a class="anc en" href="#apps">Pricing</a>
     </nav>
     <span class="hd-sp"></span>
     <a class="hd-cta ko" href="lite-ko/">무료로 시작</a>
@@ -709,6 +758,16 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
       <span id="langLabel">EN</span>
     </button>
   </div>
+  <nav class="progbar" aria-label="프로그램 이동">
+    <a class="on ko" href="./" aria-current="page">견적서</a>
+    <a class="on en" href="./" aria-current="page">Quote Desk</a>
+    <a class="ko" href="settle/">정산 검산</a>
+    <a class="en" href="settle/">Settle check</a>
+    <a class="ko" href="b2b/">업무자동화 B2B</a>
+    <a class="en" href="b2b/">Automation B2B</a>
+    <a class="ko" href="#custom">맞춤 제작</a>
+    <a class="en" href="#custom">Custom build</a>
+  </nav>
 </header>
 
 <main id="main">
@@ -1218,8 +1277,8 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
           <div class="lbl en">ORDER ON KMONG · ASK ON SOOMGO</div>
           <p class="ko">화면 구성안과 기능 목록, 범위를 문서로 먼저 보내드리고 확인받은 뒤 제작합니다. 크몽에서 바로 주문하시면 149,000원부터이고, 먼저 얘기해 보고 싶으시면 숨고에 요청서를 남겨 주세요.</p>
           <p class="en">You get a written screen plan, feature list and scope first; work starts after you confirm. Order directly on Kmong from 149,000 KRW, or leave a request on Soomgo if you would rather talk first.</p>
-          <a class="btn mint lg ko" href="https://kmong.com/gig/880650?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=custom_build_kmong&amp;utm_content=hub_custom" target="_blank" rel="noopener">크몽에서 주문하기 (149,000원~)</a>
-          <a class="btn mint lg en" href="https://kmong.com/gig/880650?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=custom_build_kmong&amp;utm_content=hub_custom_en" target="_blank" rel="noopener">Order on Kmong (from 149,000 KRW)</a>
+          <a class="btn mint lg ko" href="https://kmong.com/gig/880650?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=custom_build_kmong&amp;utm_content=hub_custom" target="_blank" rel="noopener"><span>크몽에서 주문하기 <span class="nb">(149,000원~)</span></span></a>
+          <a class="btn mint lg en" href="https://kmong.com/gig/880650?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=custom_build_kmong&amp;utm_content=hub_custom_en" target="_blank" rel="noopener"><span>Order on Kmong <span class="nb">(from 149,000 KRW)</span></span></a>
           <div class="price ko">STANDARD 149,000 · DELUXE 299,000 · PREMIUM 499,000원 · 크몽 안전결제</div>
           <div class="price en">STANDARD ₩149,000 · DELUXE ₩299,000 · PREMIUM ₩499,000 · Kmong secure payment</div>
           <a class="btn line ko" href="https://soomgo.com/profile/users/19533701?utm_source=nexora_hub&amp;utm_medium=cta&amp;utm_campaign=custom_build&amp;utm_content=hub_custom" target="_blank" rel="noopener">숨고에서 먼저 상담하기 →</a>
@@ -1228,6 +1287,16 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
           <div class="small en">Kmong takes card payment with buyer protection; Soomgo is for a written consultation</div>
         </div>
       </div>
+      <a class="b2b-band ko" href="b2b/">
+        <span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V6.5A1.5 1.5 0 0 1 5.5 5h7A1.5 1.5 0 0 1 14 6.5V21"/><path d="M14 10h4.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7 9h4M7 13h4M7 17h4M17 14h0M17 17.5h0"/></svg></span>
+        <span class="tx"><b>회사 반복 업무 자동화(B2B)도 합니다</b><span class="d">견적·정산·재고 업무를 월 29.9만 원 구독으로 정리 — 직원 5~50인 업체용</span></span>
+        <span class="go">도입 상담 보기</span>
+      </a>
+      <a class="b2b-band en" href="b2b/">
+        <span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V6.5A1.5 1.5 0 0 1 5.5 5h7A1.5 1.5 0 0 1 14 6.5V21"/><path d="M14 10h4.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7 9h4M7 13h4M7 17h4M17 14h0M17 17.5h0"/></svg></span>
+        <span class="tx"><b>We also automate office work (B2B)</b><span class="d">Quoting, settlement and stock admin for 5–50 person firms — ₩299k a month</span></span>
+        <span class="go">See the B2B plan</span>
+      </a>
     </div>
   </section>
 
