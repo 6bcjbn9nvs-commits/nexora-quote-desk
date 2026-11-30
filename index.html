@@ -153,39 +153,36 @@ body[data-lang="en"] .ko{display:none !important}
 /* ---------- header ---------- */
 .hd{position:sticky;top:0;z-index:60;background:#FFFFFF;border-bottom:1px solid var(--line);
   padding-top:env(safe-area-inset-top)}
-.hd-in{max-width:var(--maxw);margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:9px;white-space:nowrap;margin-right:6px}
+.hd-in{max-width:var(--maxw);margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px;min-width:0}
+.brand{display:flex;align-items:center;gap:9px;white-space:nowrap;margin-right:6px;min-width:0}
 .mark{width:32px;height:32px;border-radius:10px;color:#C9F2E3;
   background:radial-gradient(120% 120% at 20% 0%,#16463A 0%,#0C1A17 70%);
   display:grid;place-items:center;font-size:14px;font-weight:800;letter-spacing:-.02em;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
-.bname{font-size:15px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.bname{font-size:15px;font-weight:800;letter-spacing:-.035em;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
 .btag{font-size:9px;font-weight:800;letter-spacing:.14em;padding:3px 6px;border-radius:4px;
   background:var(--brand-tint);color:var(--brand);border:1px solid var(--brand-line)}
-.hd-nav{display:flex;align-items:center;gap:2px;margin-left:10px}
-.hd-nav a{font-size:13px;font-weight:650;color:#4B5651;padding:8px 10px;border-radius:8px;white-space:nowrap}
-.hd-nav a:hover{background:var(--bg2);color:var(--ink)}
-/* 프로그램 스위처: 지금 보고 있는 프로그램만 색으로 표시 */
-.hd-nav a.prog{border:1px solid transparent}
-.hd-nav a.prog:hover{background:var(--bg2);border-color:var(--line)}
-.hd-nav a.prog.on{background:var(--brand-tint);border-color:var(--brand-line);color:var(--brand);font-weight:750}
-.hd-nav a.prog.on:hover{background:var(--brand-tint);border-color:var(--brand-line)}
-.hd-sep{width:1px;height:18px;background:var(--line2);margin:0 7px;flex:none}
-/* 모바일 프로그램 메뉴(≤900px): 헤더 아래 2×2, 44px 이상 터치 영역 */
-.progbar{display:none}
+/* 데스크톱: 테두리·배경 없는 텍스트 링크 4개, 지금 페이지만 굵기 + 민트 밑줄 */
+.hd-nav{display:flex;align-items:center;gap:28px;margin-left:26px}
+.hd-nav a{font-size:13.5px;font-weight:600;color:#58635E;padding:6px 0;white-space:nowrap;position:relative}
+.hd-nav a:hover{color:var(--ink)}
+.hd-nav a.prog.on{color:var(--ink);font-weight:650}
+.hd-nav a.prog.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--brand)}
 @media (max-width:1080px) and (min-width:901px){
   .hd-in{gap:10px}
-  .hd-nav{margin-left:6px}
-  .hd-nav a{padding:8px 8px;font-size:12.5px}
-  /* 좁은 데스크톱: 프로그램 4개만 남기고 페이지 바로가기(가격)·구분선은 숨긴다 */
-  .hd-nav .anc,.hd-sep{display:none}
+  .hd-nav{margin-left:18px;gap:20px}
+  .hd-nav a{font-size:12.5px}
 }
+/* 모바일(≤900px): 2×2 그리드 대신 1줄 바 + '메뉴' 버튼 → 드롭다운 패널 */
+.menubtn{display:none}
+.menu-panel{display:none}
 .hd-sp{flex:1}
 .hd-cta{display:inline-flex;align-items:center;height:36px;padding:0 15px;border-radius:10px;white-space:nowrap;
   font-size:13px;font-weight:750;background:var(--ink);color:#FFFFFF;transition:background .15s}
 .hd-cta:hover{background:#1B3A31}
 .langbtn{appearance:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);
-  background:#FFFFFF;color:var(--ink);font-size:12.5px;font-weight:700;padding:7px 10px;border-radius:9px;cursor:pointer}
+  background:#FFFFFF;color:var(--ink);font-size:12.5px;font-weight:700;padding:7px 10px;border-radius:9px;cursor:pointer;
+  white-space:nowrap;flex:none}
 .langbtn:hover{border-color:#B9C0B6;background:var(--bg2)}
 
 /* ---------- buttons ---------- */
@@ -662,14 +659,30 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   .secf .sec-head h2{font-size:21px}
 
   .hd-nav{display:none}
-  /* 모바일: 헤더는 고정하지 않고(히어로·구매 CTA 공간 확보) 프로그램 메뉴를 2×2로 상시 노출 */
-  .hd{position:static}
-  .progbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 16px 12px;
-    border-bottom:1px solid var(--line);background:#FFFFFF}
-  .progbar a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;
-    padding:6px 8px;border:1px solid var(--line2);border-radius:10px;background:#FFFFFF;
-    font-size:13px;font-weight:750;color:var(--ink);letter-spacing:-.02em}
-  .progbar a.on{background:var(--brand-tint);border-color:var(--brand-line);color:var(--brand)}
+  /* 모바일: 헤더는 고정하지 않고(히어로·구매 CTA 공간 확보) 1줄 바로 압축, 프로그램은 '메뉴' 패널로 */
+  .hd{position:relative}
+  .hd-in{padding:10px 16px;gap:10px}
+  .bname{font-size:14.5px}
+  .menubtn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;
+    border:1px solid var(--line2);border-radius:10px;background:#FFFFFF;color:var(--ink);
+    font-size:13px;font-weight:750;letter-spacing:-.02em;cursor:pointer;flex:none}
+  .menubtn:hover{border-color:#B9C0B6;background:var(--bg2)}
+  .menubtn svg{width:16px;height:16px;flex:none}
+  .menubtn[aria-expanded="true"]{background:var(--brand-tint);border-color:var(--brand-line);color:var(--brand)}
+  /* 드롭다운 패널: 본문을 밀어내지 않는 오버레이 */
+  .menu-panel{display:block;position:absolute;left:0;right:0;top:100%;z-index:70;background:#FFFFFF;
+    border-bottom:1px solid var(--line);box-shadow:0 26px 44px -30px rgba(9,26,20,.5)}
+  .menu-in{max-width:560px;margin:0 auto;padding:6px 16px 12px}
+  .mp{display:flex;flex-direction:column;gap:2px;min-height:52px;justify-content:center;
+    padding:10px 12px;border-radius:10px;color:var(--ink)}
+  .mp:hover{background:var(--bg2)}
+  .mp .t{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+  .mp .d{font-size:12.5px;color:var(--muted);line-height:1.45;font-weight:500}
+  .mp:hover .t{color:var(--brand)}
+  .mp.on .t{color:var(--brand)}
+  .mp.on .t::after{content:"현재";font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--brand);
+    background:var(--brand-tint);border:1px solid var(--brand-line);border-radius:4px;padding:2px 5px;line-height:1.3}
+  body[data-lang="en"] .mp.on .t::after{content:"Current";letter-spacing:.02em}
   .apps,.steps,.help-grid,.cust,.code-band .in,.roi-grid{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr}
   .bt,.bt.a,.bt.b,.bt.c,.bt.d{grid-column:span 1}
@@ -709,7 +722,6 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   .calc-total strong small{font-size:13px}
   .calc-cta{font-size:13.5px;min-height:48px}
   .hd-cta{display:none}
-  .progbar{padding:2px 14px 10px}
   .btag{display:none}
   .langbtn{padding:6px 9px;font-size:11.5px}
   .calc-meta .lg-key{display:none}
@@ -720,10 +732,19 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   .calc-sum>div{padding:8px 10px}
 }
 
-@media print{.hd,.hero .glow,.hero .grid,.hero .ruler{display:none}}
-@media (min-width:641px) and (max-width:900px){
-  .progbar{display:grid;grid-template-columns:repeat(4,1fr)}
+/* 아주 좁은 폰(≤400px): 브랜드명이 잘리지 않도록 여백만 줄인다 */
+@media (max-width:400px){
+  .hd-in{padding:10px 12px;gap:8px}
+  .brand{gap:8px;margin-right:2px}
+  .mark{width:28px;height:28px;border-radius:9px;font-size:13px}
+  .menubtn{padding:0 10px}
+  .langbtn{padding:6px 8px}
 }
+@media (max-width:360px){
+  .hd-in{padding:10px 10px;gap:7px}
+  .bname{font-size:13px}
+}
+@media print{.hd,.hero .glow,.hero .grid,.hero .ruler{display:none}}
 </style>
 </head>
 <body data-lang="ko">
@@ -746,9 +767,6 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
       <a class="prog en" href="b2b/">Automation B2B</a>
       <a class="prog ko" href="#custom">맞춤 제작</a>
       <a class="prog en" href="#custom">Custom build</a>
-      <span class="hd-sep" aria-hidden="true"></span>
-      <a class="anc ko" href="#apps">가격</a>
-      <a class="anc en" href="#apps">Pricing</a>
     </nav>
     <span class="hd-sp"></span>
     <a class="hd-cta ko" href="lite-ko/">무료로 시작</a>
@@ -757,17 +775,27 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>
       <span id="langLabel">EN</span>
     </button>
+    <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="progMenu" aria-label="프로그램 메뉴">
+      <span class="ko">메뉴</span><span class="en">Menu</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
-  <nav class="progbar" aria-label="프로그램 이동">
-    <a class="on ko" href="./" aria-current="page">견적서</a>
-    <a class="on en" href="./" aria-current="page">Quote Desk</a>
-    <a class="ko" href="settle/">정산 검산</a>
-    <a class="en" href="settle/">Settle check</a>
-    <a class="ko" href="b2b/">업무자동화 B2B</a>
-    <a class="en" href="b2b/">Automation B2B</a>
-    <a class="ko" href="#custom">맞춤 제작</a>
-    <a class="en" href="#custom">Custom build</a>
-  </nav>
+  <div class="menu-panel" id="progMenu" hidden>
+    <nav class="menu-in" aria-label="프로그램 메뉴">
+      <div class="ko">
+        <a class="mp on" href="./" aria-current="page"><span class="t">견적서</span><span class="d">원가에서 판매가·부가세·견적서까지</span></a>
+        <a class="mp" href="settle/"><span class="t">정산 검산</span><span class="d">정산표 오류를 자동 검산 (시연)</span></a>
+        <a class="mp" href="b2b/"><span class="t">업무자동화 B2B</span><span class="d">회사 반복 업무 자동화 · 월 29.9만 원</span></a>
+        <a class="mp" href="#custom"><span class="t">맞춤 제작</span><span class="d">업무에 맞춘 도구 제작 문의</span></a>
+      </div>
+      <div class="en">
+        <a class="mp on" href="./" aria-current="page"><span class="t">Quote Desk</span><span class="d">Cost to price, tax and estimate</span></a>
+        <a class="mp" href="settle/"><span class="t">Settle check</span><span class="d">Automatic settlement audit (demo)</span></a>
+        <a class="mp" href="b2b/"><span class="t">Automation B2B</span><span class="d">Team workflow automation, monthly</span></a>
+        <a class="mp" href="#custom"><span class="t">Custom build</span><span class="d">A tool built around your workflow</span></a>
+      </div>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
@@ -1407,6 +1435,33 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   if (btn) btn.addEventListener("click", function(){
     apply(document.body.getAttribute("data-lang") === "ko" ? "en" : "ko");
   });
+})();
+</script>
+<script>
+/* 상단 프로그램 메뉴(모바일 ≤900px): 1줄 바 + 드롭다운 패널 */
+(function(){
+  var btn = document.getElementById("menuBtn"), panel = document.getElementById("progMenu");
+  if (!btn || !panel) return;
+  function set(open){
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  btn.addEventListener("click", function(e){ e.stopPropagation(); set(panel.hidden); });
+  document.addEventListener("click", function(e){
+    if (panel.hidden) return;
+    if (panel.contains(e.target) || btn.contains(e.target)) return;
+    set(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); }
+  });
+  panel.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest("a") : null;
+    if (a) set(false);
+  });
+  var mq = window.matchMedia("(min-width:901px)");
+  function onWide(){ if (mq.matches) set(false); }
+  if (mq.addEventListener) mq.addEventListener("change", onWide); else if (mq.addListener) mq.addListener(onWide);
 })();
 </script>
 <script>
