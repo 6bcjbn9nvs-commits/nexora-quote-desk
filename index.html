@@ -724,6 +724,32 @@ footer .f-badges img{height:30px;width:auto}
 </style>
 </head>
 <body data-lang="ko">
+<script>
+/* 언어 결정은 첫 페인트 전에 끝낸다 — 한국어·영어 문장이 겹쳐 그려지거나 영어가 먼저 보이지 않게.
+   ① 주소의 ?lang=ko|en (명시적 지정 · 그대로 기억)
+   ② 이전에 방문자가 직접 고른 언어(nx_lang_v2)
+   ③ 브라우저 언어 목록에 한국어가 있으면 ko, 없으면 en (정보가 없으면 ko)
+   자동 판정값은 저장하지 않는다. 예전에는 자동 판정값까지 저장해서, 한국어 기기로 들어와도
+   한 번 영어로 열린 기록이 남아 있으면 계속 영어 화면이 나왔다. */
+(function(){
+  var KEY = "nx_lang_v2", lang = null, i;
+  var m = (location.search || "").match(/[?&]lang=([A-Za-z-]+)/);
+  if (m) { lang = String(m[1]).toLowerCase(); if (lang !== "ko" && lang !== "en") lang = null;
+           if (lang) { try { localStorage.setItem(KEY, lang); } catch (e) {} } }
+  if (!lang) { try { var s = localStorage.getItem(KEY); if (s === "ko" || s === "en") lang = s; } catch (e) {} }
+  if (!lang) {
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : null;
+    if (list) {
+      lang = "en";
+      for (i = 0; i < list.length; i++) {
+        if (String(list[i]).toLowerCase().indexOf("ko") === 0) { lang = "ko"; break; }
+      }
+    } else { lang = "ko"; }
+  }
+  document.body.setAttribute("data-lang", lang);
+  document.documentElement.lang = lang;
+})();
+</script>
 <a class="skip ko" href="#main">본문으로 건너뛰기</a>
 <a class="skip en" href="#main">Skip to content</a>
 
@@ -1235,28 +1261,27 @@ footer .f-badges img{height:30px;width:auto}
 
 <script>
 (function(){
-  var KEY = "nx_hub_lang";
+  var KEY = "nx_lang_v2";
   var btn = document.getElementById("langBtn");
   var label = document.getElementById("langLabel");
-  function apply(lang){
+  function paint(lang){
     document.body.setAttribute("data-lang", lang);
     document.documentElement.lang = lang;
-    label.textContent = (lang === "ko") ? "EN" : "한국어";
+    if (label) label.textContent = (lang === "ko") ? "EN" : "한국어";
     document.title = (lang === "ko")
       ? "무료 인테리어 견적 프로그램 · 원가·마진 자동 계산기 | Nexora Quote Desk"
       : "Free Contractor Estimate Software & Margin Calculator | Nexora Quote Desk";
-    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+  function apply(lang, remember){
+    paint(lang);
+    /* 방문자가 직접 고른 언어만 저장한다(자동 판정값은 저장하지 않음). */
+    if (remember) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
     if (window.nxHubLang) window.nxHubLang(lang);
   }
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
-  if (saved === "en" || saved === "ko") apply(saved);
-  else {
-    var nav = (navigator.language || "ko").toLowerCase();
-    apply(nav.indexOf("ko") === 0 ? "ko" : "en");
-  }
+  /* 언어는 <body> 직후 스크립트가 첫 페인트 전에 이미 정했다. 여기서는 제목·라벨만 맞춘다. */
+  paint(document.body.getAttribute("data-lang") === "en" ? "en" : "ko");
   if (btn) btn.addEventListener("click", function(){
-    apply(document.body.getAttribute("data-lang") === "ko" ? "en" : "ko");
+    apply(document.body.getAttribute("data-lang") === "ko" ? "en" : "ko", true);
   });
 })();
 </script>
