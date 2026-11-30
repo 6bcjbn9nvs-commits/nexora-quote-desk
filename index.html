@@ -324,6 +324,14 @@ body[data-lang="en"] .hero h1{font-size:clamp(29px,3.25vw,46px)}
 .sec.dark .link-arrow{color:#7FDDBC;border-bottom-color:rgba(127,221,188,.35)}
 .sec.dark .shots-foot p{color:#8D9C95}
 .sec-head{max-width:740px;margin-bottom:44px}
+/* 특징 섹션: 헤드 + 브랜드 일러스트 (데스크톱 2단 / 모바일 세로) */
+.sec-head.split{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,42%);gap:44px;align-items:end}
+.sec-head.split .sh-txt{max-width:600px}
+.sh-art{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);
+  box-shadow:var(--sh1);line-height:0}
+.sh-art img{display:block;width:100%;height:auto}
+@media (max-width:1023px){.sec-head.split{grid-template-columns:1fr;gap:26px;align-items:start}
+  .sh-art{max-width:620px}}
 .sec-head .eyebrow{margin-bottom:14px}
 .sec-head h2{font-size:clamp(26px,3.1vw,38px)}
 .sec-head p{margin-top:16px;color:var(--muted);font-size:16px;line-height:1.74;word-break:keep-all}
@@ -367,6 +375,12 @@ body[data-lang="en"] .hero h1{font-size:clamp(29px,3.25vw,46px)}
   background:linear-gradient(90deg,#0B6F5C,#14A583)}
 .gauge b{position:absolute;left:72%;top:-5px;width:3px;height:19px;border-radius:2px;background:var(--ink)}
 .gauge-lg{display:flex;justify-content:space-between;margin-top:8px;font-size:10.5px;font-weight:700;color:var(--faint)}
+.gauge-panel{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px 15px}
+.gp-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.gp-k{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--faint)}
+.gp-v{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.gauge-panel .gauge{margin-top:14px}
+.gp-cap{margin-top:11px;font-size:11.5px;color:var(--faint);line-height:1.5;word-break:keep-all}
 .sample-tag{font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--muted);background:#EEF1EA;
   border-radius:4px;padding:2px 5px;margin-left:6px;vertical-align:1px}
 .vat-line{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;
@@ -379,6 +393,13 @@ body[data-lang="en"] .hero h1{font-size:clamp(29px,3.25vw,46px)}
 .dash3 .k{font-size:10px;font-weight:750;color:var(--faint);letter-spacing:.03em}
 .dash-note{margin-top:10px;font-size:11.5px;color:var(--faint);line-height:1.6}
 .dash3 .v{font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin-top:2px}
+
+/* ---------- icon system (v3.1 · 2026-11-30) ----------
+   한 벌의 규칙: 24px 그리드 · stroke 1.6 · round cap/join · currentColor · 40px 톤온톤 타일 */
+.ico-tile{width:40px;height:40px;border-radius:12px;background:var(--brand-tint);border:1px solid var(--brand-line);
+  color:var(--brand);display:grid;place-items:center;flex:none;margin-bottom:18px}
+.ico-tile svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bt.a .ico-tile{background:rgba(127,221,188,.10);border-color:rgba(127,221,188,.28);color:#7FDDBC}
 
 /* ---------- showcase ---------- */
 .showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -478,8 +499,9 @@ body[data-lang="en"] .hero h1{font-size:clamp(29px,3.25vw,46px)}
 /* ---------- steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .step{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:var(--sh1)}
-.step-n{width:32px;height:32px;border-radius:10px;background:var(--brand-tint);color:var(--brand);display:grid;place-items:center;
-  font-size:13px;font-weight:800;margin-bottom:14px;border:1px solid var(--brand-line)}
+.step-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.step-top .ico-tile{margin-bottom:0}
+.step-no{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--faint)}
 .step h4{font-size:16.5px;margin-bottom:6px}
 .step p{font-size:13.5px;color:var(--muted);line-height:1.72;word-break:keep-all}
 .mig{margin-top:16px;display:flex;gap:12px;align-items:flex-start;background:#FFFFFF;border:1px solid var(--line);
@@ -931,16 +953,22 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   <!-- ================= 03 무엇을 계산하나 (bento) ================= -->
   <section id="features" class="sec">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow"><span class="dot"></span><span class="ko">하는 일</span><span class="en">WHAT IT DOES</span></div>
-        <h2 class="ko">견적에서 돈이 새는 곳 네 군데를 한 화면에서 계산합니다</h2>
-        <h2 class="en">The four places estimating leaks money, calculated on one screen</h2>
-        <p class="ko">견적은 결국 숫자 세 개와 그 뒤의 기록입니다. 원가, 얼마에 팔지, 얼마까지 깎아도 되는지, 그리고 남은 견적을 어떻게 되짚는지. 네 가지를 같은 화면에서 처리합니다.</p>
-        <p class="en">An estimate is three numbers and the record behind them: what it costs you, what you sell it for, how low you can go — and how you look back at them later.</p>
+      <div class="sec-head split">
+        <div class="sh-txt">
+          <div class="eyebrow"><span class="dot"></span><span class="ko">하는 일</span><span class="en">WHAT IT DOES</span></div>
+          <h2 class="ko">견적에서 돈이 새는 곳 네 군데를 한 화면에서 계산합니다</h2>
+          <h2 class="en">The four places estimating leaks money, calculated on one screen</h2>
+          <p class="ko">견적은 결국 숫자 세 개와 그 뒤의 기록입니다. 원가, 얼마에 팔지, 얼마까지 깎아도 되는지, 그리고 남은 견적을 어떻게 되짚는지. 네 가지를 같은 화면에서 처리합니다.</p>
+          <p class="en">An estimate is three numbers and the record behind them: what it costs you, what you sell it for, how low you can go — and how you look back at them later.</p>
+        </div>
+        <figure class="sh-art" aria-hidden="true">
+          <img src="assets/feat-flow.webp" width="1280" height="630" loading="lazy" decoding="async" alt="">
+        </figure>
       </div>
 
       <div class="bento">
         <div class="bt a">
+          <div class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.4" y="4.2" width="10.4" height="15.6" rx="2"/><path d="M6.2 8.2h4.8"/><path d="M6.7 12.4h.01M10.5 12.4h.01M6.7 15.9h.01M10.5 15.9h.01"/><path d="M16.6 12h4m0 0-2-2M20.6 12l-2 2"/></svg></div>
           <div class="bt-k">01 · COST → PRICE</div>
           <h3 class="ko">원가에서 판매 단가</h3>
           <h3 class="en">Cost into a selling price</h3>
@@ -956,19 +984,29 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
         </div>
 
         <div class="bt b">
+          <div class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.4 16.2a7.6 7.6 0 0 1 15.2 0"/><path d="M12 16.2l3.5-3.7"/><circle cx="12" cy="16.2" r="1.15" fill="currentColor" stroke="none"/><path d="M4 19.6h16"/></svg></div>
           <div class="bt-k">02 · MARGIN FLOOR</div>
           <h3 class="ko">얼마까지 깎아도 남는지</h3>
           <h3 class="en">How far you can discount</h3>
           <p class="ko">목표 마진과 최소 마진을 직접 정하면, 그 아래로 내려가는 순간 마진 신호가 바뀝니다. 감으로 깎지 않아도 됩니다. <span class="sample-tag ko">KIT</span><span class="sample-tag en">KIT</span></p>
           <p class="en">Set a target and a floor; the margin signal changes the moment a price drops below it. No guessing on the phone.</p>
           <div class="mini">
-            <div class="gauge" aria-hidden="true"><i></i><b></b></div>
-            <div class="gauge-lg"><span class="ko">최소 마진</span><span class="en">Floor</span><span class="ko">목표 마진 25%</span><span class="en">Target 25%</span></div>
+            <div class="gauge-panel">
+              <div class="gp-row">
+                <span class="gp-k"><span class="ko">현재 마진</span><span class="en">MARGIN NOW</span></span>
+                <b class="gp-v">13.6%</b>
+              </div>
+              <div class="gauge" aria-hidden="true"><i></i><b></b></div>
+              <div class="gauge-lg"><span class="ko">최소 마진</span><span class="en">Floor</span><span class="ko">목표 마진 25%</span><span class="en">Target 25%</span></div>
+              <p class="gp-cap ko">이 선 아래로 내려가면 마진 신호가 바뀝니다.</p>
+              <p class="gp-cap en">Drop below the line and the margin signal changes.</p>
+            </div>
             <div class="mini-row"><span class="ko">마진금액</span><span class="en">Margin</span><b><span class="ko">462,000</span><span class="en">$462</span></b></div>
           </div>
         </div>
 
         <div class="bt c">
+          <div class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.4 4.6a1 1 0 0 1 1-1h6.1L18.3 9v10.4a1 1 0 0 1-1 1H7.4a1 1 0 0 1-1-1z"/><path d="M13.4 3.6V9h4.9"/><path d="M9.7 16.4l4-4"/><circle cx="10.1" cy="11.6" r="1.05"/><circle cx="13.3" cy="15.3" r="1.05"/></svg></div>
           <div class="bt-k"><span class="ko">03 · VAT → PAPER</span><span class="en">03 · SALES TAX → PAPER</span></div>
           <h3 class="ko">부가세를 더해 견적서로</h3>
           <h3 class="en">Sales tax per line, onto paper</h3>
@@ -982,6 +1020,7 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
         </div>
 
         <div class="bt d">
+          <div class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4.2v15.6h16"/><path d="M7.6 16.4v-4.2M12 16.4V7.2M16.4 16.4V9.8"/></svg></div>
           <div class="bt-k">04 · SAVE → REVIEW</div>
           <h3 class="ko">쌓인 견적은 이번 달 성적으로</h3>
           <h3 class="en">Saved estimates become this month's numbers</h3>
@@ -1062,7 +1101,7 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   </section>
 
   <!-- ================= 05 COMPARE ================= -->
-  <section id="compare" class="sec" style="padding-top:0">
+  <section id="compare" class="sec">
     <div class="wrap">
       <div class="cmp-card">
         <div class="cmp-head">
@@ -1119,7 +1158,7 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   </section>
 
   <!-- ================= 06 ROI ================= -->
-  <section id="roi" class="sec tint" style="padding-top:64px;padding-bottom:64px">
+  <section id="roi" class="sec tint">
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow"><span class="dot"></span><span class="ko">본전 계산</span><span class="en">BREAK-EVEN</span></div>
@@ -1172,21 +1211,21 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
       </div>
       <div class="steps">
         <div class="step">
-          <div class="step-n">1</div>
+          <div class="step-top"><span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.6" width="10" height="18.8" rx="2.6"/><path d="M10.4 12h3.2m0 0-1.3-1.3M13.6 12l-1.3 1.3"/><path d="M11 18.4h2"/></svg></span><span class="step-no">STEP 01</span></div>
           <h4 class="ko">링크를 연다</h4>
           <h4 class="en">Open the link</h4>
           <p class="ko">카카오톡·문자·메일로 받은 주소를 누르면 브라우저에서 바로 앱이 뜹니다. 파일 앱에서 열 필요가 없습니다.</p>
           <p class="en">Tap the address you received and the app opens in your browser. No file manager, no downloads.</p>
         </div>
         <div class="step">
-          <div class="step-n">2</div>
+          <div class="step-top"><span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.2 20h8.2"/><path d="M15.9 4.2a2 2 0 0 1 2.8 2.8L6.9 18.8l-3.4.7.7-3.4z"/></svg></span><span class="step-no">STEP 02</span></div>
           <h4 class="ko">견적을 쓴다</h4>
           <h4 class="en">Write the estimate</h4>
           <p class="ko">고객명과 품목을 입력하면 원가·마진·최저 판매가가 동시에 계산됩니다. 저장은 이 브라우저에 남습니다.</p>
           <p class="en">Enter the customer and line items; cost, margin and floor price update together. Saves stay in this browser.</p>
         </div>
         <div class="step">
-          <div class="step-n">3</div>
+          <div class="step-top"><span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.6 9V3.6h8.8V9"/><rect x="3.6" y="9" width="16.8" height="7.2" rx="1.8"/><path d="M7.6 14.4h8.8v6H7.6z"/><path d="M16.6 11.9h1"/></svg></span><span class="step-no">STEP 03</span></div>
           <h4 class="ko">서명 · 인쇄 / PDF</h4>
           <h4 class="en">Sign, print, or PDF</h4>
           <p class="ko">현장에서 서명을 받고, 견적서 한 장으로 인쇄하거나 PDF로 저장해 고객에게 보냅니다.</p>
@@ -1272,7 +1311,7 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   </section>
 
   <!-- ================= 10 CUSTOM BUILD ================= -->
-  <section id="custom" class="sec tint2" style="padding-top:0">
+  <section id="custom" class="sec tint2">
     <div class="wrap">
       <div class="cust">
         <details class="secf secf-cust" data-open-desktop="1">
@@ -1320,7 +1359,7 @@ footer{background:#08100E;color:#93A29B;padding:44px 0 50px;margin-top:0}
   </section>
 
   <!-- ================= 11 BUY + BEFORE YOU BUY ================= -->
-  <section id="refund" class="sec" style="padding-top:0">
+  <section id="refund" class="sec">
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:18px">
         <div class="eyebrow"><span class="dot"></span><span class="ko">구매처</span><span class="en">WHERE TO BUY</span></div>
