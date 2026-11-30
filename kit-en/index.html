@@ -730,6 +730,10 @@ html.nx-locked body > *:not(script):not(.nx-gate){display:none !important}
     bad: "That code doesn’t match. Please check the code in your purchase email.",
     empty: "Please enter your access code."
   };
+  function nxSend(name, params) {
+    try { if (window.gtag) window.gtag("event", name, params || {}); } catch (e) {}
+    try { if (window.clarity) window.clarity("event", name); } catch (e) {}
+  }
   function norm(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   function fnv(s) {
     var h = 2166136261 >>> 0;
@@ -771,8 +775,10 @@ html.nx-locked body > *:not(script):not(.nx-gate){display:none !important}
       return;
     }
     if (HASHES.indexOf(fnv(v)) !== -1) {
+      nxSend("kit_unlock", { result: "ok", page: location.pathname });
       unlock();
     } else {
+      nxSend("kit_unlock", { result: "fail", page: location.pathname });
       err.textContent = T.bad;
       input.classList.add("nx-bad");
       input.focus();

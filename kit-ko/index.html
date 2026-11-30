@@ -688,6 +688,10 @@ html.nx-locked body > *:not(script):not(.nx-gate){display:none !important}
     bad: "코드가 맞지 않습니다. 판매처 메일의 코드를 다시 확인해 주세요.",
     empty: "액세스 코드를 입력해 주세요."
   };
+  function nxSend(name, params) {
+    try { if (window.gtag) window.gtag("event", name, params || {}); } catch (e) {}
+    try { if (window.clarity) window.clarity("event", name); } catch (e) {}
+  }
   function norm(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   function fnv(s) {
     var h = 2166136261 >>> 0;
@@ -729,8 +733,10 @@ html.nx-locked body > *:not(script):not(.nx-gate){display:none !important}
       return;
     }
     if (HASHES.indexOf(fnv(v)) !== -1) {
+      nxSend("kit_unlock", { result: "ok", page: location.pathname });
       unlock();
     } else {
+      nxSend("kit_unlock", { result: "fail", page: location.pathname });
       err.textContent = T.bad;
       input.classList.add("nx-bad");
       input.focus();
