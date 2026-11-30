@@ -106,7 +106,8 @@
     }
     if (t.closest && t.closest('#itemRows')) {
       if (once('first_item')) {
-        send('first_item_input', { field: t.id || t.name || '', page_lang: pageLang() });
+        var f = t.id || t.name || t.placeholder || t.getAttribute('aria-label') || '';
+        send('first_item_input', { field: String(f).slice(0, 40), page_lang: pageLang() });
       }
     }
   }, true);
