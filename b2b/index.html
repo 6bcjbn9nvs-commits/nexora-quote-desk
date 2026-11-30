@@ -138,8 +138,9 @@ img{max-width:100%;display:block}
 /* ---------- header ---------- */
 .hd{position:sticky;top:0;z-index:60;background:#FFFFFF;border-bottom:1px solid var(--line);
   padding-top:env(safe-area-inset-top)}
-.hd-in{max-width:var(--maxw);margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:9px;white-space:nowrap;margin-right:6px}
+.hd-in{max-width:var(--maxw);margin:0 auto;padding:8px 24px;display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;white-space:nowrap;justify-self:start}
 .mark{width:32px;height:32px;border-radius:10px;color:#C9F2E3;
   background:radial-gradient(120% 120% at 20% 0%,#16463A 0%,#0C1A17 70%);
   display:grid;place-items:center;font-size:14px;font-weight:800;letter-spacing:-.02em;
@@ -147,21 +148,21 @@ img{max-width:100%;display:block}
 .bname{font-size:15px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
 .btag{font-size:9px;font-weight:800;letter-spacing:.14em;padding:3px 6px;border-radius:4px;
   background:var(--brand-tint);color:var(--brand);border:1px solid var(--brand-line)}
-.hd-nav{display:flex;align-items:center;gap:28px;margin-left:26px}
-.hd-nav a{font-size:13.5px;font-weight:600;color:#58635E;padding:6px 0;white-space:nowrap;position:relative}
-.hd-nav a:hover{color:var(--ink)}
-/* 지금 보고 있는 프로그램만: 굵기 + 민트 밑줄 (테두리·배경 없음) */
-.hd-nav a.prog.on{color:var(--ink);font-weight:650}
-.hd-nav a.prog.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--brand)}
+/* 상단 프로그램 4개 — 아이콘(위) + 이름(아래). 지금 페이지만 민트 글자 + 연한 필 */
+.hd-nav{display:flex;align-items:center;gap:2px;justify-self:center;min-width:0}
+.hd-nav .prog{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:4px 13px 5px;border-radius:11px;color:#475569;font-size:11px;font-weight:650;
+  letter-spacing:-.005em;line-height:1.15;white-space:nowrap;transition:color .15s,background-color .15s}
+.hd-nav .prog .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;
+  stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
+.hd-nav .prog:hover{color:#1F2A33;background:#F2F5F1}
+.hd-nav .prog.on{color:#0B7F72;background:#E8F4EF}
+.hd-r{display:flex;align-items:center;gap:10px;justify-self:end;min-width:0}
 @media (max-width:1080px) and (min-width:961px){
-  .hd-in{gap:10px}
-  .hd-nav{margin-left:18px;gap:20px}
-  .hd-nav a{font-size:12.5px}
+  .hd-in{padding:8px 20px;gap:10px}
+  .hd-nav .prog{padding:4px 9px 5px;font-size:10.5px}
+  .hd-nav .prog .ic{width:21px;height:21px}
 }
-/* 모바일(≤960px): 1줄 바 + '메뉴' 버튼 → 드롭다운 패널 */
-.menubtn{display:none}
-.menu-panel{display:none}
-.hd-sp{flex:1}
 .hd-cta{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;white-space:nowrap;
   font-size:13px;font-weight:750;background:var(--ink);color:#FFFFFF;transition:background .15s}
 .hd-cta:hover{background:#1B3A31}
@@ -434,33 +435,25 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
   .cmp-mid{flex-direction:row;justify-content:flex-start;gap:10px;text-align:left;padding:2px 0}
   .cmp-mid::before{display:none}
   .cmp-vs-sub{max-width:none}
-  .hd-nav{display:none}
-  /* 모바일: 헤더는 고정하지 않고 1줄 바로 압축, 프로그램은 '메뉴' 패널로 */
+  /* 모바일: 로고 줄 아래에 4열 아이콘 바 1줄 (드롭다운 메뉴 없음) */
   .hd{position:relative}
-  .hd-in{padding:10px 16px;gap:10px}
-  /* 1줄 바는 로고 + 메뉴만 (도입 상담 CTA는 히어로·하단 바가 담당) */
+  .hd-in{display:flex;flex-wrap:wrap;padding:4px 14px 0;gap:8px;row-gap:3px}
+  .brand{order:1;flex:1 1 auto;min-width:0}
+  .mark{width:28px;height:28px;border-radius:9px;font-size:12.5px}
+  .hd-r{order:2;margin-left:auto;flex:none}
+  /* 1줄 바는 로고만 (도입 상담 CTA는 히어로·하단 바가 담당) */
   .hd .hd-cta{display:none}
-  .menubtn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;
-    border:1px solid var(--line2);border-radius:10px;background:#FFFFFF;color:var(--ink);
-    font-size:13px;font-weight:750;letter-spacing:-.02em;cursor:pointer;flex:none;font-family:inherit}
-  .menubtn:hover{border-color:#B9C0B6;background:var(--bg2)}
-  .menubtn svg{width:16px;height:16px;flex:none}
-  .menubtn[aria-expanded="true"]{background:var(--brand-tint);border-color:var(--brand-line);color:var(--brand)}
-  .menu-panel{display:block;position:absolute;left:0;right:0;top:100%;z-index:70;background:#FFFFFF;
-    border-bottom:1px solid var(--line);box-shadow:0 26px 44px -30px rgba(9,26,20,.5)}
-  .menu-in{max-width:560px;margin:0 auto;padding:6px 16px 12px}
-  .mp{display:flex;flex-direction:column;gap:2px;min-height:52px;justify-content:center;
-    padding:10px 12px;border-radius:10px;color:var(--ink)}
-  .mp:hover{background:var(--bg2)}
-  .mp .t{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;letter-spacing:-.02em}
-  .mp .d{font-size:12.5px;color:var(--muted);line-height:1.45;font-weight:500}
-  .mp:hover .t{color:var(--brand)}
-  .mp.on .t{color:var(--brand)}
-  .mp.on .t::after{content:"현재";font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--brand);
-    background:var(--brand-tint);border:1px solid var(--brand-line);border-radius:4px;padding:2px 5px;line-height:1.3}
+  .hd-nav{order:3;flex:0 0 100%;display:flex;justify-content:center;gap:0;
+    padding:2px 0 6px}
+  .hd-nav .prog{padding:3px 16px 4px;font-size:11px;gap:3px;min-width:0}
+  .hd-nav .prog .ic{width:21px;height:21px}
 }
 @media (max-width:640px){
-  .hd-in{padding:10px 16px;gap:10px}
+  /* 폰: 4개가 화면 가로를 4등분해 1줄로 꼭 맞는다 (줄바꿈·가로넘침 0) */
+  .hd-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:1px 0 4px}
+  .hd-nav .prog{margin:0 2px;padding:2px 0 3px;border-radius:10px;font-size:10.5px;gap:2px}
+  .hd-nav .prog .ic{width:20px;height:20px}
+  .hd-in{padding-left:12px;padding-right:12px}
   .wrap{padding:0 16px}
   .hero-in{padding:38px 16px 46px}
   .hero h1{font-size:30px}
@@ -505,25 +498,26 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
       <span class="btag">B2B</span>
     </a>
     <nav class="hd-nav" aria-label="프로그램">
-      <a class="prog" href="../">견적서</a>
-      <a class="prog" href="../settle/">정산 검산</a>
-      <a class="prog on" href="./" aria-current="page">업무자동화 B2B</a>
-      <a class="prog" href="../#custom">맞춤 제작</a>
+      <a class="prog" href="../" data-lbl-ko="견적서">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.4 3.6H7.2A2 2 0 0 0 5.2 5.6v12.8a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V9.2z"/><path d="M13.4 3.6v5.6h5.4"/><path d="M8.7 13.1h6.6M8.7 16.5h4.2"/></svg>
+        <span class="lb">견적서</span>
+      </a>
+      <a class="prog" href="../settle/" data-lbl-ko="정산 검산">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4.4"/><path d="m8.5 12.15 2.45 2.45 4.6-4.75"/></svg>
+        <span class="lb">정산 검산</span>
+      </a>
+      <a class="prog on" href="./" aria-current="page" data-lbl-ko="업무자동화 B2B">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.2 20.7h17.6"/><path d="M5.4 20.7V6.4l6.8-2.6v16.9"/><path d="M12.2 10.4h5.2a1.6 1.6 0 0 1 1.6 1.6v8.7"/><path d="M8.1 9.1h.01M8.1 12.6h.01M8.1 16.1h.01"/></svg>
+        <span class="lb">업무자동화</span>
+      </a>
+      <a class="prog" href="../#custom" data-lbl-ko="맞춤 제작">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h5.65M14.35 8H20"/><circle cx="12" cy="8" r="2.35"/><path d="M4 16h2.4M11 16H20"/><circle cx="8.7" cy="16" r="2.3"/></svg>
+        <span class="lb">맞춤 제작</span>
+      </a>
     </nav>
-    <span class="hd-sp"></span>
-    <a class="hd-cta" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScTSC359-zVA2sFBBFPOxIxb4WcDmJ2uDETgRWaZEDEN7TPpw/viewform" target="_blank" rel="noopener">도입 상담 신청</a>
-    <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="progMenu" aria-label="프로그램 메뉴">
-      메뉴
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-  </div>
-  <div class="menu-panel" id="progMenu" hidden>
-    <nav class="menu-in" aria-label="프로그램 메뉴">
-      <a class="mp" href="../"><span class="t">견적서</span><span class="d">원가에서 판매가·부가세·견적서까지</span></a>
-      <a class="mp" href="../settle/"><span class="t">정산 검산</span><span class="d">정산표 오류를 자동 검산 (시연)</span></a>
-      <a class="mp on" href="./" aria-current="page"><span class="t">업무자동화 B2B</span><span class="d">회사 반복 업무 자동화 · 월 29.9만 원</span></a>
-      <a class="mp" href="../#custom"><span class="t">맞춤 제작</span><span class="d">업무에 맞춘 도구 제작 문의</span></a>
-    </nav>
+    <div class="hd-r">
+      <a class="hd-cta" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScTSC359-zVA2sFBBFPOxIxb4WcDmJ2uDETgRWaZEDEN7TPpw/viewform" target="_blank" rel="noopener">도입 상담 신청</a>
+    </div>
   </div>
 </header>
 
@@ -912,33 +906,6 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
 
   var yr = document.getElementById("yr");
   if (yr) { yr.textContent = String(new Date().getFullYear()); }
-})();
-</script>
-<script>
-/* 상단 프로그램 메뉴(모바일 ≤960px): 1줄 바 + 드롭다운 패널 */
-(function(){
-  var btn = document.getElementById("menuBtn"), panel = document.getElementById("progMenu");
-  if (!btn || !panel) return;
-  function set(open){
-    panel.hidden = !open;
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-  btn.addEventListener("click", function(e){ e.stopPropagation(); set(panel.hidden); });
-  document.addEventListener("click", function(e){
-    if (panel.hidden) return;
-    if (panel.contains(e.target) || btn.contains(e.target)) return;
-    set(false);
-  });
-  document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); }
-  });
-  panel.addEventListener("click", function(e){
-    var a = e.target.closest ? e.target.closest("a") : null;
-    if (a) set(false);
-  });
-  var mq = window.matchMedia("(min-width:961px)");
-  function onWide(){ if (mq.matches) set(false); }
-  if (mq.addEventListener) mq.addEventListener("change", onWide); else if (mq.addListener) mq.addListener(onWide);
 })();
 </script>
 </body>
