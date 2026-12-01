@@ -5,6 +5,20 @@
   if (window.__nxAnalytics) return;
   window.__nxAnalytics = 1;
 
+  /* 내부 QA·캡처 트래픽 제외 — ?qa= / ?v= / ?shot= / ?nx_skip=1 또는 /qa/ 경로면
+     GA4·Clarity로 아무것도 보내지 않는다. 일반 방문·UTM 유입은 그대로 계측한다. */
+  var isQA = false;
+  try {
+    var qs = window.location.search || '';
+    var pth = window.location.pathname || '';
+    isQA = /(?:^|[?&])(qa|v|shot|nx_skip)=/.test(qs) || /\/qa\//.test(pth);
+  } catch (e) {}
+  if (isQA) {
+    window.__nxQA = 1;
+    try { window['ga-disable-G-RQG9XZQW8C'] = true; } catch (e) {}
+    return;
+  }
+
   function send(name, params) {
     params = params || {};
     try { if (window.gtag) window.gtag('event', name, params); } catch (e) {}

@@ -10,6 +10,8 @@
 (function(){
   var h = location.hostname || "";
   if (h !== "nexoralabs.kr" && !/\.nexoralabs\.kr$/.test(h)) return;
+  /* nx-qa-guard: 내부 QA·캡처 접속(?qa= ?v= ?shot= ?nx_skip=1, /qa/)은 계측하지 않는다 */
+  if (/(?:^|[?&])(qa|v|shot|nx_skip)=/.test(location.search) || /\/qa\//.test(location.pathname)) return;
   var s = document.createElement("script");
   s.async = true;
   s.src = "https://www.googletagmanager.com/gtag/js?id=G-RQG9XZQW8C";

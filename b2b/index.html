@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <!-- nx-analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RQG9XZQW8C"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RQG9XZQW8C');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlnes7qjbe");</script>
+<script>/* nx-qa-guard: 내부 QA·캡처 접속(?qa= ?v= ?shot= ?nx_skip=1, /qa/)은 GA4·Clarity로 보내지 않는다 */window.__nxQA=(function(){try{return /(?:^|[?&])(qa|v|shot|nx_skip)=/.test(location.search)||/\/qa\//.test(location.pathname);}catch(e){return false;}})();</script>
+<script>if(!window.__nxQA){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-RQG9XZQW8C');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlnes7qjbe");}</script>
 <script src="/assets/nx-analytics.js" defer></script>
 <script>window.__nxErr=[];window.addEventListener("error",function(e){window.__nxErr.push(String((e&&e.message)||e));});window.addEventListener("unhandledrejection",function(e){window.__nxErr.push("promise:"+String(e&&e.reason));});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -209,7 +210,14 @@ img{max-width:100%;display:block}
 .eyebrow .dash{width:26px;height:1.5px;border-radius:2px;background:currentColor;opacity:.55;display:block}
 .hero h1{font-size:clamp(31px,3.35vw,46px);color:var(--ink)}
 .hero h1 .hl{color:var(--brand)}
-.hero .lede{margin-top:22px;font-size:16.5px;line-height:1.75;color:#48544F;max-width:512px}
+/* 히어로 가격대 — h1과 상담 CTA 사이에서 가격이 먼저 읽히도록 */
+.hero-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:16px;
+  padding:10px 15px;border-radius:13px;background:#FFFFFF;border:1px solid var(--brand-line);
+  box-shadow:0 10px 24px -20px rgba(12,26,23,.5);width:fit-content;max-width:100%}
+.hero-price b{font-size:22px;line-height:1.2;letter-spacing:-.04em;color:var(--brand);
+  font-variant-numeric:tabular-nums;font-weight:800}
+.hero-price span{font-size:12.4px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.hero .lede{margin-top:18px;font-size:16.5px;line-height:1.75;color:#48544F;max-width:512px}
 .hero .lede b{color:var(--ink);font-weight:750}
 .cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
 .txtlink{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:750;color:#3C4844;
@@ -299,6 +307,15 @@ section[id]{scroll-margin-top:84px}
 .cmp-note{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:7px}
 .cmp-note p{font-size:12px;color:var(--faint);line-height:1.65}
 .cmp-note b{color:var(--muted);font-weight:800}
+
+/* 비용 비교 직후 — 다음 행동(1분 사전조사) 버튼 */
+.cmp-cta{margin-top:16px;display:flex;align-items:center;justify-content:space-between;
+  gap:16px 22px;flex-wrap:wrap;background:linear-gradient(180deg,#F2FBF7,#FFFFFF);
+  border:1px solid var(--brand-line);border-radius:var(--r-lg);padding:20px 24px;box-shadow:var(--sh1)}
+.cmp-cta .t{min-width:0;flex:1 1 320px}
+.cmp-cta .t p{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.45}
+.cmp-cta .t span{display:block;margin-top:5px;font-size:12.8px;color:var(--muted);line-height:1.6}
+.cmp-cta .btn{flex:0 0 auto}
 
 /* ---------- 문제 카드 ---------- */
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -479,6 +496,12 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
   body{padding-bottom:78px}
   .faq .a{padding-left:18px}
   .cmp-sec{padding:26px 0 0}
+  .hero-price{margin-top:14px;padding:9px 13px;gap:2px 8px}
+  .hero-price b{font-size:20px}
+  .hero-price span{font-size:11.8px}
+  .cmp-cta{padding:18px;flex-direction:column;align-items:stretch;gap:14px}
+  .cmp-cta .t{flex:none}
+  .cmp-cta .btn{width:100%}
   .cmp-amt{font-size:26px}
   .cmp-vs{font-size:13.5px;padding:7px 11px}
   .sheet{padding:16px 18px 18px}
@@ -533,6 +556,7 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
     <div>
       <p class="eyebrow"><span class="dash" aria-hidden="true"></span>직원 5~50인 업체 · 업무 자동화 · 도입 상담</p>
       <h1>우리 회사 반복 업무,<br><span class="hl">월 29.9만 원</span>으로 자동화.</h1>
+      <p class="hero-price"><b>월 299,000원</b><span>부가세 포함 · 3개월 단위 · 지금 결제 0원</span></p>
       <p class="lede">직원들이 매달 반복하는 <b>견적·정산·재고</b> 업무를 표준 템플릿과 브라우저에서 바로 쓰는 자동 계산 도구로 정리합니다.</p>
       <div class="cta">
         <a class="btn primary lg" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScTSC359-zVA2sFBBFPOxIxb4WcDmJ2uDETgRWaZEDEN7TPpw/viewform" target="_blank" rel="noopener">무료 도입 상담 신청 <span class="arw" aria-hidden="true">→</span></a>
@@ -607,6 +631,13 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
         <p><b>비교 기준</b> — 매달 반복되는 행정·입력·집계 업무입니다. 사람을 대체하거나 사람보다 모든 면에서 낫다는 뜻이 아니며, 판단·협상·대면 응대·현장 업무는 포함하지 않습니다. 자동 계산은 입력이 같으면 결과가 같지만, 입력값과 최종 확인의 책임은 담당자에게 있습니다.</p>
         <p><b>인건비 산출</b> — 2026년 최저임금 월 환산액 2,156,880원(월 209시간)에 사업주 4대보험 부담(약 11%)을 더하면 약 239만 원, 퇴직급여 충당(월 급여의 1/12)까지 포함하면 약 257만 원입니다. 월급 250만 원 기준으로는 4대보험·퇴직급여를 포함해 약 298만 원이므로, 실제 채용 비용은 월 약 300만 원으로 봅니다(최저선 257만 원). 채용·교육 기간과 퇴사 시 공백은 별도입니다.</p>
       </div>
+    </div>
+    <div class="cmp-cta">
+      <div class="t">
+        <p>우리 회사는 어디서 시간이 새는지, 1분으로 확인해 보세요.</p>
+        <span>7문항 · 결제 없음 · 상담을 원하지 않으시면 응답만으로 종료</span>
+      </div>
+      <a class="btn primary lg" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScTSC359-zVA2sFBBFPOxIxb4WcDmJ2uDETgRWaZEDEN7TPpw/viewform" target="_blank" rel="noopener">내 회사 업무 1분 사전조사 신청하기 <span class="arw" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
