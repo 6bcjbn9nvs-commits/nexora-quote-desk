@@ -114,7 +114,10 @@
   .page-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:20px; flex-wrap:wrap}
   .eyebrow{font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); margin-bottom:7px}
   .page-head h1{font-size:clamp(24px,3.2vw,31px); letter-spacing:-.035em; line-height:1.15}
-  .page-head .lede{margin-top:7px; font-size:14px; color:var(--muted); max-width:560px; line-height:1.55}
+  /* what-this-is line: read in 1~3 seconds, before the how-it-works lede */
+  .page-head .what{margin-top:8px; font-size:15.5px; font-weight:600; color:#111c2e; max-width:620px; line-height:1.4}
+  .page-head .what b{font-weight:800}
+  .page-head .lede{margin-top:5px; font-size:13.5px; color:var(--muted); max-width:560px; line-height:1.5}
   .head-chips{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:4px}
   .chip{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#475569; background:#fff; border:1px solid var(--line); padding:5px 10px; border-radius:999px; box-shadow:var(--shadow)}
   .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
@@ -334,6 +337,8 @@
     .q-bottom{flex-direction:column}
     .side-actions{grid-template-columns:1fr 1fr}
     .page-head h1{font-size:24px}
+    .page-head .what{font-size:14.5px; line-height:1.42}
+    .page-head .lede{font-size:13px}
     .swipe{display:inline}
   }
 
@@ -518,6 +523,7 @@
     <div>
       <p class="eyebrow">Estimate builder</p>
       <h1>Price the job, not your time.</h1>
+      <p class="what"><b>Free contractor estimate &amp; margin calculator</b> — no sign-up, no install.</p>
       <p class="lede">Enter what the job costs you. Nexora prices it at your target margin, adds sales tax where it applies, and prints a US Letter estimate you can send today.</p>
       <div class="hero-cta">
         <button class="btn demo" type="button" id="btnDemoTop">
