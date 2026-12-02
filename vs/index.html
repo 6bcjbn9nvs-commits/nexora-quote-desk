@@ -442,7 +442,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column;padding-top:6px}
       $("heroEyebrow").textContent = "도전장 도착";
       $("heroTitle").innerHTML = "같은 판에서<br><em>이겨보세요</em>";
       $("heroDesc").innerHTML = "규칙은 똑같아요. 움직이는 바를 가운데에 멈추면 끝.<br><b>3번의 중앙값</b>으로 비교해요.";
-      $("heroHint").innerHTML = "도전장은 <b>이 기기</b>에서 한 번만 기록돼요";
+      $("heroHint").innerHTML = "기록은 서버에 저장되지 않고 <b>링크로만</b> 전해져요";
       track("challenge_open", { opponent_score_ms: c.score, entry_source: "link" });
     }else{
       banner.classList.remove("on");
