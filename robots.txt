@@ -5,6 +5,9 @@ Allow: /
 Disallow: /kit-ko/
 Disallow: /kit-en/
 
+# 대표님 전용 마스터 관리자 콘솔 — 검색·아카이브 노출 차단
+Disallow: /admin/
+
 # 검색 결과에 오류 페이지가 노출되지 않도록 제외
 Disallow: /404.html
 

@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nexora Labs · 마스터 관리자 콘솔</title>
+<!-- 대표님 전용 페이지: 검색엔진·아카이브 노출 차단. 이 페이지에는 GA4·Clarity 등 외부 분석 스크립트를 넣지 않는다. -->
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070B12">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{
+  --bg:#070B12; --bg-2:#0A101B; --panel:#0F1725; --panel-2:#121C2C;
+  --line:#1B2637; --line-2:#27364D;
+  --text:#E9EFF8; --muted:#94A2B8; --dim:#6A7A92;
+  --mint:#37E0B0; --mint-d:#20C79B; --mint-soft:rgba(55,224,176,.12); --mint-line:rgba(55,224,176,.28);
+  --amber:#F3B34A; --amber-soft:rgba(243,179,74,.12); --amber-line:rgba(243,179,74,.26);
+  --blue:#6BA5FF; --blue-soft:rgba(107,165,255,.12); --blue-line:rgba(107,165,255,.24);
+  --red:#FF7A7A;
+  --r:18px; --r-s:12px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--font);
+  font-size:15px; line-height:1.55; letter-spacing:-.01em; word-break:keep-all;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  min-height:100dvh;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(720px 420px at 8% -8%, rgba(55,224,176,.10), transparent 62%),
+    radial-gradient(640px 380px at 96% -6%, rgba(107,165,255,.09), transparent 60%),
+    linear-gradient(180deg,#080D16 0%,#070B12 40%);
+}
+a{color:inherit; text-decoration:none}
+button{font-family:inherit; color:inherit; cursor:pointer; border:0; background:none}
+input{font-family:inherit}
+:focus-visible{outline:2px solid var(--mint); outline-offset:2px; border-radius:8px}
+::selection{background:rgba(55,224,176,.28)}
+svg{display:block}
+
+/* ---------------- gate ---------------- */
+.gate{
+  position:relative; z-index:2; min-height:100dvh;
+  display:flex; align-items:center; justify-content:center;
+  padding:24px 20px calc(24px + env(safe-area-inset-bottom));
+}
+.gate-card{
+  width:100%; max-width:404px; text-align:center;
+  background:linear-gradient(180deg,#111B2B 0%,#0C1421 100%);
+  border:1px solid var(--line); border-radius:24px;
+  padding:36px 26px 26px;
+  box-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 24px 70px rgba(0,0,0,.55);
+}
+.brand{display:inline-flex; align-items:center; gap:9px; margin-bottom:22px}
+.logo{
+  width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
+  background:linear-gradient(150deg,#3BEBB8,#199E84); color:#04140F;
+  font-weight:800; font-size:17px; letter-spacing:-.04em;
+  box-shadow:0 6px 18px rgba(32,199,155,.28);
+}
+.brand-txt{font-size:13px; font-weight:700; letter-spacing:.16em; color:#CBD7E7}
+.gate h1{font-size:22px; line-height:1.3; margin:0 0 8px; letter-spacing:-.03em}
+.gate .lead{margin:0 0 26px; color:var(--muted); font-size:13.5px}
+.field{text-align:left; margin-bottom:14px}
+.field label{display:block; font-size:12px; font-weight:600; color:var(--muted); margin:0 0 7px 2px; letter-spacing:.02em}
+.field input{
+  width:100%; height:52px; padding:0 15px; font-size:16px; letter-spacing:.06em;
+  background:#0A1220; color:var(--text);
+  border:1px solid var(--line-2); border-radius:14px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.field input::placeholder{color:#4C5A70; letter-spacing:.12em}
+.field input:focus{outline:none; border-color:var(--mint-line); box-shadow:0 0 0 4px rgba(55,224,176,.10)}
+.field input.bad{border-color:rgba(255,122,122,.6); box-shadow:0 0 0 4px rgba(255,122,122,.10)}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:48px; padding:0 18px; border-radius:13px;
+  font-size:14.5px; font-weight:650; letter-spacing:-.01em;
+  transition:transform .12s, filter .15s, border-color .15s, background .15s;
+}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:linear-gradient(180deg,#3FEAB8,#1FC495); color:#04150F; box-shadow:0 8px 22px rgba(31,196,149,.22)}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-block{width:100%; min-height:52px; font-size:15.5px}
+.btn-ghost{background:#131E30; border:1px solid var(--line-2); color:var(--text)}
+.btn-ghost:hover{border-color:#324662; background:#162238}
+.btn-quiet{background:var(--mint-soft); border:1px solid var(--mint-line); color:var(--mint)}
+.btn-quiet:hover{background:rgba(55,224,176,.18)}
+.err{min-height:18px; margin:12px 0 0; font-size:12.5px; color:var(--red)}
+.gate-foot{margin:20px 0 0; font-size:11.5px; color:var(--dim); line-height:1.6}
+.shake{animation:shake .34s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(3px)}50%{transform:translateX(-5px)}}
+
+/* ---------------- app shell ---------------- */
+.app{position:relative; z-index:2; padding-bottom:40px}
+.top{
+  position:sticky; top:0; z-index:20;
+  background:rgba(7,11,18,.82); border-bottom:1px solid var(--line);
+  backdrop-filter:saturate(140%) blur(14px); -webkit-backdrop-filter:saturate(140%) blur(14px);
+}
+.top-in{
+  max-width:var(--maxw); margin:0 auto; padding:0 20px; height:64px;
+  display:flex; align-items:center; gap:12px;
+}
+.top .brand{margin:0; gap:8px}
+.top .logo{width:30px; height:30px; font-size:15px; border-radius:9px}
+.top-txt{display:flex; flex-direction:column; line-height:1.15}
+.top-txt b{font-size:14px; letter-spacing:-.02em}
+.top-txt span{font-size:10.5px; letter-spacing:.18em; color:var(--dim); font-weight:600}
+.top-r{margin-left:auto; display:flex; align-items:center; gap:8px}
+.session{
+  display:inline-flex; align-items:center; gap:7px;
+  height:34px; padding:0 12px; border-radius:999px;
+  background:var(--mint-soft); border:1px solid var(--mint-line);
+  font-size:12px; font-weight:600; color:#9BF2D6; white-space:nowrap;
+}
+.session .dot{width:6px; height:6px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 3px rgba(55,224,176,.16)}
+.logout{
+  height:34px; padding:0 12px; border-radius:999px; border:1px solid var(--line-2);
+  background:#111B2A; font-size:12.5px; font-weight:600; color:var(--muted);
+}
+.logout:hover{color:var(--text); border-color:#324662}
+
+.navwrap{position:sticky; top:64px; z-index:19; background:rgba(7,11,18,.9); border-bottom:1px solid var(--line);
+  backdrop-filter:saturate(140%) blur(14px); -webkit-backdrop-filter:blur(14px)}
+.nav{max-width:var(--maxw); margin:0 auto; padding:10px 20px; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  flex:none; height:34px; padding:0 13px; display:inline-flex; align-items:center;
+  border-radius:999px; font-size:12.5px; font-weight:600; color:var(--muted);
+  border:1px solid transparent; white-space:nowrap;
+}
+.nav a:hover{color:var(--text); background:#111B2A; border-color:var(--line)}
+
+main{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+
+/* ---------------- hero / kpi ---------------- */
+.hero{padding:34px 0 8px; scroll-margin-top:120px}
+.eyebrow{font-size:10.5px; letter-spacing:.22em; font-weight:700; color:var(--mint); margin:0 0 10px}
+.hero h1{font-size:clamp(22px,3.4vw,30px); line-height:1.26; letter-spacing:-.035em; margin:0 0 8px}
+.hero .sub{margin:0; color:var(--muted); font-size:13.5px}
+.kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0 6px}
+.kpi{
+  background:linear-gradient(180deg,#111B2B,#0D1522); border:1px solid var(--line);
+  border-radius:var(--r); padding:15px 16px 14px;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset;
+}
+.kpi .k{font-size:11.5px; color:var(--muted); font-weight:600; display:flex; align-items:center; gap:6px}
+.kpi .v{font-size:26px; font-weight:750; letter-spacing:-.04em; margin-top:6px; display:flex; align-items:baseline; gap:5px}
+.kpi .v small{font-size:12px; font-weight:600; color:var(--dim); letter-spacing:0}
+.kpi .v.mint{color:var(--mint)}
+.kpi .v.amber{color:var(--amber)}
+.kpi .n{font-size:11.5px; color:var(--dim); margin-top:2px}
+.quickies{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
+.quickies a{
+  display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px;
+  border-radius:999px; background:#111B2A; border:1px solid var(--line);
+  font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap;
+}
+.quickies a:hover{color:var(--text); border-color:#324662}
+.quickies a svg{color:var(--mint); opacity:.9}
+
+/* ---------------- section ---------------- */
+.sec{padding:30px 0 4px; scroll-margin-top:120px}
+.sec-head{display:flex; align-items:flex-end; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.sec-head h2{font-size:17px; margin:0; letter-spacing:-.03em; display:flex; align-items:center; gap:9px}
+.sec-head h2 .no{
+  font-size:10.5px; font-weight:700; letter-spacing:.05em; color:var(--mint);
+  background:var(--mint-soft); border:1px solid var(--mint-line);
+  padding:2px 7px; border-radius:6px;
+}
+.sec-head p{margin:0; color:var(--dim); font-size:12.5px}
+.sec-head .spacer{margin-left:auto}
+
+.card{
+  background:linear-gradient(180deg,#101A2A 0%,#0C1420 100%);
+  border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 10px 26px rgba(0,0,0,.22);
+}
+.card-pad{padding:18px}
+.grid{display:grid; gap:12px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+
+/* product card */
+.prod{display:flex; flex-direction:column; min-height:100%; padding:18px; position:relative; overflow:hidden}
+.prod::after{
+  content:""; position:absolute; inset:0 0 auto 0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(55,224,176,.35),transparent); opacity:.7;
+}
+.prod-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.prod h3{font-size:15px; margin:0 0 3px; letter-spacing:-.02em}
+.prod .path{font-size:11.5px; color:var(--dim); font-variant-numeric:tabular-nums}
+.price{font-size:13px; font-weight:700; color:var(--text); margin:12px 0 2px}
+.price small{font-weight:500; color:var(--dim); font-size:11.5px; margin-left:5px}
+.prod .desc{font-size:12.5px; color:var(--muted); margin:6px 0 0; line-height:1.55}
+.prod .acts{display:flex; gap:8px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line)}
+.prod .acts .btn{flex:1; min-height:42px; font-size:13px; padding:0 10px}
+
+.pill{
+  display:inline-flex; align-items:center; gap:6px; flex:none;
+  height:24px; padding:0 9px; border-radius:999px;
+  font-size:11.5px; font-weight:650; letter-spacing:-.01em; white-space:nowrap;
+}
+.pill i{width:6px; height:6px; border-radius:50%; display:block}
+.pill em{font-style:normal}
+.pill.live{background:var(--mint-soft); border:1px solid var(--mint-line); color:#8CF0D2}
+.pill.live i{background:var(--mint); box-shadow:0 0 0 3px rgba(55,224,176,.16)}
+.pill.wait{background:var(--amber-soft); border:1px solid var(--amber-line); color:#F8CE8A}
+.pill.wait i{background:var(--amber); box-shadow:0 0 0 3px rgba(243,179,74,.14)}
+.pill.info{background:var(--blue-soft); border:1px solid var(--blue-line); color:#A9C8FF}
+.pill.info i{background:var(--blue)}
+.pill.off{background:#131C2A; border:1px solid var(--line-2); color:var(--muted)}
+.pill.off i{background:#5A6A81}
+
+/* table rows */
+.rows{display:flex; flex-direction:column}
+.row{
+  display:grid; grid-template-columns:84px 1fr auto auto; align-items:center; gap:14px;
+  padding:14px 18px; border-top:1px solid var(--line);
+}
+.row:first-child{border-top:0}
+.row .id{font-size:12px; font-weight:700; color:var(--mint); font-variant-numeric:tabular-nums; letter-spacing:.02em}
+.row .nm b{display:block; font-size:13.5px; font-weight:650; letter-spacing:-.02em}
+.row .nm span{font-size:11.5px; color:var(--dim)}
+.row .pr{font-size:13px; font-weight:700; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+.row .pr small{display:block; font-size:11px; color:var(--dim); font-weight:500}
+
+/* b2b wide */
+.b2b{display:grid; grid-template-columns:1.15fr .85fr; gap:0; overflow:hidden}
+.b2b-main{padding:20px}
+.b2b-side{padding:20px; border-left:1px solid var(--line); background:rgba(8,13,22,.4)}
+.b2b h3{font-size:15px; margin:0 0 6px; letter-spacing:-.02em}
+.b2b .terms{display:flex; flex-wrap:wrap; gap:5px 8px; margin:12px 0 0}
+.tag{font-size:11.5px; color:var(--muted); background:#131D2D; border:1px solid var(--line-2); border-radius:8px; padding:5px 9px}
+.big{padding:18px; text-align:center}
+.big .v{font-size:34px; font-weight:750; letter-spacing:-.05em; line-height:1.1}
+.big .k{font-size:11.5px; color:var(--muted); font-weight:600; letter-spacing:.02em}
+
+/* list links */
+.linklist{display:flex; flex-direction:column}
+.linkrow{
+  display:flex; align-items:center; gap:12px; padding:14px 16px;
+  border-top:1px solid var(--line); transition:background .14s;
+}
+.linkrow:first-child{border-top:0}
+.linkrow:hover{background:#111B2A}
+.linkrow .ic{
+  width:34px; height:34px; flex:none; border-radius:10px; display:grid; place-items:center;
+  background:#131E2F; border:1px solid var(--line-2); color:#A9BAD2;
+}
+.linkrow .tx{min-width:0}
+.linkrow .tx b{display:block; font-size:13.5px; font-weight:650; letter-spacing:-.02em}
+.linkrow .tx span{display:block; font-size:11.5px; color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.linkrow .go{margin-left:auto; color:var(--dim); flex:none}
+.linkrow:hover .go{color:var(--mint)}
+.linkrow .mini{
+  flex:none; margin-left:8px; font-size:11px; font-weight:650; color:#9BF2D6;
+  background:var(--mint-soft); border:1px solid var(--mint-line); border-radius:7px; padding:4px 8px;
+}
+
+/* license */
+.code-item{
+  display:flex; align-items:center; gap:12px; padding:13px 16px; border-top:1px solid var(--line);
+}
+.code-item:first-child{border-top:0}
+.code-item .meta{min-width:0}
+.code-item code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13.5px; font-weight:650; letter-spacing:.04em; color:#DFF7EE;
+}
+.code-item .use{display:block; font-size:11.5px; color:var(--dim); margin-top:2px}
+.code-item .hash{
+  margin-left:auto; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:10.5px; color:var(--dim); letter-spacing:.04em; flex:none;
+}
+.copy{
+  flex:none; width:34px; height:34px; border-radius:9px; display:grid; place-items:center;
+  background:#131E2F; border:1px solid var(--line-2); color:var(--muted);
+}
+.copy:hover{color:var(--mint); border-color:var(--mint-line); background:#12211F}
+
+.gen{padding:18px; border-top:1px solid var(--line); background:rgba(8,13,22,.35)}
+.gen h4{margin:0 0 4px; font-size:13px; letter-spacing:-.01em}
+.gen p.hint{margin:0 0 12px; font-size:11.5px; color:var(--dim)}
+.gen-in{display:flex; gap:8px}
+.gen-in input{
+  flex:1; min-width:0; height:44px; padding:0 13px; border-radius:11px;
+  background:#0A1220; border:1px solid var(--line-2); color:var(--text);
+  font-size:14px; letter-spacing:.05em; text-transform:uppercase;
+}
+.gen-in input:focus{outline:none; border-color:var(--mint-line); box-shadow:0 0 0 3px rgba(55,224,176,.10)}
+.gen-out{
+  margin-top:10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  background:#0A1220; border:1px dashed var(--line-2); border-radius:11px; padding:10px 12px;
+  min-height:46px;
+}
+.gen-out .lbl{font-size:11.5px; color:var(--dim); flex:none}
+.gen-out code{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14px; font-weight:700; color:var(--mint); letter-spacing:.06em}
+.gen-out .state{font-size:11px; color:var(--dim); margin-left:auto}
+
+/* launcher */
+.launch-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.launch{
+  display:flex; align-items:center; gap:13px; padding:16px 16px;
+  background:linear-gradient(180deg,#111C2D,#0D1623); border:1px solid var(--line);
+  border-radius:16px; text-align:left; transition:border-color .15s, transform .12s, background .15s;
+  min-height:76px;
+}
+.launch:hover{border-color:var(--mint-line); background:linear-gradient(180deg,#142235,#0E1826); transform:translateY(-1px)}
+.launch:active{transform:translateY(0) scale(.995)}
+.launch .ic{
+  width:40px; height:40px; flex:none; border-radius:12px; display:grid; place-items:center;
+  background:var(--mint-soft); border:1px solid var(--mint-line); color:var(--mint);
+}
+.launch .tx{min-width:0}
+.launch .tx b{display:block; font-size:13.5px; letter-spacing:-.02em}
+.launch .tx span{display:block; font-size:11.5px; color:var(--dim); margin-top:1px}
+.launch .arw{margin-left:auto; color:#3E4F68; flex:none}
+.launch:hover .arw{color:var(--mint)}
+.launch.amber .ic{background:var(--amber-soft); border-color:var(--amber-line); color:var(--amber)}
+.launch.blue .ic{background:var(--blue-soft); border-color:var(--blue-line); color:var(--blue)}
+
+.note{
+  display:flex; gap:9px; align-items:flex-start;
+  margin-top:12px; padding:11px 13px; border-radius:11px;
+  background:rgba(107,165,255,.07); border:1px solid rgba(107,165,255,.18);
+  font-size:12px; color:#B7CBE8; line-height:1.6;
+}
+.note svg{flex:none; margin-top:2px; color:var(--blue)}
+.note.warn{background:rgba(243,179,74,.07); border-color:rgba(243,179,74,.2); color:#E8CFA4}
+.note.warn svg{color:var(--amber)}
+
+footer{
+  max-width:var(--maxw); margin:36px auto 0; padding:20px;
+  border-top:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center;
+  font-size:11.5px; color:var(--dim);
+}
+footer b{color:var(--muted); font-weight:600}
+footer .r{margin-left:auto; display:flex; gap:14px}
+footer a:hover{color:var(--mint)}
+
+/* toast */
+#toast{
+  position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translate(-50%,14px);
+  z-index:60; background:#16233A; border:1px solid #2B3D59; color:var(--text);
+  padding:11px 16px; border-radius:12px; font-size:13px; font-weight:600;
+  box-shadow:0 14px 40px rgba(0,0,0,.5); opacity:0; pointer-events:none;
+  transition:opacity .2s, transform .2s; max-width:calc(100vw - 32px); text-align:center;
+}
+#toast.on{opacity:1; transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .g3,.launch-grid{grid-template-columns:repeat(2,1fr)}
+  .b2b{grid-template-columns:1fr}
+  .b2b-side{border-left:0; border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  body{font-size:14.5px}
+  .top-in{padding:0 16px; height:58px; gap:10px}
+  .top-txt b{font-size:13px}
+  .top-txt span{font-size:9.5px}
+  .session{height:30px; padding:0 10px; font-size:11px}
+  .session .full{display:none}
+  .logout{height:30px; padding:0 10px; font-size:11.5px}
+  .navwrap{top:58px}
+  .nav{padding:9px 16px}
+  main{padding:0 16px}
+  .hero{padding:24px 0 4px}
+  .hero .sub{font-size:12.5px}
+  .kpis{gap:9px; margin:18px 0 2px}
+  .kpi{padding:13px 13px 12px; border-radius:15px}
+  .kpi .v{font-size:23px}
+  .kpi .k{font-size:11px}
+  .sec{padding:26px 0 2px}
+  .sec-head h2{font-size:15.5px}
+  .sec-head p{width:100%}
+  .g3,.g2,.launch-grid{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr auto; gap:6px 10px; padding:13px 15px}
+  .row .id{grid-column:1/-1; font-size:11px}
+  .row .nm{grid-column:1}
+  .row .pr{grid-column:2; grid-row:2; align-self:center}
+  .row .st{grid-column:1/-1}
+  .card-pad,.prod,.gen{padding:16px}
+  .card .g2 > .card-pad{border-right:0 !important; border-bottom:1px solid var(--line)}
+  .b2b-main,.b2b-side{padding:16px}
+  .code-item{padding:12px 14px; gap:9px}
+  .code-item .hash{display:none}
+  .linkrow{padding:13px 14px}
+  .linkrow .mini{display:none}
+  .gen-in{flex-direction:column}
+  .gen-in .btn{width:100%}
+  footer{padding:18px 16px 8px; margin-top:28px}
+  footer .r{margin-left:0; width:100%; gap:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 로그인 게이트 ============ -->
+<div class="gate" id="gate">
+  <div class="gate-card" id="gateCard">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">N</span>
+      <span class="brand-txt">NEXORA LABS</span>
+    </div>
+    <h1>마스터 관리자 콘솔</h1>
+    <p class="lead">승하 대표님 전용입니다. 마스터 비밀번호를 입력해 주세요.</p>
+    <form id="gateForm" autocomplete="on">
+      <div class="field">
+        <label for="pw">마스터 비밀번호</label>
+        <input id="pw" type="password" name="password" placeholder="••••••••••••"
+               autocomplete="current-password" spellcheck="false" autocapitalize="characters" enterkeyhint="go">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" id="gateBtn">콘솔 열기</button>
+      <p class="err" id="gateErr" role="alert"></p>
+    </form>
+    <p class="gate-foot">이 페이지는 검색엔진에 노출되지 않으며, 외부 분석 도구에 기록되지 않습니다.</p>
+  </div>
+</div>
+
+<!-- ============ 콘솔 ============ -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="https://nexoralabs.kr/" aria-label="Nexora Labs 홈">
+        <span class="logo" aria-hidden="true">N</span>
+        <span class="top-txt"><b>Admin Console</b><span>NEXORA LABS</span></span>
+      </a>
+      <div class="top-r">
+        <span class="session" title="마스터 세션이 이 브라우저에 유지됩니다">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="full">승하 대표님&nbsp;</span>마스터 세션
+        </span>
+        <button class="logout" id="logout" type="button">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="navwrap">
+    <nav class="nav" aria-label="콘솔 섹션">
+      <a href="#overview">개요</a>
+      <a href="#products">제품 라인업</a>
+      <a href="#channels">판매 채널</a>
+      <a href="#inbound">B2B 접수함</a>
+      <a href="#license">라이선스 코드</a>
+      <a href="#launch">원클릭 실행</a>
+      <a href="#external">외부 콘솔</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- overview -->
+    <section class="hero" id="overview">
+      <p class="eyebrow">MASTER CONSOLE</p>
+      <h1>대표님, 오늘의 운영 현황입니다</h1>
+      <p class="sub"><span id="today">2026년 12월 2일 수요일</span> · 아래 수치는 <b id="stamp">2026-12-02 17:10</b> 확인 기준입니다.</p>
+
+      <div class="kpis">        <div class="kpi">
+          <div class="k">크몽 판매중</div>
+          <div class="v mint">2<small>건</small></div>
+          <div class="n">전체 3건 · 심사 대기 1건</div>
+        </div>
+        <div class="kpi">
+          <div class="k">B2B 신청</div>
+          <div class="v">0<small>건</small></div>
+          <div class="n">선착순 3곳 중 3곳 남음</div>
+        </div>
+        <div class="kpi">
+          <div class="k">활성 액세스 코드</div>
+          <div class="v">3<small>개</small></div>
+          <div class="n">마스터 1 · 구매자 2</div>
+        </div>
+        <div class="kpi">
+          <div class="k">라이브 페이지</div>
+          <div class="v" id="liveCount">6<small>개</small></div>
+          <div class="n" id="liveNote">실시간 확인 중…</div>
+        </div>
+      </div>
+
+      <div class="quickies">
+        <a href="https://analytics.google.com/analytics/web/#/p566223096/reports/realtime/overview" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12h9"/></svg>
+          GA4 실시간
+        </a>
+        <a href="https://analytics.google.com/analytics/web/#/p566223096/reports/intelligenthome" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg>
+          일별 추이
+        </a>
+        <a href="https://clarity.microsoft.com/projects/view/zlnes7qjbe/dashboard" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          Clarity
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/13gSYDC989KtYeh-bRrBs_IcozfLUE9hF5QwOzMuXjZk/edit" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+          B2B 접수함
+        </a>
+      </div>
+    </section>
+
+    <!-- 01 products -->
+    <section class="sec" id="products">
+      <div class="sec-head">
+        <h2><span class="no">01</span> Quote Desk 라인업</h2>
+        <p>코드 게이트가 걸린 유료 제품과 무료 진입 제품</p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card prod">
+          <div class="prod-top">
+            <div>
+              <h3>한국어 Business Kit</h3>
+              <div class="path">/kit-ko/</div>
+            </div>
+            <span class="pill live" data-live="/kit-ko/"><i></i><em>라이브</em></span>
+          </div>
+          <div class="price">39,000원 <small>1회 결제 · 평생 사용</small></div>
+          <p class="desc">견적·원가·마진 계산과 고객용 견적서 PDF까지. 액세스 코드로 잠금 해제되는 국내 인테리어·시공용 풀버전.</p>
+          <div class="acts">
+            <a class="btn btn-primary" href="../kit-ko/" target="_blank" rel="noopener" data-kit="1">마스터로 실행</a>
+            <a class="btn btn-ghost" href="../kit-ko/" target="_blank" rel="noopener">페이지 보기</a>
+          </div>
+        </article>
+
+        <article class="card prod">
+          <div class="prod-top">
+            <div>
+              <h3>글로벌 영문 Kit</h3>
+              <div class="path">/kit-en/</div>
+            </div>
+            <span class="pill live" data-live="/kit-en/"><i></i><em>라이브</em></span>
+          </div>
+          <div class="price">$27 <small>USD 인보이스 · 견적</small></div>
+          <p class="desc">해외 판매용 영문 버전. Gumroad 구매자에게 배포하는 풀버전으로, 국문 Kit와 같은 코드로 열립니다.</p>
+          <div class="acts">
+            <a class="btn btn-primary" href="../kit-en/" target="_blank" rel="noopener" data-kit="1">마스터로 실행</a>
+            <a class="btn btn-ghost" href="../kit-en/" target="_blank" rel="noopener">페이지 보기</a>
+          </div>
+        </article>
+
+        <article class="card prod">
+          <div class="prod-top">
+            <div>
+              <h3>Quote Desk Lite</h3>
+              <div class="path">/lite-ko/</div>
+            </div>
+            <span class="pill info" data-live="/lite-ko/"><i></i><em>무료 공개</em></span>
+          </div>
+          <div class="price">무료 <small>가입·설치 없음</small></div>
+          <p class="desc">체험용 경량 버전. 코드 없이 열리며, 유료 Kit으로 자연스럽게 이어지는 진입 상품입니다.</p>
+          <div class="acts">
+            <a class="btn btn-primary" href="../lite-ko/" target="_blank" rel="noopener">바로 열기</a>
+            <a class="btn btn-ghost" href="../lite-en/" target="_blank" rel="noopener">영문 Lite</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 channels -->
+    <section class="sec" id="channels">
+      <div class="sec-head">
+        <h2><span class="no">02</span> 판매 채널 현황</h2>
+        <p>크몽 3종과 B2B 30일 파일럿</p>
+        <span class="spacer"></span>
+        <a class="btn btn-ghost" style="min-height:36px;font-size:12px;padding:0 12px" href="https://kmong.com/my-gigs" target="_blank" rel="noopener">크몽에서 보기</a>
+      </div>
+
+      <div class="card rows" style="margin-bottom:12px">
+        <div class="row">
+          <div class="id">#880650</div>
+          <div class="nm"><b>업체 맞춤 견적·마진 계산 웹앱 제작</b><span>수정 2026.12.01 · 입문형 99,000원 반영</span></div>
+          <div class="pr">99,000원~<small>3단 패키지</small></div>
+          <div class="st"><span class="pill wait"><i></i>판매중 · 재검토</span></div>
+        </div>
+        <div class="row">
+          <div class="id">#887160</div>
+          <div class="nm"><b>기업 블로그 원고 + 썸네일 제작 납품</b><span>2026.12.02 승인 · 계정 접근 없이 파일 납품</span></div>
+          <div class="pr">29,000원~<small>1편 / 월 8편 / 월 12편</small></div>
+          <div class="st"><span class="pill live"><i></i>판매중</span></div>
+        </div>
+        <div class="row">
+          <div class="id">#879602</div>
+          <div class="nm"><b>인테리어 견적 프로그램 + 고객 응대 문자 40종</b><span>등록 2026.11.26 · 심사 6일째</span></div>
+          <div class="pr">39,000원<small>1회 결제</small></div>
+          <div class="st"><span class="pill wait"><i></i>심사 대기</span></div>
+        </div>
+      </div>
+
+      <div class="card b2b">
+        <div class="b2b-main">
+          <div class="prod-top">
+            <h3>B2B 업무자동화 구축 · 월 구독</h3>
+            <span class="pill live" data-live="/b2b/"><i></i><em>라이브</em></span>
+          </div>
+          <p class="desc" style="color:var(--muted);font-size:12.5px;margin:8px 0 0">
+            30일 파일럿 <b style="color:var(--text)">월 99,000원</b> · 선착순 3곳 · 2026-12-31까지. 정규는 월 299,000원(VAT 포함, 3개월 단위).
+          </p>
+          <div class="terms">
+            <span class="tag">상담 단계 결제 0원</span>
+            <span class="tag">7문항 · 1분</span>
+            <span class="tag">회사 맞춤 엑셀·메일 자동화</span>
+          </div>
+          <div class="acts" style="display:flex;gap:8px;margin-top:16px">
+            <a class="btn btn-primary" href="../b2b/" target="_blank" rel="noopener">B2B 페이지 열기</a>
+            <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLScTSC359-zVA2sFBBFPOxIxb4WcDmJ2uDETgRWaZEDEN7TPpw/viewform" target="_blank" rel="noopener">신청 폼 보기</a>
+          </div>
+        </div>
+        <div class="b2b-side">
+          <div class="big">
+            <div class="k">현재 신청</div>
+            <div class="v">0<small style="font-size:14px;color:var(--dim);font-weight:600"> / 3곳</small></div>
+            <a class="btn btn-quiet" style="margin-top:12px;width:100%" href="https://docs.google.com/spreadsheets/d/13gSYDC989KtYeh-bRrBs_IcozfLUE9hF5QwOzMuXjZk/edit" target="_blank" rel="noopener">접수함 열기</a>
+            <div style="font-size:11px;color:var(--dim);margin-top:8px">응답은 시트에 자동 기록됩니다</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 inbound -->
+    <section class="sec" id="inbound">
+      <div class="sec-head">
+        <h2><span class="no">03</span> B2B 인바운드 접수함</h2>
+        <p>구글 폼 7문항 · 응답 자동 집계</p>
+      </div>
+
+      <div class="card">
+        <div class="grid g2" style="gap:0">
+          <div class="card-pad" style="border-right:1px solid var(--line)">
+            <div style="display:flex;align-items:baseline;gap:8px">
+              <div style="font-size:30px;font-weight:750;letter-spacing:-.05em">0</div>
+              <div style="font-size:12.5px;color:var(--muted);font-weight:600">건 접수</div>
+              <span class="pill off" style="margin-left:auto"><i></i>대기 중</span>
+            </div>
+            <p style="font-size:12px;color:var(--dim);margin:8px 0 0" id="b2bStamp">2026-12-02 17:10 기준 · 아직 접수된 응답이 없습니다.</p>
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+              <a class="btn btn-primary" style="flex:1;min-width:150px" href="https://docs.google.com/spreadsheets/d/13gSYDC989KtYeh-bRrBs_IcozfLUE9hF5QwOzMuXjZk/edit" target="_blank" rel="noopener">응답 스프레드시트</a>
+              <a class="btn btn-ghost" href="https://docs.google.com/forms/d/1aauoZygmVCxxSI9Xzo74Syn7yd9Xg-O_cEMTvoBMGow/edit#responses" target="_blank" rel="noopener">응답 요약</a>
+            </div>
+          </div>
+          <div class="linklist">
+            <a class="linkrow" href="https://docs.google.com/forms/d/1aauoZygmVCxxSI9Xzo74Syn7yd9Xg-O_cEMTvoBMGow/edit" target="_blank" rel="noopener">
+              <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg></span>
+              <span class="tx"><b>폼 편집 · 문항 관리</b><span>질문 7문항 · 게시됨</span></span>
+              <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="linkrow" href="https://docs.google.com/forms/d/e/1FAIpQLScTSC359-zVA2sFBBFPOxIxb4WcDmJ2uDETgRWaZEDEN7TPpw/viewform" target="_blank" rel="noopener">
+              <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+              <span class="tx"><b>고객이 보는 신청 폼</b><span>1분 · 결제 없음 · 비구속</span></span>
+              <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="linkrow" href="https://docs.google.com/spreadsheets/d/13gSYDC989KtYeh-bRrBs_IcozfLUE9hF5QwOzMuXjZk/edit" target="_blank" rel="noopener">
+              <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg></span>
+              <span class="tx"><b>응답 스프레드시트</b><span>업무자동화 월 구독 사전 수요 조사(응답)</span></span>
+              <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+            </a>
+          </div>
+        </div>
+        <div class="note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          <span>응답이 들어오면 스프레드시트에 한 줄씩 자동으로 쌓입니다. 이 화면의 <b>0건</b>은 마지막 확인 시각 기준이므로, 실시간 확인은 <b>응답 스프레드시트</b> 또는 <b>응답 요약</b>에서 하시면 됩니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 license -->
+    <section class="sec" id="license">
+      <div class="sec-head">
+        <h2><span class="no">04</span> 라이선스 · 액세스 코드</h2>
+        <p>Kit 잠금을 해제하는 코드와 해시값</p>
+      </div>
+
+      <div class="card">
+        <div class="code-item">
+          <div class="meta">
+            <code>NEXORA-2026</code>
+            <span class="use">대표님 · 테스트 전용 마스터 코드 · 영구 유효</span>
+          </div>
+          <span class="hash">68dc9872</span>
+          <span class="pill live" style="height:22px"><i></i>등록됨</span>
+          <button class="copy" data-copy="NEXORA-2026" aria-label="NEXORA-2026 복사">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a1 1 0 0 0-1 1v9"/></svg>
+          </button>
+        </div>
+        <div class="code-item">
+          <div class="meta">
+            <code>KMONG-KIT-39</code>
+            <span class="use">크몽 구매자 배포용 · 39,000원 Kit</span>
+          </div>
+          <span class="hash">7ec56f7f</span>
+          <span class="pill live" style="height:22px"><i></i>등록됨</span>
+          <button class="copy" data-copy="KMONG-KIT-39" aria-label="KMONG-KIT-39 복사">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a1 1 0 0 0-1 1v9"/></svg>
+          </button>
+        </div>
+        <div class="code-item">
+          <div class="meta">
+            <code>GUMROAD-KIT-27</code>
+            <span class="use">Gumroad 구매자 배포용 · $27 Kit</span>
+          </div>
+          <span class="hash">fba29f59</span>
+          <span class="pill live" style="height:22px"><i></i>등록됨</span>
+          <button class="copy" data-copy="GUMROAD-KIT-27" aria-label="GUMROAD-KIT-27 복사">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a1 1 0 0 0-1 1v9"/></svg>
+          </button>
+        </div>
+
+        <div class="gen">
+          <h4>FNV-1a 해시 생성기</h4>
+          <p class="hint">코드를 입력하면 Kit가 인식하는 8자리 해시로 바뀝니다. 아래에 나온 해시를 Kit 파일의 HASHES 배열에 넣으면 새 코드로 잠금이 열립니다.</p>
+          <div class="gen-in">
+            <input id="genInput" type="text" placeholder="NEXORA-XXXX-XXXX" spellcheck="false" autocapitalize="characters" aria-label="액세스 코드 입력">
+            <button class="btn btn-ghost" type="button" id="genRandom">코드 생성</button>
+            <button class="btn btn-quiet" type="button" id="genRun">해시 계산</button>
+          </div>
+          <div class="gen-out" aria-live="polite">
+            <span class="lbl">해시</span>
+            <code id="genOut">────────</code>
+            <button class="copy" id="genCopy" data-copy="" aria-label="해시 복사" style="width:30px;height:30px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a1 1 0 0 0-1 1v9"/></svg>
+            </button>
+            <span class="state" id="genState">대기 중</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 launch -->
+    <section class="sec" id="launch">
+      <div class="sec-head">
+        <h2><span class="no">05</span> 전 제품 원클릭 실행</h2>
+        <p>코드 입력 없이 마스터 권한으로 바로 열립니다</p>
+      </div>
+
+      <div class="launch-grid">
+        <a class="launch" href="../kit-ko/" target="_blank" rel="noopener" data-kit="1">
+          <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></span>
+          <span class="tx"><b>한국어 Business Kit</b><span>잠금 해제 후 새 탭에서 열기</span></span>
+          <span class="arw"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="launch" href="../kit-en/" target="_blank" rel="noopener" data-kit="1">
+          <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></span>
+          <span class="tx"><b>글로벌 영문 Kit</b><span>USD 인보이스 · 견적</span></span>
+          <span class="arw"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="launch blue" href="../settle/" target="_blank" rel="noopener">
+          <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+          <span class="tx"><b>B2B 정산 대시보드</b><span>가상 데이터 시연</span></span>
+          <span class="arw"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="launch amber" href="../play/" target="_blank" rel="noopener">
+          <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 12h3M9.5 10.5v3M16 12h.01"/></svg></span>
+          <span class="tx"><b>네온 드롭 머지</b><span>웹게임 · /play/</span></span>
+          <span class="arw"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="launch" href="../b2b/Nexora_B2B_1Page_Intro.pdf" target="_blank" rel="noopener">
+          <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <span class="tx"><b>B2B 1-Page 제안서</b><span>PDF · 상담용</span></span>
+          <span class="arw"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="launch" href="../lite-ko/" target="_blank" rel="noopener">
+          <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z"/></svg></span>
+          <span class="tx"><b>무료 Lite</b><span>구매자 첫 화면 확인용</span></span>
+          <span class="arw"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </div>
+
+      <div class="note">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span>버튼을 누르면 이 브라우저에 마스터 잠금 해제가 저장되고 새 탭이 열립니다. 한 번 열면 <code style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px">nexoralabs.kr</code>의 Kit은 코드 입력 없이 계속 열립니다.</span>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px">
+        <button type="button" id="resetKit" style="font-size:11.5px;color:var(--dim);text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:0 4px">이 브라우저의 Kit 잠금 해제 되돌리기</button>
+      </div>
+    </section>
+
+    <!-- 06 external -->
+    <section class="sec" id="external">
+      <div class="sec-head">
+        <h2><span class="no">06</span> 외부 플랫폼 관리자</h2>
+        <p>판매·유입·발송 지표는 각 콘솔에서 확인합니다</p>
+      </div>
+
+      <div class="grid g2">
+        <div class="card linklist">
+          <a class="linkrow" href="https://kmong.com/seller/dashboard" target="_blank" rel="noopener">
+            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></span>
+            <span class="tx"><b>크몽 전문가 센터</b><span>kmong.com/seller/dashboard</span></span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="linkrow" href="https://app.gumroad.com/dashboard" target="_blank" rel="noopener">
+            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-2 13H5z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg></span>
+            <span class="tx"><b>Gumroad 판매자 대시보드</b><span>app.gumroad.com/dashboard</span></span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="linkrow" href="https://search.google.com/search-console" target="_blank" rel="noopener">
+            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+            <span class="tx"><b>Google Search Console</b><span>색인·검색 노출</span></span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="linkrow" href="https://resend.com/emails" target="_blank" rel="noopener">
+            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></span>
+            <span class="tx"><b>Resend 이메일 발신</b><span>발송 로그·도메인</span></span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+
+        <div class="card linklist">
+          <a class="linkrow" href="https://analytics.google.com/analytics/web/#/p566223096/reports/realtime/overview" target="_blank" rel="noopener">
+            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9"/><path d="M12 12h9"/></svg></span>
+            <span class="tx"><b>GA4 · 실시간</b><span>지금 접속 중인 사용자</span></span>
+            <span class="mini">실시간</span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="linkrow" href="https://analytics.google.com/analytics/web/#/p566223096/reports/intelligenthome" target="_blank" rel="noopener">
+            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg></span>
+            <span class="tx"><b>GA4 · 일별 추이</b><span>방문·전환 흐름</span></span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="linkrow" href="https://clarity.microsoft.com/projects/view/zlnes7qjbe/dashboard" target="_blank" rel="noopener">
+            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+            <span class="tx"><b>Microsoft Clarity</b><span>방문자 행동 · 히트맵 · 녹화</span></span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="linkrow" href="https://mail.google.com/mail/u/0/#search/from%3A(kmong+OR+gumroad+OR+resend)" target="_blank" rel="noopener">
+            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></span>
+            <span class="tx"><b>판매·심사 알림 메일</b><span>크몽 · Gumroad · Resend</span></span>
+            <span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><b>Nexora Labs Admin Console</b> · 승하 대표님 전용</span>
+    <span>데이터 확인 <b id="stamp2">2026-12-02 17:10 KST</b></span>
+    <span class="r">
+      <a href="https://nexoralabs.kr/" target="_blank" rel="noopener">사이트 홈</a>
+      <a href="../privacy/" target="_blank" rel="noopener">개인정보 처리방침</a>
+    </span>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 설정 ---------- */
+  var SESSION_KEY = "nx_admin_session_v1";
+  var KIT_KEY = "nx_qd_kit_access_v1";
+  /* 마스터 비밀번호는 평문으로 저장하지 않는다. sha256("nexora-admin-v1|" + 입력값) 과 비교한다. */
+  var PASS_HASH = "9a3c67f0b82b9138968eb23f13853d8daba450308110310b36dece54b57ca0d6";
+  /* crypto.subtle 이 없는 환경에서만 쓰는 대체 해시(같은 비밀번호에 대해 동일한 값) */
+  var PASS_SOFT = "c3c43c5c050c9d9885bc7c00cfad2c84c3c43c5c050c9d9885bc7c00cfad2c84";
+  var KNOWN = {
+    "68dc9872": "NEXORA-2026",
+    "7ec56f7f": "KMONG-KIT-39",
+    "fba29f59": "GUMROAD-KIT-27"
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- 토스트 ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("on"); }, 1900);
+  }
+
+  /* ---------- 복사 ---------- */
+  function copyText(text) {
+    if (!text) { toast("복사할 값이 없습니다"); return; }
+    function done() { toast(text + " 복사됨"); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      } catch (e) { toast("복사에 실패했습니다"); }
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!el) return;
+    var v = el.getAttribute("data-copy");
+    if (!v) return;
+    e.preventDefault();
+    copyText(v);
+  });
+
+  /* ---------- 잠금 해제 (Kit) ---------- */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("[data-kit]") : null;
+    if (!a) return;
+    try { localStorage.setItem(KIT_KEY, "1"); } catch (err) {}
+    toast("마스터 권한으로 엽니다");
+  });
+
+  var resetBtn = $("resetKit");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      try { localStorage.removeItem(KIT_KEY); } catch (e) {}
+      toast("이 브라우저의 Kit 잠금 해제를 지웠습니다");
+    });
+  }
+
+  /* ---------- 게이트 ---------- */
+  var gate = $("gate"), app = $("app"), gateForm = $("gateForm"), pw = $("pw"),
+      gateErr = $("gateErr"), gateCard = $("gateCard");
+
+  function hex(buf) {
+    var b = new Uint8Array(buf), s = "";
+    for (var i = 0; i < b.length; i++) s += ("0" + b[i].toString(16)).slice(-2);
+    return s;
+  }
+  function sha256(text) {
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(hex);
+    }
+    /* crypto.subtle 이 없는 환경(http 일부)을 위한 대체 경로: FNV-1a 128비트 반복 */
+    return Promise.resolve(softHash(text));
+  }
+  function softHash(s) {
+    var out = "", seed = 2166136261;
+    for (var k = 0; k < 4; k++) {
+      var h = (seed + k * 2654435761) >>> 0;
+      for (var i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i) + k;
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      out += ("00000000" + h.toString(16)).slice(-8);
+    }
+    return out + out; /* 64 hex 자리 형태 유지 */
+  }
+
+  function openConsole() {
+    gate.hidden = true;
+    app.hidden = false;
+    document.body.classList.add("in");
+    window.scrollTo(0, 0);
+    runLiveCheck();
+  }
+
+  function remembered() {
+    try { return localStorage.getItem(SESSION_KEY) === PASS_HASH; } catch (e) { return false; }
+  }
+
+  if (remembered()) {
+    openConsole();
+  } else {
+    setTimeout(function () { try { pw.focus({ preventScroll: true }); } catch (e) {} }, 220);
+  }
+
+  gateForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var v = pw.value.trim();
+    gateErr.textContent = "";
+    pw.classList.remove("bad");
+    if (!v) {
+      gateErr.textContent = "비밀번호를 입력해 주세요.";
+      pw.focus();
+      return;
+    }
+    var btn = $("gateBtn");
+    btn.disabled = true;
+    btn.textContent = "확인 중…";
+    sha256("nexora-admin-v1|" + v).then(function (h) {
+      btn.disabled = false;
+      btn.textContent = "콘솔 열기";
+      if (h === PASS_HASH || h === PASS_SOFT) {
+        var keep = true;
+        try { localStorage.setItem(SESSION_KEY, PASS_HASH); } catch (e) { keep = false; }
+        if (!keep) toast("이 브라우저에서는 자동 로그인이 유지되지 않습니다");
+        pw.value = "";
+        openConsole();
+      } else {
+        gateErr.textContent = "비밀번호가 맞지 않습니다. 다시 확인해 주세요.";
+        pw.classList.add("bad");
+        gateCard.classList.add("shake");
+        setTimeout(function () { gateCard.classList.remove("shake"); }, 380);
+        try { pw.select(); } catch (e) {}
+      }
+    });
+  });
+
+  $("logout").addEventListener("click", function () {
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    app.hidden = true;
+    gate.hidden = false;
+    pw.value = "";
+    gateErr.textContent = "";
+    window.scrollTo(0, 0);
+    setTimeout(function () { try { pw.focus({ preventScroll: true }); } catch (e) {} }, 120);
+  });
+
+  /* ---------- 실시간 라이브 점검 ---------- */
+  var LIVE_PATHS = ["/kit-ko/", "/kit-en/", "/lite-ko/", "/b2b/", "/settle/", "/play/"];
+  var liveDone = false;
+  function runLiveCheck() {
+    if (liveDone) return;
+    liveDone = true;
+    var total = LIVE_PATHS.length, ok = 0, settled = 0;
+    LIVE_PATHS.forEach(function (path) {
+      var node = document.querySelector('[data-live="' + path + '"]');
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 7000);
+      fetch(path, { method: "GET", cache: "no-store", credentials: "omit", signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) {
+          clearTimeout(timer);
+          if (r && r.ok) ok++;
+          else paint(node, false, "오류");
+        })
+        .catch(function () {
+          clearTimeout(timer);
+          paint(node, false, "확인 필요");
+        })
+        .then(function () {
+          settled++;
+          if (settled === total) {
+            var lc = $("liveCount"), ln = $("liveNote");
+            if (lc && lc.firstChild) lc.firstChild.nodeValue = String(ok);
+            if (ln) ln.textContent = ok === total ? "전부 정상 응답 (" + ok + "개)" : (ok + "개 정상 · " + (total - ok) + "개 확인 필요");
+          }
+        });
+    });
+    function paint(node, good, label) {
+      if (!node) return;
+      var em = node.querySelector("em");
+      if (good) return;
+      node.classList.remove("live", "info");
+      node.classList.add("off");
+      if (em) em.textContent = label;
+    }
+  }
+
+  /* ---------- FNV-1a 해시 생성기 ---------- */
+  function fnv1a(str) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return ("00000000" + h.toString(16)).slice(-8);
+  }
+  function norm(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+
+  var genInput = $("genInput"), genOut = $("genOut"), genState = $("genState"), genCopy = $("genCopy");
+
+  function calcGen() {
+    var raw = genInput.value;
+    var n = norm(raw);
+    if (!n) {
+      genOut.textContent = "────────";
+      genState.textContent = "코드를 입력해 주세요";
+      genCopy.setAttribute("data-copy", "");
+      return;
+    }
+    var h = fnv1a(n);
+    genOut.textContent = h;
+    genCopy.setAttribute("data-copy", h);
+    if (KNOWN[h]) {
+      genState.textContent = KNOWN[h] + " · Kit 등록됨";
+      genState.style.color = "";
+    } else {
+      genState.textContent = "미등록 — Kit HASHES 배열에 추가 필요";
+      genState.style.color = "var(--amber)";
+    }
+  }
+  genInput.addEventListener("input", calcGen);
+  $("genRun").addEventListener("click", function () {
+    calcGen();
+    if (norm(genInput.value)) toast("해시를 계산했습니다");
+  });
+  genInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); calcGen(); }
+  });
+
+  $("genRandom").addEventListener("click", function () {
+    var abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    function block(n) {
+      var s = "";
+      for (var i = 0; i < n; i++) s += abc.charAt(Math.floor(Math.random() * abc.length));
+      return s;
+    }
+    genInput.value = "NEXORA-" + block(4) + "-" + block(4);
+    calcGen();
+    toast("새 코드를 만들었습니다");
+  });
+
+  /* ---------- 날짜 ---------- */
+  var now = new Date();
+  var days = ["일", "월", "화", "수", "목", "금", "토"];
+  var td = $("today");
+  if (td) {
+    td.textContent = now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일 " +
+      days[now.getDay()] + "요일";
+  }
+})();
+</script>
+</body>
+</html>
