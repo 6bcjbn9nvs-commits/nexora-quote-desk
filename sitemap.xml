@@ -1,22 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nexoralabs.kr/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://nexoralabs.kr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexoralabs.kr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexoralabs.kr/"/>
   </url>
   <url>
     <loc>https://nexoralabs.kr/lite-ko/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://nexoralabs.kr/lite-ko/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexoralabs.kr/lite-en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexoralabs.kr/lite-ko/"/>
   </url>
   <url>
     <loc>https://nexoralabs.kr/lite-en/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://nexoralabs.kr/lite-ko/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexoralabs.kr/lite-en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexoralabs.kr/lite-ko/"/>
   </url>
   <url>
     <loc>https://nexoralabs.kr/kit-preview/</loc>
@@ -26,26 +35,23 @@
   </url>
   <url>
     <loc>https://nexoralabs.kr/b2b/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexoralabs.kr/settle/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://nexoralabs.kr/en/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://nexoralabs.kr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexoralabs.kr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexoralabs.kr/"/>
   </url>
   <url>
     <loc>https://nexoralabs.kr/privacy/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://nexoralabs.kr/en/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
   </url>
 </urlset>
