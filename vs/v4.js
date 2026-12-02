@@ -416,14 +416,18 @@ function drawBG(now){
   g.addColorStop(1,"rgba(255,107,107,0)");
   ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
 
-  // 떠다니는 2.5D 조각 (플레이 영역 근처에만)
+  // 떠다니는 2.5D 조각 (플레이 영역 안에서만)
   const AR = S.arena;
+  ctx.save();
+  rr(AR.x, AR.y, AR.w, AR.h, Math.min(26, AR.w*0.075));
+  ctx.clip();
   for(const c of G.cubes){
     c.r += c.vr*0.004;
     const y = ((c.y + now*0.00001*c.sp) % 1 + 1) % 1;
     const wob = Math.sin(now/1400 + c.ph)*3;
     drawCube(AR.x + c.x*AR.w + wob, AR.y + y*AR.h, c.s, c.r, c.col, 0.55);
   }
+  ctx.restore();
 }
 
 function drawCube(x,y,s,rot,col,alpha){
