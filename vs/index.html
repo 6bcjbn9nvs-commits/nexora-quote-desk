@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#FAF9F5">
 <meta name="color-scheme" content="light">
 <title>딱멈춰 — 가운데서 딱 멈춰!</title>
-<meta name="description" content="날아오는 오리·슈퍼맨·고양이·립스틱을 기둥 한가운데서 딱 멈춰라. 1·3·5판, 직선·곡선·직각 궤적, 8종 캐릭터 세트와 정확도별 타격 연출.">
+<meta name="description" content="날아오는 오리·슈퍼맨·고양이·립스틱을 기둥 한가운데서 딱 멈춰라. 1·3·5판, 직선·곡선·직각 궤적, 8종 캐릭터 세트마다 전용 타격 연출, 전부 무료.">
 <meta property="og:site_name" content="딱멈춰">
 <meta property="og:title" content="딱멈춰 — 내 기록을 이겨봐">
 <meta property="og:description" content="오리·슈퍼맨·고양이·립스틱이 날아온다. 가운데에서 딱 멈춰. 1·3·5판, 갈수록 빨라진다. 친구 기록에 도전해봐.">
@@ -333,19 +333,11 @@ h1,h2,p{margin:0}
   padding:5px 4px 6px;border-radius:13px;background:#fff;border:1.6px solid rgba(20,20,15,.4);transition:.15s}
 .skin canvas{width:70px;height:36px;display:block}
 .skin b{font-size:9.5px;font-weight:900;color:var(--ink);letter-spacing:-.04em;white-space:nowrap}
-.skin .bg{font-size:7.5px;font-weight:900;padding:0 5px;border-radius:99px;letter-spacing:0;line-height:1.6}
-.skin .bg.free{background:#EDEBE3;color:var(--muted)}
-.skin .bg.prem{background:var(--coral);color:#fff}
+.skin .ft{font-size:7.5px;font-weight:900;padding:0 5px;border-radius:99px;letter-spacing:-.02em;
+  line-height:1.7;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background:#EDEBE3;color:#5C5A50}
 .skin[aria-pressed="true"]{background:var(--lime);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
-.lock{position:absolute;top:3px;right:4px;width:13px;height:13px}
-.lock svg{width:13px;height:13px;fill:var(--ink);opacity:.75}
-
-.fxrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.fx{display:flex;flex-direction:column;align-items:center;gap:0;padding:7px 3px;border-radius:11px;
-  background:#fff;border:1.6px solid rgba(20,20,15,.4);transition:.15s}
-.fx b{font-size:11px;font-weight:900;color:var(--ink);letter-spacing:-.04em}
-.fx span{font-size:8px;font-weight:800;color:var(--muted)}
-.fx[aria-pressed="true"]{background:var(--lime);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.skin[aria-pressed="true"] .ft{background:#FFFFFF;color:var(--ink)}
 .dw-foot{flex:0 0 auto;padding:8px 14px 2px}
 
 .toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 56px);transform:translate(-50%,-8px);
@@ -398,7 +390,7 @@ h1,h2,p{margin:0}
       <span class="face" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M8.4 9.2v2.6" stroke="#14140F" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M14.6 9.4l2 1.4-2 1.4" stroke="#14140F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8.8 15.2c1.6 1.5 4.2 1.5 5.8 0" stroke="#14140F" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M12 15.6c0 1.6.6 2.4 1.6 2.4s1.3-1 .6-1.9" stroke="#FF6B6B" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
       </span>
-      <span class="bt"><b>딱멈춰</b><span class="lv">V4.1</span></span>
+      <span class="bt"><b>딱멈춰</b><span class="lv">V4.2</span></span>
     </span>
     <div class="top-r">
       <button class="ib" id="btnCustom" aria-label="꾸미기 열기">
@@ -451,7 +443,7 @@ h1,h2,p{margin:0}
 
       <button class="skinbar" id="skinBar">
         <span class="sw"><canvas id="skinSwatch" width="84" height="60"></canvas></span>
-        <span class="lb"><b id="skinBarName">클래식</b><span id="skinBarSub">칼 꾸미기 · 효과 바꾸기</span></span>
+        <span class="lb"><b id="skinBarName">클래식</b><span id="skinBarSub">수박 절단 · 일자로 왔다 갔다</span></span>
         <span class="go">바꾸기 <b aria-hidden="true">›</b></span>
       </button>
 
@@ -496,7 +488,7 @@ h1,h2,p{margin:0}
           <span class="stamp solo" id="stamp">내 기록</span>
           <span class="title-chip" id="titleChip">평범한 인간</span>
         </div>
-        <span class="combo" id="comboLine">직선 · 클래식 · 싹둑</span>
+        <span class="combo" id="comboLine">직선 · 클래식 칼 · 수박 절단</span>
       </div>
 
       <p class="score num"><span id="resScore">0.00</span><small>초</small></p>
@@ -563,17 +555,8 @@ h1,h2,p{margin:0}
         </div>
       </div>
       <div class="sec">
-        <div class="sec-h"><b>스킨 세트</b><span>8종 · 캐릭터 5 · 프리미엄 5종 체험</span></div>
+        <div class="sec-h"><b>스킨 세트</b><span>8종 전부 무료 · 세트마다 전용 타격</span></div>
         <div class="srow" id="skinRow"></div>
-      </div>
-      <div class="sec">
-        <div class="sec-h"><b>타격 효과</b><span>맞은 자리·정확도에 따라</span></div>
-        <div class="fxrow" id="fxRow">
-          <button class="fx" data-fx="auto" aria-pressed="true"><b>자동</b><span>스킨 전용</span></button>
-          <button class="fx" data-fx="slice" aria-pressed="false"><b>싹둑</b><span>잘려 낙하</span></button>
-          <button class="fx" data-fx="burst" aria-pressed="false"><b>쾅</b><span>산산조각</span></button>
-          <button class="fx" data-fx="melt" aria-pressed="false"><b>스르르</b><span>녹아내림</span></button>
-        </div>
       </div>
     </div>
     <div class="dw-foot"><button class="cta sm" id="dwDone">이대로 시작</button></div>
@@ -582,6 +565,6 @@ h1,h2,p{margin:0}
   <div class="toast" id="toast"></div>
 </div>
 
-<script src="v4.js?v=4.1.0"></script>
+<script src="v4.js?v=4.2.0"></script>
 </body>
 </html>

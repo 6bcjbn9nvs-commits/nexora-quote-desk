@@ -8,7 +8,7 @@
 
 /* ---------- config ---------- */
 const CFG = {
-  version: 4.1, linkVersion: 3, rounds: 3,
+  version: 4.2, linkVersion: 3, rounds: 3,
   gaps: [1200, 1000, 780],     // (기본 3판) 중앙 통과 간격(ms)
   tieMs: 20, minValid: 15, maxRound: 6000, countStep: 480, perfectMs: 30
 };
@@ -34,52 +34,62 @@ const MODES = {
    legacy 항목은 예전 도전 링크(#v=3…sk=neon)를 그대로 열기 위해 남겨 둔다.
    ------------------------------------------------------------ */
 const SKINS = {
-  classic:{ id:"classic", name:"클래식 칼", full:"클래식 칼", tier:"free", kind:"knife", deco:"none",
+  classic:{ id:"classic", name:"클래식 칼", full:"클래식 칼", kind:"knife", deco:"none",
+    fx:"watermelon", fxName:"수박 절단",
     base:"#C8F63B", light:"#EBFFA4", deep:"#A6D321", shade:"#7FA611", rim:"#EFFFBE",
     flesh:"#FF6B6B", fleshDeep:"#D6403F", seed:"#4A1414",
-    c1:"#FBFCFD", c2:"#C8F63B", handle:"#1B1B16", grip:"#C8F63B", finish:"slice" },
-  jelly:  { id:"jelly", name:"말랑 젤리", full:"말랑 젤리", tier:"free", kind:"spoon", deco:"none",
+    c1:"#FBFCFD", c2:"#C8F63B", handle:"#1B1B16", grip:"#C8F63B" },
+  jelly:  { id:"jelly", name:"말랑 젤리", full:"말랑 젤리", kind:"spoon", deco:"none",
+    fx:"jellymelt", fxName:"흐물 용해",
     base:"#FFA6C1", light:"#FFD8E4", deep:"#F1709A", shade:"#CE4E78", rim:"#FFF1F5",
     flesh:"#FF7BA6", fleshDeep:"#DE4477", seed:"#5E1030",
-    c1:"#FFD3E0", c2:"#FF7BA6", handle:"#FFE3EC", grip:"#FF7BA6", finish:"melt" },
-  duck:   { id:"duck", name:"멍한 오리", full:"멍한 오리", tier:"free", kind:"duck", deco:"cheese",
+    c1:"#FFD3E0", c2:"#FF7BA6", handle:"#FFE3EC", grip:"#FF7BA6" },
+  duck:   { id:"duck", name:"멍한 오리", full:"멍한 오리", kind:"duck", deco:"cheese",
+    fx:"cheese", fxName:"치즈 박살",
     base:"#FFD75E", light:"#FFF1AC", deep:"#F0B537", shade:"#D09420", rim:"#FFFCE2",
     flesh:"#FFE9A3", fleshDeep:"#E8BE55", seed:"#C08A1F", seedN:6,
-    c1:"#FFF6C7", c2:"#FFB020", finish:"burst" },
-  makeup: { id:"makeup", name:"메이크업 변신", full:"메이크업 변신", tier:"premium", kind:"lipstick", deco:"skin",
-    faceStyle:"human", pillarK:1.16,
+    c1:"#FFF6C7", c2:"#FFB020" },
+  makeup: { id:"makeup", name:"메이크업 변신", full:"메이크업 변신", kind:"lipstick", deco:"skin",
+    fx:"glam", fxName:"얼굴 변신", faceStyle:"human", pillarK:1.16,
     base:"#FFD3AE", light:"#FFEBD6", deep:"#EFB58C", shade:"#D2936C", rim:"#FFF8F0",
     flesh:"#FFC9A8", fleshDeep:"#E8A382", seed:"#B06A48", seedN:4,
-    c1:"#FFD9E6", c2:"#FF6F9C", finish:"glam" },
-  super:  { id:"super", name:"허당 슈퍼맨", full:"허당 슈퍼맨", tier:"premium", kind:"hero", deco:"building",
+    c1:"#FFD9E6", c2:"#FF6F9C" },
+  super:  { id:"super", name:"허당 슈퍼맨", full:"허당 슈퍼맨", kind:"hero", deco:"building",
+    fx:"collapse", fxName:"빌딩 파괴",
     base:"#C7D4E8", light:"#ECF3FD", deep:"#A0B2CB", shade:"#7C90AC", rim:"#F8FBFF",
     flesh:"#9FB0C7", fleshDeep:"#7A8CA6", seed:"#5E7089", seedN:4,
-    c1:"#FFD2CD", c2:"#E8433F", finish:"burst" },
-  cat:    { id:"cat", name:"냥냥 펀치", full:"냥냥 펀치", tier:"premium", kind:"cat", deco:"milk",
+    c1:"#FFD2CD", c2:"#E8433F" },
+  cat:    { id:"cat", name:"냥냥 펀치", full:"냥냥 펀치", kind:"cat", deco:"milk",
+    fx:"milk", fxName:"우유팩 강타",
     base:"#DCF1FD", light:"#F8FDFF", deep:"#B6DDF0", shade:"#8AC2DB", rim:"#FFFFFF",
     flesh:"#FFFFFF", fleshDeep:"#E1F3FE", seed:"#8FC9E4", seedN:5,
-    c1:"#FFD6E6", c2:"#7FD3F7", finish:"slice" },
-  ufo:    { id:"ufo", name:"외계인 UFO", full:"외계인 UFO", tier:"premium", kind:"ufo", deco:"moon",
+    c1:"#FFD6E6", c2:"#7FD3F7" },
+  ufo:    { id:"ufo", name:"외계인 UFO", full:"외계인 UFO", kind:"ufo", deco:"moon",
+    fx:"crater", fxName:"달 분화구",
     base:"#D9E1EE", light:"#F8FBFF", deep:"#B4C1D6", shade:"#8F9DB6", rim:"#FFFFFF",
     flesh:"#C6D3E7", fleshDeep:"#9FAFC9", seed:"#7C8CA6", seedN:4,
-    c1:"#D9FFB8", c2:"#9BE94F", finish:"burst" },
-  shiba:  { id:"shiba", name:"시바견 로켓", full:"시바견 로켓", tier:"premium", kind:"shiba", deco:"bone",
+    c1:"#D9FFB8", c2:"#9BE94F" },
+  shiba:  { id:"shiba", name:"시바견 로켓", full:"시바견 로켓", kind:"shiba", deco:"bone",
+    fx:"bone", fxName:"뼈다귀 폭격",
     base:"#FFF6E3", light:"#FFFDF6", deep:"#EFDFBE", shade:"#D5C098", rim:"#FFFFFF",
     flesh:"#FFD9C7", fleshDeep:"#E6B29A", seed:"#C08568", seedN:5,
-    c1:"#FFE2A6", c2:"#E8A85C", finish:"burst" },
+    c1:"#FFE2A6", c2:"#E8A85C" },
   /* --- 예전 링크 호환용(서랍에는 안 보임) --- */
-  neon:   { id:"neon", name:"라임네온", full:"라임 네온", tier:"free", kind:"knife", legacy:1, deco:"none",
+  neon:   { id:"neon", name:"라임네온", full:"라임 네온", kind:"knife", legacy:1, deco:"none",
+    fx:"watermelon", fxName:"수박 절단",
     base:"#A6FF5E", light:"#D8FFAE", deep:"#63C42B", shade:"#3E8F17", rim:"#F2FFD6",
     flesh:"#FF5CC8", fleshDeep:"#D22E9B", seed:"#4A0E36",
-    c1:"#C8F63B", c2:"#7BF7C4", handle:"#14140F", grip:"#7BF7C4", finish:"slice" },
-  holo:   { id:"holo", name:"홀로그램", full:"홀로그램", tier:"premium", kind:"knife", legacy:1, deco:"none",
+    c1:"#C8F63B", c2:"#7BF7C4", handle:"#14140F", grip:"#7BF7C4" },
+  holo:   { id:"holo", name:"홀로그램", full:"홀로그램", kind:"knife", legacy:1, deco:"none",
+    fx:"burst", fxName:"산산조각",
     base:"#D8C7FF", light:"#F3EAFF", deep:"#A98CFF", shade:"#8163D6", rim:"#FFE9FF", holo:1,
     flesh:"#9BE9FF", fleshDeep:"#58C4E6", seed:"#0E3A4A",
-    c1:"#D8C7FF", c2:"#8FE9FF", handle:"#1B1B16", grip:"#D8C7FF", finish:"burst" },
-  bolt:   { id:"bolt", name:"번개", full:"번개", tier:"premium", kind:"knife", legacy:1, deco:"none",
+    c1:"#D8C7FF", c2:"#8FE9FF", handle:"#1B1B16", grip:"#D8C7FF" },
+  bolt:   { id:"bolt", name:"번개", full:"번개", kind:"knife", legacy:1, deco:"none",
+    fx:"burst", fxName:"산산조각",
     base:"#FFD84D", light:"#FFF3B0", deep:"#EFAF00", shade:"#C08A00", rim:"#FFFCE0",
     flesh:"#FF9E00", fleshDeep:"#DE7B00", seed:"#4A2400",
-    c1:"#FFF1A8", c2:"#FFB020", handle:"#1B1B16", grip:"#FFD84D", finish:"burst" }
+    c1:"#FFF1A8", c2:"#FFB020", handle:"#1B1B16", grip:"#FFD84D" }
 };
 const SKIN_IDS = Object.keys(SKINS).filter(id=>!SKINS[id].legacy);
 const HIT_WORD = {
@@ -92,7 +102,12 @@ const HIT_WORD = {
   ufo:["삐빅","삐-","삐..."],
   shiba:["왈!","멍","낑"]
 };
-const FXS = { auto:{name:"자동"}, slice:{name:"싹둑"}, burst:{name:"쾅"}, melt:{name:"스르르"} };
+/* 링크 호환용 id 집합 (v1~v4.1 링크의 fx 값을 그대로 받아들인다) */
+const FXS = {
+  auto:{name:"자동"}, slice:{name:"싹둑"}, burst:{name:"쾅"}, melt:{name:"스르르"}, glam:{name:"변신"},
+  watermelon:{name:"수박 절단"}, jellymelt:{name:"흐물 용해"}, cheese:{name:"치즈 박살"},
+  collapse:{name:"빌딩 파괴"}, milk:{name:"우유팩 강타"}, crater:{name:"달 분화구"}, bone:{name:"뼈다귀 폭격"}
+};
 const MISSIONS = { none:"", dish:"설거지", king:"형님 인정", proof:"패배 인증" };
 const MISSION_SHARE = {
   none:"", dish:"지는 쪽 설거지", king:"지는 쪽이 '형님' 인정", proof:"지는 쪽이 단톡방에 '제가 졌습니다' 인증"
@@ -110,7 +125,7 @@ const INK = "#14140F";
 
 /* ---------- state ---------- */
 const S = {
-  scene:"home", mode:"straight", skin:"classic", fx:"auto", rounds:3, gaps:ROUND_GAPS[3],
+  scene:"home", mode:"straight", skin:"classic", rounds:3, gaps:ROUND_GAPS[3],
   challenge:null, results:[], round:0, P:2400, gap:1200, startPhase:0,
   running:false, armed:false, started:0, finalMs:null, tally:{w:0,l:0,t:0}, perfect:false,
   mission:"none", gameAt:0, muted:false, demo:true, demoStart:0, demoFired:false,
@@ -166,7 +181,37 @@ function computeArena(instant){
 }
 
 /* ---------- sound ---------- */
-let actx = null;
+let actx = null, audioReady = false;
+/* iOS Safari: 첫 제스처 안에서 컨텍스트를 깨우고 무음 버퍼를 한 번 재생해야 이후 소리가 난다.
+   (제스처 밖에서 만든 컨텍스트는 계속 suspended 로 남는다) */
+function unlockAudio(){
+  try{
+    if(S.muted) return;
+    if(!actx){
+      const A = window.AudioContext || window.webkitAudioContext;
+      if(!A) return;
+      actx = new A();
+    }
+    if(actx.state === "suspended") actx.resume();
+    if(audioReady) return;
+    const n = Math.max(1, Math.floor(actx.sampleRate * 0.03));
+    const buf = actx.createBuffer(1, n, actx.sampleRate);
+    const src = actx.createBufferSource();
+    const g = actx.createGain();
+    g.gain.value = 0.0001;
+    src.buffer = buf; src.connect(g); g.connect(actx.destination);
+    src.start(0); src.onended = () => { audioReady = true; };
+    audioReady = true;
+  }catch(e){}
+}
+function bindAudioUnlock(){
+  const evs = ["touchstart","touchend","pointerdown","mousedown","keydown","click"];
+  const fn = () => unlockAudio();
+  for(const ev of evs) document.addEventListener(ev, fn, { passive:true, capture:true });
+  document.addEventListener("visibilitychange", () => {
+    if(!document.hidden && actx && actx.state === "suspended") actx.resume();
+  });
+}
 function ac(){
   if(S.muted) return null;
   try{
@@ -215,26 +260,78 @@ function sStop(err){
   tone(good?1180:err<=50?880:err<=100?620:420, good?1500:360, .1, "triangle", .085);
   if(good) tone(1760,1760,.12,"sine",.04,.06);
 }
-function sHit(type, skin){
-  if(type==="glam"){
-    [784,988,1319,1568].forEach((f,i)=>tone(f,f*1.01,.10,"sine",.05,i*.045));
-    noiseBurst(.18,5200,2400,.05,0,2.4);
+/* ---------- 세트 전용 타격음 (v4.2, Web Audio 합성 · 외부 파일 0) ---------- */
+function sHit(fx, skin, grade){
+  const g = grade || "perfect";
+  switch(fx){
+    case "watermelon": case "slice":      /* 클래식 칼 — 슈슉-싹둑! */
+      noiseBurst(.12, 7200, 2400, .11, 0, 3.2);
+      tone(1500, 260, .09, "triangle", .065, .04);
+      noiseBurst(.05, 9000, 6200, .07, .06, 3.6);
+      break;
+    case "jellymelt": case "melt":        /* 말랑 젤리 — 뽀잉~ 흐물 */
+      tone(180, 560, .11, "sine", .075, 0);
+      tone(700, 250, .07, "sine", .045, .01);
+      tone(560, 130, .30, "sine", .055, .10);
+      noiseBurst(.28, 900, 160, .05, .06, 1.2);
+      break;
+    case "cheese":                        /* 멍한 오리 — 꽥! + 치즈 박살 */
+      tone(620, 980, .07, "sawtooth", .055, 0);
+      tone(760, 1180, .06, "square", .026, .02);
+      tone(980, 430, .14, "sawtooth", .05, .07);
+      noiseBurst(.20, 1900, 480, .12, .03, 1.0);
+      tone(150, 60, .18, "sine", .09, .04);
+      break;
+    case "glam":                          /* 메이크업 변신 — 샤방~ / 뾱~ */
+      if(g === "miss"){
+        tone(320, 88, .22, "square", .05, 0);
+        noiseBurst(.10, 900, 320, .07, 0, 1.2);
+      }else if(g === "normal"){
+        [784, 988, 1319].forEach((f,i)=>tone(f, f*1.01, .10, "sine", .05, i*.05));
+        noiseBurst(.14, 5200, 2600, .04, 0, 2.4);
+      }else{
+        [784, 988, 1319, 1568].forEach((f,i)=>tone(f, f*1.01, .11, "sine", .055, i*.045));
+        noiseBurst(.18, 5600, 2800, .05, 0, 2.6);
+      }
+      break;
+    case "collapse":                      /* 허당 슈퍼맨 — 슈웅-콰광! */
+      noiseBurst(.20, 520, 2800, .07, 0, 1.5);
+      noiseBurst(.46, 950, 48, .21, .16, .7);
+      tone(118, 34, .50, "sine", .15, .16);
+      noiseBurst(.26, 2800, 800, .07, .22, 1.3);
+      break;
+    case "milk":                          /* 냥냥 펀치 — 냐옹~ + 찰진 펀치 */
+      tone(160, 62, .15, "sine", .10, 0);
+      tone(520, 780, .09, "triangle", .06, .04);
+      tone(780, 420, .18, "triangle", .05, .12);
+      noiseBurst(.22, 1600, 240, .09, .16, 1.5);
+      break;
+    case "crater":                        /* 외계인 UFO — 삐융-위이잉 */
+      tone(1400, 240, .22, "sine", .06, 0);
+      tone(240, 1700, .30, "sine", .05, .11);
+      tone(2400, 1200, .09, "triangle", .03, .34);
+      tone(150, 58, .42, "sine", .12, .06);
+      noiseBurst(.40, 520, 44, .19, .06, .6);
+      break;
+    case "bone":                          /* 시바견 로켓 — 우웅-멍! 쾅 */
+      noiseBurst(.30, 380, 1500, .07, 0, 1.0);
+      tone(88, 220, .30, "sawtooth", .05, 0);
+      tone(430, 250, .08, "square", .07, .26);
+      tone(430, 250, .08, "square", .06, .38);
+      noiseBurst(.09, 6200, 2100, .16, .30, 3.0);
+      tone(100, 46, .30, "sine", .12, .31);
+      break;
+    case "burst":                         /* 옛 링크 세트(홀로그램·번개) */
+      noiseBurst(.34, 1500, 90, .19, 0, .9);
+      tone(180, 46, .42, "sine", .13);
+      break;
+    default:
+      noiseBurst(.16, 4200, 900, .12, 0, 2.2);
+      tone(900, 240, .10, "triangle", .055);
   }
-  else if(type==="slice"){ noiseBurst(.16,4200,900,.13,0,2.2); tone(900,240,.1,"triangle",.055); }
-  else if(type==="burst"){ noiseBurst(.34,1500,90,.19,0,.9); tone(180,46,.42,"sine",.13); }
-  else { tone(560,70,.55,"sawtooth",.055); noiseBurst(.5,900,150,.06,0,1.4); }
-  const kd = SKINS[skin] ? SKINS[skin].kind : "knife";
-  if(kd==="duck"){ tone(430,760,.09,"square",.055); tone(300,520,.11,"square",.045,.08); }
-  else if(kd==="hero"){ noiseBurst(.2,2400,600,.11,0,1.6); tone(150,64,.24,"sine",.09); }
-  else if(kd==="cat"){ tone(660,980,.10,"sine",.05); tone(980,1320,.12,"sine",.04,.10); }
-  else if(kd==="ufo"){ tone(180,900,.24,"sine",.05); tone(900,240,.2,"sine",.035,.12); }
-  else if(kd==="shiba"){ tone(300,180,.12,"sawtooth",.05); tone(420,260,.14,"square",.04,.10); }
-  else if(kd==="spoon"){ tone(240,540,.2,"sine",.05); }
-  if(skin==="neon") tone(2600,900,.09,"square",.028,.02);
-  if(skin==="bolt") noiseBurst(.5,6000,2600,.05,.02,2.6);
-  if(skin==="cat"){ tone(1046,1046,.09,"sine",.045,.12); tone(1318,1318,.12,"sine",.045,.2); }
-  if(skin==="jelly") tone(240,540,.2,"sine",.05,.04);
-  if(skin==="holo") [1200,1600,2000].forEach((f,i)=>tone(f,f*1.02,.08,"sine",.035,.03+i*.05));
+  if(skin === "neon") tone(2600, 900, .09, "square", .028, .02);
+  if(skin === "bolt") noiseBurst(.5, 6000, 2600, .05, .02, 2.6);
+  if(skin === "holo") [1200,1600,2000].forEach((f,i)=>tone(f, f*1.02, .08, "sine", .035, .03+i*.05));
 }
 function sWin(){ tone(660,660,.1,"square",.065,0); tone(880,880,.1,"square",.065,.1); tone(1320,1320,.16,"triangle",.075,.2); }
 function sLose(){ tone(300,220,.14,"sawtooth",.045); tone(210,160,.2,"sine",.055,.12); }
@@ -255,14 +352,17 @@ function loadPrefs(){
     const p = JSON.parse(localStorage.getItem(LS_PREF)||"{}");
     if(MODES[p.mode]) S.mode = p.mode;
     if(SKINS[p.skin] && !SKINS[p.skin].legacy) S.skin = p.skin;
-    if(FXS[p.fx]) S.fx = p.fx;
     if(ROUND_GAPS[p.rounds]){ S.rounds = p.rounds; S.gaps = ROUND_GAPS[p.rounds]; }
   }catch(e){}
 }
-function savePrefs(){ try{ localStorage.setItem(LS_PREF, JSON.stringify({mode:S.mode, skin:S.skin, fx:S.fx, rounds:S.rounds})); }catch(e){} }
+function savePrefs(){ try{ localStorage.setItem(LS_PREF, JSON.stringify({mode:S.mode, skin:S.skin, rounds:S.rounds})); }catch(e){} }
 
 /* ---------- analytics ---------- */
-function fxType(){ return S.fx==="auto" ? SKINS[S.skin].finish : S.fx; }
+function skinFx(){ return SKINS[S.skin].fx; }
+function fxType(){ return skinFx(); }
+const FX_DUR = { watermelon:1000, jellymelt:1150, glam:1500, cheese:1050, collapse:1250, milk:1100, crater:1200, bone:1050, slice:1000, burst:1000, melt:1150 };
+function fxDur(id){ return FX_DUR[id] || 1000; }
+function fxLabel(id){ return (SKINS[S.skin] && id===SKINS[S.skin].fx ? SKINS[S.skin].fxName : (FXS[id]&&FXS[id].name) || ""); }
 function track(name, params){
   try{
     if(window.__nxQA) return;
@@ -270,7 +370,7 @@ function track(name, params){
     const p = {
       game_version: CFG.version, game_id:"ddalmeomchwo", rule_version: CFG.linkVersion, rounds: S.rounds,
       mode: S.challenge ? "challenge" : "solo",
-      trajectory: S.mode, skin: S.skin, skin_tier: SKINS[S.skin].tier, effect: fxType()
+      trajectory: S.mode, skin: S.skin, effect: fxType()
     };
     if(S.challenge){ p.challenge_id = S.challenge.cid; p.challenge_depth = S.challenge.h; p.mission = S.challenge.mission; }
     for(const k in params){ if(params[k]!==undefined && params[k]!==null) p[k] = params[k]; }
@@ -399,8 +499,9 @@ function buildUrl(){
   const depth = S.challenge ? (S.challenge.h+1) : 0;
   const name = cleanName();
   const m = S.mission==="none" ? "" : S.mission;
-  const k = sign3(S.mode, S.skin, S.fx, d, cid, depth, m, name);
-  let q = "v=3&r="+S.rounds+"&t="+S.mode+"&sk="+S.skin+"&fx="+S.fx;
+  /* v4.2: 링크의 fx 는 세트의 전용 타격 id — 받는 쪽에서도 같은 연출로 열린다 */
+  const k = sign3(S.mode, S.skin, skinFx(), d, cid, depth, m, name);
+  let q = "v=3&r="+S.rounds+"&t="+S.mode+"&sk="+S.skin+"&fx="+skinFx();
   for(let i=0;i<d.length;i++) q += "&s"+(i+1)+"="+d[i];
   q += "&c="+cid+"&h="+depth+"&k="+k;
   if(m) q += "&m="+m;
@@ -1174,20 +1275,59 @@ function drawPillar(now){
     drawBody(pg.cx-pg.w/2, pg.top, pg.bottom, pg.w, { face:"idle", now });
   }else{
     const d = G.dmg, t = clamp((now-d.t0)/d.dur, 0, 1);
-    if(d.type==="glam") drawGlam(pg,d,t,now);
-    else if(d.center){
-      if(d.type==="slice") drawSlice(pg,d,t,now);
-      else if(d.type==="burst") drawBurst(pg,d,t,now);
-      else drawMelt(pg,d,t,now);
-    }else{
-      drawChip(pg,d,t,now);
-    }
+    /* v4.2: 세트 ↔ 타격 1:1 — 한 세트의 연출은 다른 세트에서 쓰지 않는다 */
+    const full = FULLFX[d.type];
+    if(full && d.center) full(pg,d,t,now);
+    else if(full && d.type==="glam") full(pg,d,t,now);   /* 메이크업은 옆맞음도 반쪽 변신 */
+    else drawChip(pg,d,t,now);
   }
   ctx.restore();
 }
 
 function gradeFace(d){
   return d.grade==="perfect" ? "love" : d.grade==="miss" ? "dazed" : "idle";
+}
+
+/* 옆을 맞았을 때 파인 단면의 세트별 질감 (v4.2 — 겹치지 않게) */
+function chipExtra(kind, ix, cut, r, w, sk){
+  ctx.save();
+  if(kind==="duck"){                       /* 치즈 — 구멍 */
+    ctx.fillStyle = shade(sk.deep, -0.08);
+    for(const q of [[-0.34,-0.26,0.20],[0.30,0.14,0.16],[0.02,0.46,0.12]]){
+      ctx.beginPath();
+      ctx.ellipse(ix+q[0]*r, cut+q[1]*r, r*q[2], r*q[2]*0.85, .2, 0, TAU);
+      ctx.fill();
+    }
+  } else if(kind==="hero"){                /* 빌딩 — 철근·콘크리트 */
+    ctx.fillStyle = "rgba(255,255,255,.35)";
+    ctx.beginPath(); ctx.arc(ix-r*0.22, cut-r*0.28, r*0.42, 0, TAU); ctx.fill();
+    inkLine(Math.max(1, r*0.10), .6);
+    for(let i=0;i<2;i++){
+      ctx.beginPath();
+      ctx.moveTo(ix-r*0.82, cut+(i-0.5)*r*0.48);
+      ctx.lineTo(ix+r*0.82, cut+(i-0.5)*r*0.48);
+      ctx.stroke();
+    }
+  } else if(kind==="cat"){                 /* 우유 — 흰 방울 */
+    ctx.fillStyle = "rgba(255,255,255,.96)";
+    for(let i=0;i<3;i++){
+      ctx.beginPath();
+      ctx.ellipse(ix+r*(i-1)*0.46, cut+r*(0.42+i*0.14), r*0.15, r*0.21, 0, 0, TAU);
+      ctx.fill();
+    }
+  } else if(kind==="ufo"){                 /* 달 — 초록 발광 테두리 */
+    ctx.strokeStyle = "#9BE94F"; ctx.lineWidth = Math.max(1.6, r*0.10);
+    ctx.beginPath(); ctx.arc(ix, cut, r*0.90, 0, TAU); ctx.stroke();
+    ctx.fillStyle = "rgba(30,38,50,.45)";
+    for(const q of [[-0.24,-0.18,0.16],[0.26,0.22,0.13]]){
+      ctx.beginPath(); ctx.ellipse(ix+q[0]*r, cut+q[1]*r, r*q[2], r*q[2]*0.8, .2, 0, TAU); ctx.fill();
+    }
+  } else if(kind==="shiba"){               /* 뼈 — 골수 */
+    ctx.beginPath(); ctx.ellipse(ix, cut, r*0.34, r*0.30, .2, 0, TAU);
+    ctx.fillStyle = "#F2A0A8"; ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = Math.max(1, r*0.06); ctx.stroke();
+  }
+  ctx.restore();
 }
 
 /* 옆을 맞았을 때: 맞은 쪽만 깎여 나가고 기둥은 서 있다 */
@@ -1226,6 +1366,7 @@ function drawChip(pg,d,t,now){
   }
   ctx.strokeStyle = INK; ctx.lineWidth = Math.max(1.8, w*0.04);
   ctx.beginPath(); ctx.arc(ix, cut, r, 0, TAU); ctx.stroke();
+  chipExtra(sk.kind, ix, cut, r, w, sk);
   ctx.restore();
 
   // 금 간 선
@@ -1480,6 +1621,444 @@ function drawMelt(pg,d,t,now){
     ctx.strokeStyle = INK; ctx.lineWidth = 1.1; ctx.stroke();
   }
   ctx.restore();
+}
+
+/* ============================================================
+   v4.2 — 세트 전용 타격 연출 (세트 : 타격 = 1 : 1)
+   클래식 칼 수박 절단 · 말랑 젤리 흐물 용해 · 멍한 오리 치즈 박살
+   메이크업 얼굴 변신 · 슈퍼맨 빌딩 파괴 · 냥냥 우유팩 강타
+   UFO 달 분화구 · 시바견 뼈다귀 폭격
+   ============================================================ */
+const FULLFX = {
+  watermelon: drawSlice, slice: drawSlice, burst: drawBurst, melt: drawMelt, jellymelt: drawMelt,
+  glam: drawGlam, cheese: drawCheese, collapse: drawCollapse, milk: drawMilk,
+  crater: drawCrater, bone: drawBone
+};
+
+/* 충격 자리에서 뻗는 금 */
+function drawCrackFan(cx, y, w, k, n){
+  n = n || 5;
+  ctx.save();
+  ctx.globalAlpha = 0.85*Math.max(0, 1-k*0.25);
+  inkLine(Math.max(1.3, w*0.026), .8);
+  for(let i=0;i<n;i++){
+    const a = -Math.PI*0.5 + (i-(n-1)/2)*0.62;
+    const len = w*(0.44+0.26*(1-Math.abs(i-(n-1)/2)/(((n-1)/2)||1)));
+    let px = cx, py = y;
+    ctx.beginPath(); ctx.moveTo(px, py);
+    for(let j=1;j<=3;j++){
+      px += Math.cos(a)*len/3;
+      py += Math.sin(a)*len/3;
+      ctx.lineTo(px + (j%2?1:-1)*w*0.045, py);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* 치즈 단면 띠 (up=true 면 위쪽으로 깎인 면) */
+function drawCheeseEdge(cx, y, w, alpha, up){
+  const sk = SKINS[S.skin];
+  const x0 = cx-w*0.58, ww = w*1.16, h = w*0.15, n = 5;
+  ctx.save();
+  ctx.globalAlpha = alpha==null?1:alpha;
+  ctx.beginPath();
+  ctx.moveTo(x0, y);
+  for(let i=0;i<n;i++){
+    const xa = x0+ww*(i+0.5)/n;
+    ctx.lineTo(xa, y + (up?-1:1)*w*0.05*(i%2?1:0.35));
+    ctx.lineTo(x0+ww*(i+1)/n, y);
+  }
+  ctx.lineTo(x0+ww, y+(up?-h:h));
+  ctx.lineTo(x0, y+(up?-h:h));
+  ctx.closePath();
+  ctx.fillStyle = sk.flesh; ctx.fill();
+  inkLine(Math.max(1.3, w*0.028), .95); ctx.stroke();
+  ctx.fillStyle = sk.fleshDeep;
+  for(let i=0;i<3;i++){
+    ctx.beginPath();
+    ctx.ellipse(x0+ww*(0.27+0.23*i), y+(up?-h*0.55:h*0.55), w*0.042, w*0.030, .2, 0, TAU);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* --- 멍한 오리 : 치즈 박살 — 치즈 블록이 쐐기로 깨져 굴러간다 --- */
+function drawCheese(pg,d,t,now){
+  const w = pg.w, x = pg.cx-w/2, yT = pg.top;
+  const cut = clamp(S.arena.y + d.ny*S.arena.h, pg.top+w*0.85, pg.bottom-w*1.05);
+
+  if(t < 0.15){
+    const k = easeOut(t/0.15);
+    ctx.save();
+    ctx.translate(pg.cx, cut);
+    ctx.scale(1+0.15*k, 1-0.06*k);
+    ctx.translate(-pg.cx, -cut);
+    ctx.translate(Math.sin(t*140)*2.6*(1-k), 0);
+    drawBody(x, yT, pg.bottom, w, { face:"shock", now });
+    ctx.restore();
+    drawCrackFan(pg.cx, cut, w, 0.2+k*0.5, 4);
+    return;
+  }
+
+  const k = easeOut(clamp((t-0.15)/0.48, 0, 1));
+  const al = 1 - Math.max(0,(t-0.74)/0.26)*0.92;
+  const sway = d.dir;
+
+  const piece = (rx0, rx1, ry0, tx, ty, rot, pa) => {
+    if(pa <= 0.02) return;
+    const pvx = (rx0+rx1)/2, pvy = cut;
+    ctx.save();
+    ctx.globalAlpha = pa;
+    ctx.translate(pvx+tx, pvy+ty);
+    ctx.rotate(rot);
+    ctx.translate(-pvx, -pvy);
+    ctx.beginPath(); ctx.rect(rx0, ry0, rx1-rx0, cut-ry0+2); ctx.clip();
+    drawBody(x, yT, pg.bottom, w, { face:null, now });
+    drawCheeseEdge(pg.cx, cut, w, 1, true);
+    ctx.restore();
+  };
+
+  // 아래에 남는 치즈 덩어리
+  ctx.save();
+  ctx.globalAlpha = al;
+  ctx.beginPath(); ctx.rect(x-w, cut, w*3, pg.bottom-cut+w); ctx.clip();
+  drawBody(x, yT, pg.bottom, w, { face:gradeFace(d), now });
+  ctx.restore();
+  ctx.save(); drawCheeseEdge(pg.cx, cut, w, al, false); ctx.restore();
+
+  // 왼쪽 쐐기 · 오른쪽 쐐기 · 윗동 뚜껑
+  piece(x-w*0.1, pg.cx, yT, -w*1.02*k, -w*0.30*k+w*1.05*k*k, -0.95*k, al);
+  piece(pg.cx, x+w*1.1, yT,  w*1.02*k, -w*0.20*k+w*0.98*k*k,  1.00*k, al);
+  piece(x-w*0.1, x+w*1.1, yT, w*0.10*sway*k, -w*1.45*k+w*1.55*k*k, 1.35*k*sway, al*0.98);
+}
+
+/* --- 허당 슈퍼맨 : 빌딩 파괴 — 층이 차례로 주저앉는다 --- */
+function drawCollapse(pg,d,t,now){
+  const w = pg.w, x = pg.cx-w/2, H = pg.bottom-pg.top;
+  const cut = clamp(S.arena.y + d.ny*S.arena.h, pg.top+H*0.14, pg.bottom-H*0.18);
+
+  if(t < 0.12){
+    const k = easeOut(t/0.12);
+    ctx.save();
+    ctx.translate(pg.cx, cut); ctx.scale(1+0.09*k, 1); ctx.translate(-pg.cx, -cut);
+    drawBody(x, pg.top, pg.bottom, w, { face:"shock", now });
+    ctx.restore();
+    ctx.save();
+    ctx.globalAlpha = 0.5*k; ctx.fillStyle = "#FFF6C7";
+    bodyPath(x, pg.top, pg.bottom, w); ctx.fill();
+    ctx.restore();
+    drawCrackFan(pg.cx, cut, w, 0.25+k*0.4, 3);
+    return;
+  }
+
+  const k = clamp((t-0.12)/0.66, 0, 1);
+  const al = 1 - Math.max(0,(t-0.82)/0.18)*0.9;
+  const FL = 5, fh = H/FL;
+
+  const lat = 1 - Math.min(1, Math.abs(d.u||0));
+
+  ctx.save();
+  ctx.globalAlpha = al;
+  for(let j=0;j<FL;j++){
+    const y0 = pg.bottom-(j+1)*fh, y1 = pg.bottom-j*fh;
+    const settle = clamp((k*1.55 - j*0.05)/0.5, 0, 1);
+    const e = easeIn(settle);
+    const dy = j*fh*0.62*e;
+    const dx = (j%2?1:-1)*w*0.07*e*lat;
+    const rot = (j%2?1:-1)*(0.03+0.02*(j===FL-1?2:0))*e*lat;
+    const pvx = pg.cx, pvy = y1;
+    ctx.save();
+    ctx.translate(pvx+dx, pvy+dy);
+    ctx.rotate(rot);
+    ctx.translate(-pvx, -pvy);
+    ctx.beginPath(); ctx.rect(x-w*0.2, y0+1, w*1.4, fh-2); ctx.clip();
+    drawBody(x, pg.top, pg.bottom, w, { face: j===0 ? gradeFace(d) : null, now });
+    // 층 경계 — 슬래브가 따로 논다
+    inkLine(Math.max(1.6, w*0.040), .92);
+    ctx.beginPath(); ctx.moveTo(x-1, y0+1.4); ctx.lineTo(x+w+1, y0+1.4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x-1, y1-1.4); ctx.lineTo(x+w+1, y1-1.4); ctx.stroke();
+    ctx.restore();
+    // 층 사이 먼지
+    if(settle>0.12 && settle<0.99){
+      ctx.save();
+      ctx.globalAlpha = al*0.34*(1-settle);
+      ctx.fillStyle = "#B9B6A8";
+      ctx.beginPath(); ctx.ellipse(pg.cx+dx*2, y0+2, w*(0.5+0.7*settle), w*0.11, 0, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+  }
+  // 바닥 먼지 구름
+  const dk = clamp((k-0.25)/0.6, 0, 1);
+  if(dk>0){
+    ctx.save();
+    ctx.globalAlpha = al*0.55*(1-dk*0.55);
+    for(let i=0;i<2;i++){
+      ctx.fillStyle = i ? "#D9D6C8" : "#C3C0B2";
+      ctx.beginPath();
+      ctx.ellipse(pg.cx+(i?1:-1)*w*0.85*dk, pg.bottom-w*0.05, w*(0.55+0.95*dk), w*(0.16+0.22*dk), 0, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/* --- 냥냥 펀치 : 우유팩 강타 — 팩이 찌그러지고 우유가 터져 흘러내린다 --- */
+function drawMilk(pg,d,t,now){
+  const w = pg.w, x = pg.cx-w/2;
+  const cut = clamp(S.arena.y + d.ny*S.arena.h, pg.top+w*0.85, pg.bottom-w*1.0);
+  const r = w*(0.26+0.22*easeOut(clamp(t*2.2,0,1)));
+  const al = 1 - Math.max(0,(t-0.82)/0.18)*0.85;
+  const sq = easeOut(clamp(t*3,0,1));
+  const wob = Math.sin(t*11)*0.012*(1-t);
+
+  ctx.save();
+  ctx.globalAlpha = al;
+  /* 맞은 팩이 옆으로 퍼지며 찌그러진다 */
+  ctx.translate(pg.cx, pg.bottom);
+  ctx.scale(1+0.075*sq+wob, 1-0.055*sq);
+  ctx.translate(-pg.cx, -pg.bottom);
+
+  /* 찌그러진 팩 (타원 홈) */
+  ctx.save();
+  ctx.beginPath();
+  rrPath(x, pg.top, w, pg.bottom-pg.top, Math.min(w*0.46,(pg.bottom-pg.top)/2));
+  ctx.ellipse(pg.cx, cut, r*1.18, r*0.90, 0, 0, TAU, true);
+  ctx.clip("evenodd");
+  drawBody(x, pg.top, pg.bottom, w, { face:gradeFace(d), now });
+  ctx.restore();
+
+  /* 홈 안쪽 — 흰 우유 단면 + 눌린 그늘 */
+  ctx.save();
+  bodyPath(x, pg.top, pg.bottom, w); ctx.clip();
+  ctx.beginPath(); ctx.ellipse(pg.cx, cut, r*1.18, r*0.90, 0, 0, TAU);
+  const gg = ctx.createLinearGradient(0, cut-r, 0, cut+r);
+  gg.addColorStop(0,"rgba(146,182,208,.97)");
+  gg.addColorStop(.32,"rgba(212,237,250,.99)");
+  gg.addColorStop(.64,"rgba(255,255,255,1)");
+  gg.addColorStop(1,"rgba(255,255,255,1)");
+  ctx.fillStyle = gg; ctx.fill();
+  inkLine(Math.max(1.6, w*0.038), .95); ctx.stroke();
+  /* 눌린 주름 */
+  ctx.globalAlpha = al*0.55;
+  inkLine(Math.max(1.1, w*0.022), .7);
+  for(let i=0;i<2;i++){
+    ctx.beginPath();
+    ctx.moveTo(pg.cx-r*1.0, cut+(i-0.35)*r*0.62);
+    ctx.quadraticCurveTo(pg.cx, cut+(i-0.15)*r*0.7, pg.cx+r*1.0, cut+(i-0.30)*r*0.58);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  /* 터진 우유 — 홈 둘레로 튀어나온 방울 */
+  const st = clamp((t-0.04)/0.32, 0, 1);
+  if(st > 0){
+    ctx.save();
+    const n = 6;
+    for(let i=0;i<n;i++){
+      const a = -Math.PI*0.72 + i*(Math.PI*1.44/(n-1));
+      const dk = r*(0.92+0.55*st)*(i%2?0.82:1.0);
+      const bx = pg.cx+Math.cos(a)*r*1.12, by = cut+Math.sin(a)*r*0.86;
+      const ex = pg.cx+Math.cos(a)*dk*1.30, ey = cut+Math.sin(a)*dk*1.02;
+      const rr2 = w*(0.055+0.020*(i%3));
+      ctx.beginPath();
+      ctx.ellipse((bx+ex)/2, (by+ey)/2, rr2*1.5, rr2*1.15, a, 0, TAU);
+      ctx.fillStyle = "#FFFFFF"; ctx.fill();
+      inkLine(Math.max(1, w*0.022), .9); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* 흘러내리는 우유 줄기 */
+  const rk = clamp((t-0.10)/0.55, 0, 1);
+  if(rk > 0){
+    ctx.save();
+    ctx.globalAlpha = al*0.97;
+    for(let i=0;i<3;i++){
+      const rx = pg.cx + (i-1)*w*0.26;
+      const len = (pg.bottom-cut)*rk*(0.75+0.12*i);
+      ctx.beginPath();
+      ctx.moveTo(rx-w*0.055, cut+r*0.55);
+      ctx.quadraticCurveTo(rx-w*0.075, cut+len*0.55, rx-w*0.045, cut+len);
+      ctx.quadraticCurveTo(rx, cut+len+w*0.09, rx+w*0.045, cut+len);
+      ctx.quadraticCurveTo(rx+w*0.075, cut+len*0.55, rx+w*0.055, cut+r*0.55);
+      ctx.closePath();
+      ctx.fillStyle = "#FFFFFF"; ctx.fill();
+      inkLine(Math.max(1.1, w*0.024), .9); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* 뜯겨 나간 팩 모서리 */
+  const ft = clamp((t-0.06)/0.42, 0, 1);
+  if(ft>0 && ft<1){
+    ctx.save();
+    ctx.globalAlpha = al*(1-ft*0.9);
+    ctx.translate(pg.cx-d.dir*w*0.62*ft, cut-w*0.55- w*0.75*ft*ft);
+    ctx.rotate(-ft*1.9*d.dir);
+    ctx.beginPath();
+    ctx.moveTo(-w*0.16, w*0.10); ctx.lineTo(w*0.16, w*0.10); ctx.lineTo(0, -w*0.15);
+    ctx.closePath();
+    ctx.fillStyle = "#FFFFFF"; ctx.fill();
+    inkLine(Math.max(1.4, w*0.03), .95); ctx.stroke();
+    ctx.restore();
+  }
+
+  /* 바닥에 고인 우유 */
+  if(t > 0.26){
+    const pk = clamp((t-0.26)/0.45, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = al*0.95;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.ellipse(pg.cx, pg.bottom-w*0.03, w*(0.42+0.85*pk), w*(0.07+0.11*pk), 0, 0, TAU);
+    ctx.fill();
+    inkLine(Math.max(1.2, w*0.026), .9); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/* --- 외계인 UFO : 달 분화구 — 표면이 파이고 초록빛 테두리가 남는다 --- */
+function drawCrater(pg,d,t,now){
+  const w = pg.w, x = pg.cx-w/2;
+  const cut = clamp(S.arena.y + d.ny*S.arena.h, pg.top+w*0.85, pg.bottom-w*0.85);
+  const rr2 = w*(d.grade==="perfect"?0.56:d.grade==="normal"?0.45:0.33)*easeOut(clamp(t*2.6,0,1));
+  const al = 1 - Math.max(0,(t-0.84)/0.16)*0.85;
+
+  ctx.save();
+  ctx.globalAlpha = al;
+  ctx.translate(pg.cx, pg.bottom);
+  ctx.rotate(d.side*0.020*Math.sin(Math.min(1,t*1.6)*Math.PI));
+  ctx.translate(-pg.cx, -pg.bottom);
+
+  // 파인 달 표면
+  ctx.save();
+  ctx.beginPath();
+  rrPath(x, pg.top, w, pg.bottom-pg.top, Math.min(w*0.46,(pg.bottom-pg.top)/2));
+  ctx.arc(pg.cx, cut, rr2, 0, TAU, true);
+  ctx.clip("evenodd");
+  drawBody(x, pg.top, pg.bottom, w, { face:gradeFace(d), now });
+  ctx.restore();
+
+  // 분화구 테두리 융기 (밝은 링)
+  ctx.save();
+  bodyPath(x, pg.top, pg.bottom, w); ctx.clip();
+  ctx.strokeStyle = "rgba(255,255,255,.55)";
+  ctx.lineWidth = Math.max(2, w*0.07);
+  ctx.beginPath(); ctx.arc(pg.cx, cut, rr2*1.10, 0, TAU); ctx.stroke();
+  ctx.restore();
+
+  // 분화구 안 (달 표면 실루엣 밖으로 새지 않게 클립)
+  ctx.save();
+  bodyPath(x, pg.top, pg.bottom, w); ctx.clip();
+  ctx.beginPath(); ctx.arc(pg.cx, cut, rr2, 0, TAU);
+  const gg = ctx.createRadialGradient(pg.cx+rr2*0.18, cut+rr2*0.20, rr2*0.06, pg.cx, cut, rr2);
+  gg.addColorStop(0,"#3E4859");
+  gg.addColorStop(.58,"#66718A");
+  gg.addColorStop(1,"#8B96A9");
+  ctx.fillStyle = gg; ctx.fill();
+  ctx.strokeStyle = "#9BE94F"; ctx.lineWidth = Math.max(2, w*0.055); ctx.stroke();
+  // 안쪽 작은 분화구
+  ctx.fillStyle = "rgba(30,38,50,.55)";
+  for(const q of [[-0.30,-0.12,0.16],[0.22,0.30,0.13],[0.34,-0.26,0.10]]){
+    ctx.beginPath(); ctx.ellipse(pg.cx+q[0]*rr2, cut+q[1]*rr2, rr2*q[2], rr2*q[2]*0.8, .25, 0, TAU); ctx.fill();
+  }
+  // 초록 발광
+  ctx.globalAlpha = al*0.45*(0.4+0.6*Math.abs(Math.sin(t*6)));
+  ctx.strokeStyle = "#D9FFB8"; ctx.lineWidth = Math.max(1.2, w*0.026);
+  ctx.beginPath(); ctx.arc(pg.cx, cut, rr2*0.92, 0, TAU); ctx.stroke();
+  ctx.restore();
+
+  // 충격 링 + 튀는 달 먼지
+  const rk = clamp((t-0.02)/0.55, 0, 1);
+  if(rk < 1){
+    ctx.save();
+    ctx.globalAlpha = (1-rk)*0.7;
+    ctx.strokeStyle = "#9BE94F"; ctx.lineWidth = Math.max(1.2, w*0.04*(1-rk));
+    ctx.beginPath();
+    ctx.ellipse(pg.cx, cut, rr2*(1+1.5*rk), rr2*(0.75+1.15*rk), 0, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/* 뼈 골절면 (up=true 면 위쪽으로 꺾인 면) */
+function drawBoneBreak(cx, y, w, up, alpha){
+  const sk = SKINS[S.skin];
+  const x0 = cx-w*0.56, ww = w*1.12, h = w*0.17, n = 4;
+  ctx.save();
+  ctx.globalAlpha = alpha==null?1:alpha;
+  ctx.beginPath();
+  ctx.moveTo(x0, y);
+  for(let i=0;i<n;i++){
+    const xa = x0+ww*(i+0.5)/n;
+    ctx.lineTo(xa, y + (up?-1:1)*w*0.075*(i%2?1:0.3));
+    ctx.lineTo(x0+ww*(i+1)/n, y);
+  }
+  ctx.lineTo(x0+ww, y+(up?-h:h));
+  ctx.lineTo(x0, y+(up?-h:h));
+  ctx.closePath();
+  ctx.fillStyle = sk.light; ctx.fill();
+  inkLine(Math.max(1.3, w*0.028), .95); ctx.stroke();
+  // 골수
+  ctx.beginPath();
+  ctx.ellipse(cx, y+(up?-h*0.52:h*0.52), ww*0.30, h*0.34, 0, 0, TAU);
+  ctx.fillStyle = "#F2A0A8"; ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = Math.max(1, w*0.022); ctx.stroke();
+  ctx.restore();
+}
+
+/* --- 시바견 로켓 : 뼈다귀 폭격 — 뼈가 골절되고 위동이 돌며 날아간다 --- */
+function drawBone(pg,d,t,now){
+  const w = pg.w, x = pg.cx-w/2;
+  const cut = clamp(S.arena.y + d.ny*S.arena.h, pg.top+w*1.25, pg.bottom-w*1.25);
+
+  if(t < 0.13){
+    const k = easeOut(t/0.13);
+    ctx.save();
+    ctx.translate(pg.cx, cut);
+    ctx.scale(1+0.12*k, 1-0.05*k);
+    ctx.translate(-pg.cx, -cut);
+    ctx.translate(Math.sin(t*150)*2.4*(1-k), 0);
+    drawBody(x, pg.top, pg.bottom, w, { face:"shock", now });
+    ctx.restore();
+    drawCrackFan(pg.cx, cut, w, 0.2+k*0.4, 3);
+    return;
+  }
+
+  const k = easeOut(clamp((t-0.13)/0.5, 0, 1));
+  const al = 1 - Math.max(0,(t-0.76)/0.24)*0.92;
+
+  // 아래 뼈
+  ctx.save();
+  ctx.globalAlpha = al;
+  ctx.beginPath(); ctx.rect(x-w, cut, w*3, pg.bottom-cut+w); ctx.clip();
+  drawBody(x, pg.top, pg.bottom, w, { face:gradeFace(d), now });
+  ctx.restore();
+  ctx.save(); drawBoneBreak(pg.cx, cut, w, false, al); ctx.restore();
+
+  // 위동: 세 조각으로 부서져 돌며 날아간다
+  const bands = [
+    { a:-0.34, b:0.36, dx:-1.15, dy:-1.15, rot:-1.9 },
+    { a: 0.18, b:0.70, dx: 0.10, dy:-1.55, rot: 1.5 },
+    { a: 0.52, b:1.20, dx: 1.10, dy:-1.00, rot: 2.5 }
+  ];
+  for(const bd of bands){
+    const rx0 = x + bd.a*w, rx1 = x + bd.b*w;
+    const pvx = (rx0+rx1)/2, pvy = cut;
+    ctx.save();
+    ctx.globalAlpha = al*(1-0.45*k);
+    ctx.translate(pvx + bd.dx*w*k, pvy + bd.dy*w*k + w*0.40*k*k);
+    ctx.rotate(bd.rot*k*d.dir);
+    ctx.translate(-pvx, -pvy);
+    ctx.beginPath(); ctx.rect(rx0, pg.top-w, rx1-rx0, cut-pg.top+w); ctx.clip();
+    drawBody(x, pg.top, pg.bottom, w, { face:null, now });
+    drawBoneBreak(pg.cx, cut, w, true, 1);
+    ctx.restore();
+  }
 }
 
 /* ============================================================
@@ -2453,6 +3032,31 @@ function burstFor(type, x, y, dir, grade){
     addParts(LOW?7:12, x, y, { skin:S.skin, spread:2.5, dy:-1.2, size:Math.max(6, pillarGeom().w*0.23), life:950, shape:"chunk", colors:[sk.base, sk.flesh, sk.deep, sk.base], grav:1.1 });
     addParts(LOW?8:18, x, y, { skin:S.skin, spread:4.6, size:3.4, life:700, shape:"shard", colors:[sk.light, sk.flesh, "#FFC94A","#FFFFFF"], grav:1.0 });
     addParts(LOW?6:14, x, y, { skin:S.skin, spread:2.4, size:2.2, life:560, shape:"spark", colors:[sk.c1, "#FFFFFF", "#FFC94A"], grav:.15 });
+  }else if(type==="cheese"){
+    /* 치즈 박살 — 노란 큐브 부스러기 */
+    addParts(LOW?8:14, x, y, { skin:S.skin, spread:3.4, dy:-1.0, size:Math.max(5, pillarGeom().w*0.19), life:900, shape:"chunk", colors:[sk.flesh, "#FFE9A3", sk.fleshDeep], grav:1.15 });
+    addParts(LOW?8:16, x, y, { skin:S.skin, spread:4.2, size:2.8, life:640, shape:"shard", colors:["#FFF6C7", sk.flesh, "#FFFFFF"], grav:1.0 });
+    addParts(10, x, y, { skin:S.skin, spread:2.6, size:1.9, life:560, shape:"dot", colors:[sk.seed, sk.fleshDeep], grav:1.4 });
+  }else if(type==="collapse"){
+    /* 빌딩 파괴 — 콘크리트 조각 + 먼지 */
+    addParts(LOW?7:13, x, y, { skin:S.skin, spread:2.8, dy:-0.6, size:Math.max(6, pillarGeom().w*0.24), life:1000, shape:"chunk", colors:[sk.base, sk.deep, "#B9B6A8"], grav:1.3 });
+    addParts(LOW?8:18, x, y, { skin:S.skin, spread:3.8, size:3.0, life:760, shape:"shard", colors:[sk.light, "#D9D6C8", "#FFFFFF"], grav:1.0 });
+    addParts(10, x, y, { skin:S.skin, spread:2.2, vy:.6, size:7, life:1100, shape:"dot", colors:["rgba(185,182,168,.55)","rgba(217,214,200,.5)"], grav:.15 });
+  }else if(type==="milk"){
+    /* 우유팩 강타 — 흰 우유 방울 + 팩 조각 */
+    addParts(LOW?9:16, x, y, { skin:S.skin, spread:3.6, vx:1.6, vy:-1.8, size:3.4, life:820, shape:"drop", colors:["#FFFFFF","#E8F6FD","#CDE8F6"], grav:1.5 });
+    addParts(10, x, y, { skin:S.skin, spread:4.6, size:2.6, life:620, shape:"spark", colors:["#FFFFFF","#DCF1FD"], grav:.4 });
+    addParts(6, x, y, { skin:S.skin, spread:2.0, dy:-1.4, size:4.2, life:900, shape:"chunk", colors:["#FFFFFF","#DCF1FD"], grav:1.0 });
+  }else if(type==="crater"){
+    /* 달 분화구 — 달 조각 + 초록 빛 */
+    addParts(LOW?8:15, x, y, { skin:S.skin, spread:3.6, size:3.2, life:900, shape:"chunk", colors:["#6E7A8C","#8B96A9","#4B5566"], grav:1.35 });
+    addParts(LOW?8:16, x, y, { skin:S.skin, spread:4.2, size:2.5, life:720, shape:"spark", colors:["#9BE94F","#D9FFB8","#FFFFFF"], grav:.25 });
+    addParts(6, x, y, { skin:S.skin, spread:2.0, vy:-1.5, size:2.6, life:820, shape:"star", colors:["#D9FFB8","#FFFFFF"], grav:.2 });
+  }else if(type==="bone"){
+    /* 뼈다귀 폭격 — 뼛조각 + 골수 */
+    addParts(LOW?7:13, x, y, { skin:S.skin, spread:3.2, size:3.0, life:900, shape:"chunk", colors:["#FFFDF6","#EFDFBE","#D5C098"], grav:1.2 });
+    addParts(8, x, y, { skin:S.skin, spread:3.6, size:2.4, life:760, shape:"shard", colors:["#FFFFFF","#F2A0A8"], grav:1.1 });
+    addParts(6, x, y, { skin:S.skin, spread:2.2, size:2.0, life:680, shape:"drop", colors:["#F2A0A8","#E88C96"], grav:1.5 });
   }else{
     addParts(12, x, y, { skin:S.skin, spread:1.5, vy:1.8, size:3.2, life:800, shape:"drop", colors:[sk.flesh, sk.fleshDeep, sk.base], grav:1.7 });
     addParts(6, x, y, { skin:S.skin, spread:2.4, size:2.2, life:660, shape:"dot", colors:[sk.flesh], grav:1.3 });
@@ -2561,11 +3165,11 @@ function fireDemo(now){
   const phi = MODES[S.mode].phi[0];
   const tg = tangent(S.mode, phi);
   G.dmg = { type:t, ny:0.5, dir: tg.dx >= 0 ? 1 : -1, t0:now,
-            dur: t==="melt"?1150 : t==="glam"?1500 : 1000,
+            dur: fxDur(t),
             grade:"perfect", u:0, center:true, side:1 };
   burstFor(t, pg.cx, pg.cy, G.dmg.dir, "perfect");
   G.flash = 0.6;
-  if(actx) sHit(t, S.skin);
+  if(actx && !S.muted) sHit(t, S.skin, "perfect");
 }
 function updateDemo(now){
   const mode = S.mode, phi = MODES[mode].phi[0];
@@ -2667,7 +3271,6 @@ function startGame(){
   if(S.challenge){
     S.mode = S.challenge.mode || "straight";
     S.skin = S.challenge.skin || S.skin;
-    S.fx = S.challenge.fx || "auto";
     S.mission = S.challenge.mission;
     if(ROUND_GAPS[S.challenge.rounds.length]){ S.rounds = S.challenge.rounds.length; S.gaps = ROUND_GAPS[S.rounds]; }
   }else{
@@ -2769,11 +3372,11 @@ function stopRound(t){
     const hitX = pg.cx + u*pg.w*0.5;
     G.recoil = { t0:performance.now(), dur:560 };
     G.dmg = { type:fx, ny:(cutY-A.y)/A.h, dir, t0:performance.now(),
-              dur: fx==="melt"?1150 : fx==="glam"?1500 : 1000,
+              dur: fxDur(fx),
               grade, u, center, side: u<0?-1:1 };
     burstFor(fx, hitX, cutY, dir, grade);
     G.flash = err<=20 ? .85 : .6;
-    sHit(fx, S.skin);
+    sHit(fx, S.skin, grade);
     buzz(err<=20 ? 18 : 12);
     popup(word+" "+fmt(err)+"초", hitX, Math.max(S.arena.y+26, cutY-78), err<=20 ? "#7FA611" : INK);
   }else{
@@ -2855,8 +3458,7 @@ function renderResult(){
   const me = S.finalMs, c = S.challenge, abs = absAll(S.results);
   $("resScore").textContent = fmt(me);
   $("titleChip").textContent = titleOf(me);
-  const fxn = fxType()==="slice" ? "싹둑" : fxType()==="burst" ? "쾅" : "스르르";
-  $("comboLine").textContent = MODES[S.mode].name + " · " + SKINS[S.skin].name + " · " + fxn;
+  $("comboLine").textContent = MODES[S.mode].name + " · " + SKINS[S.skin].name + " · " + SKINS[S.skin].fxName;
 
   const stamp = $("stamp"), sub = $("resSub"), vs = $("vsbox");
   let outcome = "solo";
@@ -2969,7 +3571,8 @@ function renderHome(){
   if(c){
     banner.classList.add("on");
     $("chalWho").textContent = (c.name ? c.name+"님의 도전장" : "친구 도전장") + (c.mission!=="none" ? " · "+MISSIONS[c.mission] : "");
-    $("chalSub").textContent = (MODES[c.mode]||MODES.straight).name + " 궤적 · " + (SKINS[c.skin]||SKINS.classic).name + " · 이 기록보다 안쪽에서 멈추면 이김";
+    const csk = SKINS[c.skin] || SKINS.classic;
+    $("chalSub").textContent = (MODES[c.mode]||MODES.straight).name + " 궤적 · " + csk.name + " " + csk.fxName + " · 이 기록보다 안쪽에서 멈추면 이김";
     $("chalScore").textContent = fmt(c.score)+"초";
     $("heroTitle").innerHTML = "이 기록<br><em>이길 수 있어?</em>";
     $("heroSub").innerHTML = "규칙은 똑같아요. 가운데서 멈추면 끝.<br><b>"+S.rounds+"라운드</b>로 겨뤄요.";
@@ -3007,16 +3610,13 @@ function paintModeUI(){
   document.querySelectorAll("#modeGrid .mcard").forEach(b=>{
     b.setAttribute("aria-pressed", b.getAttribute("data-m")===S.mode ? "true":"false");
   });
-  document.querySelectorAll("#fxRow .fx").forEach(b=>{
-    b.setAttribute("aria-pressed", b.getAttribute("data-fx")===S.fx ? "true":"false");
-  });
   document.querySelectorAll("#skinRow .skin").forEach(b=>{
     b.setAttribute("aria-pressed", b.getAttribute("data-sk")===S.skin ? "true":"false");
   });
   const sk = SKINS[S.skin];
   if(sk){
     $("skinBarName").textContent = sk.name;
-    $("skinBarSub").textContent = sk.tier==="premium" ? "프리미엄 · 체험 중" : "무료 스킨 · "+MODES[S.mode].desc;
+    $("skinBarSub").textContent = sk.fxName + " · " + MODES[S.mode].desc;
   }
 }
 
@@ -3104,10 +3704,9 @@ function buildSkinRow(){
     const b = document.createElement("button");
     b.className = "skin"; b.setAttribute("data-sk", id);
     b.setAttribute("aria-pressed", id===S.skin ? "true":"false");
-    b.setAttribute("aria-label", sk.full + (sk.tier==="premium" ? " (프리미엄 체험)" : ""));
+    b.setAttribute("aria-label", sk.full + " · " + sk.fxName + " (무료)");
     b.innerHTML = '<canvas width="152" height="76"></canvas><b>'+sk.name+'</b>'
-      + '<span class="bg '+(sk.tier==="premium"?"prem":"free")+'">'+(sk.tier==="premium"?"PRO":"FREE")+'</span>'
-      + (sk.tier==="premium" ? '<span class="lock"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 00-5 5v3H6a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2v-8a2 2 0 00-2-2h-1V7a5 5 0 00-5-5zm3 8H9V7a3 3 0 016 0z"/></svg></span>' : "");
+      + '<span class="ft">'+sk.fxName+'</span>';
     row.appendChild(b);
   }
 }
@@ -3133,6 +3732,20 @@ function closeDrawer(){
   setTimeout(()=>{ if(!drawerOpen) $("scrim").hidden = true; }, 260);
   computeArena(true);
 }
+/* QA 전용(?qa=1): 세트별 타격 연출을 결정적으로 재생 */
+function qaImpact(sid, grade, u){
+  if(SKINS[sid]) S.skin = sid;
+  const pg = pillarGeom();
+  const g = grade || "perfect", uu = (u==null?0:u);
+  const cutY = pg.cy;
+  G.dmg = { type: skinFx(), ny:(cutY-S.arena.y)/S.arena.h, dir:1,
+            t0:performance.now(), dur: fxDur(skinFx()),
+            grade:g, u:uu, center:Math.abs(uu)<=0.34, side: uu<0?-1:1 };
+  burstFor(skinFx(), pg.cx+uu*pg.w*0.5, cutY, 1, g);
+  G.flash = .8;
+  paintSwatch(); paintModeUI();
+  return { skin:S.skin, fx:skinFx(), name:SKINS[S.skin].fxName };
+}
 function restartDemo(){
   S.demoStart = performance.now(); S.demoFired = false;
   G.dmg = null; G.trail.length = 0; G.appearAt = performance.now();
@@ -3149,14 +3762,9 @@ function selectMode(m){
 function selectSkin(id){
   if(!SKINS[id]) return;
   S.skin = id; savePrefs(); paintModeUI(); paintSwatch(); restartDemo();
-  track("skin_select", {});
-  if(SKINS[id].tier==="premium") toast("프리미엄 스킨 체험 중 · 정식 출시 때 열려요");
+  track("skin_select", { effect: skinFx() });
 }
-function selectFx(f){
-  if(!FXS[f]) return;
-  S.fx = f; savePrefs(); paintModeUI(); restartDemo();
-  track("effect_select", {});
-}
+
 
 /* ---------- 판 수 ---------- */
 function setRounds(n, silent){
@@ -3240,6 +3848,7 @@ function paintSoundBtn(){
 function boot(){
   loadPrefs();
   try{ S.muted = localStorage.getItem(LS_MUTE) === "1"; }catch(e){}
+  bindAudioUnlock();
   buildSkinRow();
   paintSoundBtn();
   resize();
@@ -3252,7 +3861,6 @@ function boot(){
   if(S.challenge){
     S.mode = S.challenge.mode;
     S.skin = S.challenge.skin;
-    S.fx = S.challenge.fx;
     setRounds(S.challenge.rounds.length, true);
   }
   paintRoundUI();
@@ -3295,10 +3903,6 @@ function boot(){
     const b = e.target.closest(".skin"); if(!b) return;
     selectSkin(b.getAttribute("data-sk"));
   });
-  $("fxRow").addEventListener("click", e=>{
-    const b = e.target.closest(".fx"); if(!b) return;
-    selectFx(b.getAttribute("data-fx"));
-  });
   $("chips").addEventListener("click", e=>{
     const b = e.target.closest(".chip"); if(!b) return;
     S.mission = b.getAttribute("data-m");
@@ -3338,7 +3942,7 @@ function boot(){
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>resize()).catch(()=>{});
   setTimeout(resize, 300);
   setTimeout(resize, 1000);
-  if(window.__nxQA){ window.__ddal = { S, G, pathAt, crossError, MODES, SKINS, ROUND_GAPS, setRounds, buildUrl, parseChallenge, _dbg:{ drawSlice, drawBurst, drawMelt, drawChip, drawGlam, drawPillar, drawBody, drawCharacter, drawHumanFace, pillarGeom, drawBG, paintKnife, paintSkinIcon, charSize } }; }
+  if(window.__nxQA){ window.__ddal = { S, G, pathAt, crossError, MODES, SKINS, FXS, ROUND_GAPS, setRounds, buildUrl, parseChallenge, skinFx, qaImpact, _dbg:{ drawSlice, drawBurst, drawMelt, drawChip, drawGlam, drawPillar, drawBody, drawCharacter, drawHumanFace, pillarGeom, drawBG, paintKnife, paintSkinIcon, charSize, sHit, unlockAudio, getAudio:()=>actx?{state:actx.state, sr:actx.sampleRate}:null } }; }
 }
 
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
