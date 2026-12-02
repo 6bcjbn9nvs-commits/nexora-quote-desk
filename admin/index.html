@@ -292,6 +292,7 @@ main{max-width:var(--maxw); margin:0 auto; padding:0 20px}
 .copy:hover{color:var(--mint); border-color:var(--mint-line); background:#12211F}
 
 .gen{padding:18px; border-top:1px solid var(--line); background:rgba(8,13,22,.35)}
+.vault-note{margin:0; padding:0 16px 14px; font-size:11.5px; color:var(--dim); line-height:1.6}
 .gen h4{margin:0 0 4px; font-size:13px; letter-spacing:-.01em}
 .gen p.hint{margin:0 0 12px; font-size:11.5px; color:var(--dim)}
 .gen-in{display:flex; gap:8px}
@@ -694,39 +695,16 @@ footer a:hover{color:var(--mint)}
       </div>
 
       <div class="card">
-        <div class="code-item">
-          <div class="meta">
-            <code>NEXORA-2026</code>
-            <span class="use">대표님 · 테스트 전용 마스터 코드 · 영구 유효</span>
+        <div id="codeList" aria-live="polite">
+          <div class="code-item">
+            <div class="meta">
+              <code style="color:var(--dim);letter-spacing:.18em">••••••••</code>
+              <span class="use">코드 목록을 불러오는 중…</span>
+            </div>
           </div>
-          <span class="hash">68dc9872</span>
-          <span class="pill live" style="height:22px"><i></i>등록됨</span>
-          <button class="copy" data-copy="NEXORA-2026" aria-label="NEXORA-2026 복사">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a1 1 0 0 0-1 1v9"/></svg>
-          </button>
         </div>
-        <div class="code-item">
-          <div class="meta">
-            <code>KMONG-KIT-39</code>
-            <span class="use">크몽 구매자 배포용 · 39,000원 Kit</span>
-          </div>
-          <span class="hash">7ec56f7f</span>
-          <span class="pill live" style="height:22px"><i></i>등록됨</span>
-          <button class="copy" data-copy="KMONG-KIT-39" aria-label="KMONG-KIT-39 복사">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a1 1 0 0 0-1 1v9"/></svg>
-          </button>
-        </div>
-        <div class="code-item">
-          <div class="meta">
-            <code>GUMROAD-KIT-27</code>
-            <span class="use">Gumroad 구매자 배포용 · $27 Kit</span>
-          </div>
-          <span class="hash">fba29f59</span>
-          <span class="pill live" style="height:22px"><i></i>등록됨</span>
-          <button class="copy" data-copy="GUMROAD-KIT-27" aria-label="GUMROAD-KIT-27 복사">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a1 1 0 0 0-1 1v9"/></svg>
-          </button>
-        </div>
+
+        <p class="vault-note">코드 목록은 마스터 비밀번호로 암호화되어 저장됩니다. 로그인 전에는 페이지 소스에도 코드가 나타나지 않습니다.</p>
 
         <div class="gen">
           <h4>FNV-1a 해시 생성기</h4>
@@ -878,10 +856,18 @@ footer a:hover{color:var(--mint)}
   var PASS_HASH = "9a3c67f0b82b9138968eb23f13853d8daba450308110310b36dece54b57ca0d6";
   /* crypto.subtle 이 없는 환경에서만 쓰는 대체 해시(같은 비밀번호에 대해 동일한 값) */
   var PASS_SOFT = "c3c43c5c050c9d9885bc7c00cfad2c84c3c43c5c050c9d9885bc7c00cfad2c84";
+  /* 액세스 코드 목록은 평문으로 페이지에 싣지 않는다. 마스터 비밀번호에서 유도한 키로 복호화한다. */
+  var VLT = {
+    salt: "F3D3/M8ZS3KRjnLZNabDfA==",
+    iv: "5nlfFbm9pVJdeYun",
+    ct: "+fC3e+s3D52BxS1eejUe8Q0iAEFngmb88IbaaaZ4eVuUutWHl0kHEMy2ijjai1FnmnDtc2fPMXIiv6a6GBh4+T11LVFptTUJrmHsFWzIULMYsR/JAbesWsCH41UOncNyNllZwqrbzKlVsxFDQvQMCxk4VxleYcTl2qX7ibeJjJ53ujIAs1uDlXpvxs+D0oSpOJ+uXrp5APBsa/2nDGgEhletL/dg2BxzBHIqsW2gsHiUzfdz6AK1jqPtrdODCKpgz21vMGQMK0rJIn58kaeEtcJaZVQGrXPJcueaGKnTzyDTeVYGMRokxSoe6/aje6vXMkYiJ4OwpsJqxG3v1/koubL/hq+Vq/2yyBRBimWKuw5ykRL+CF92BYaBVhNKPnF8LpNF"
+  };
+  var KEY_STORE = "nx_admin_key_v1";
+  var pendingPw = null;
   var KNOWN = {
-    "68dc9872": "NEXORA-2026",
-    "7ec56f7f": "KMONG-KIT-39",
-    "fba29f59": "GUMROAD-KIT-27"
+    "68dc9872": "대표님 마스터 코드",
+    "7ec56f7f": "크몽 구매자 코드",
+    "fba29f59": "Gumroad 구매자 코드"
   };
 
   function $(id) { return document.getElementById(id); }
@@ -979,6 +965,8 @@ footer a:hover{color:var(--mint)}
     document.body.classList.add("in");
     window.scrollTo(0, 0);
     runLiveCheck();
+    unlockCodes(pendingPw);
+    pendingPw = null;
   }
 
   function remembered() {
@@ -1002,6 +990,7 @@ footer a:hover{color:var(--mint)}
       btn.disabled = false;
       btn.textContent = "콘솔 열기";
       if (h === PASS_HASH || h === PASS_SOFT) {
+        pendingPw = v;
         var keep = true;
         try { localStorage.setItem(SESSION_KEY, PASS_HASH); } catch (e) { keep = false; }
         if (!keep) toast("이 브라우저에서는 자동 로그인이 유지되지 않습니다");
@@ -1018,7 +1007,7 @@ footer a:hover{color:var(--mint)}
   });
 
   $("logout").addEventListener("click", function () {
-    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem(KEY_STORE); } catch (e) {}
     app.hidden = true;
     gate.hidden = false;
     pw.value = "";
@@ -1026,6 +1015,91 @@ footer a:hover{color:var(--mint)}
     window.scrollTo(0, 0);
     setTimeout(function () { try { pw.focus({ preventScroll: true }); } catch (e) {} }, 120);
   });
+
+  /* ---------- 라이선스 코드 복호화 ---------- */
+  function b64ToBuf(s) {
+    var bin = atob(s), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+  function bufToB64(buf) {
+    var b = new Uint8Array(buf), s = "";
+    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s);
+  }
+  function deriveVaultKey(password) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"])
+      .then(function (base) {
+        return crypto.subtle.deriveBits(
+          { name: "PBKDF2", salt: b64ToBuf(VLT.salt), iterations: 210000, hash: "SHA-256" },
+          base, 256);
+      })
+      .then(function (bits) { return crypto.subtle.importKey("raw", bits, "AES-GCM", true, ["decrypt"]); });
+  }
+  function storedVaultKey() {
+    try {
+      var raw = localStorage.getItem(KEY_STORE);
+      if (!raw) return Promise.resolve(null);
+      return crypto.subtle.importKey("raw", b64ToBuf(raw), "AES-GCM", false, ["decrypt"]);
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function renderCodes(list) {
+    var box = $("codeList");
+    if (!box) return;
+    box.textContent = "";
+    list.forEach(function (it) {
+      var row = document.createElement("div"); row.className = "code-item";
+      var meta = document.createElement("div"); meta.className = "meta";
+      var code = document.createElement("code"); code.textContent = it.c;
+      var use = document.createElement("span"); use.className = "use"; use.textContent = it.u;
+      meta.appendChild(code); meta.appendChild(use);
+      var hash = document.createElement("span"); hash.className = "hash"; hash.textContent = it.h;
+      var pill = document.createElement("span"); pill.className = "pill live"; pill.style.height = "22px";
+      pill.appendChild(document.createElement("i"));
+      pill.appendChild(document.createTextNode("등록됨"));
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "copy";
+      btn.setAttribute("data-copy", it.c);
+      btn.setAttribute("aria-label", it.c + " 복사");
+      btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a1 1 0 0 0-1 1v9"/></svg>';
+      row.appendChild(meta); row.appendChild(hash); row.appendChild(pill); row.appendChild(btn);
+      box.appendChild(row);
+    });
+  }
+  function codeError(msg) {
+    var box = $("codeList");
+    if (!box) return;
+    box.textContent = "";
+    var row = document.createElement("div"); row.className = "code-item";
+    var meta = document.createElement("div"); meta.className = "meta";
+    var use = document.createElement("span"); use.className = "use";
+    use.style.color = "var(--amber)";
+    use.textContent = msg;
+    meta.appendChild(use); row.appendChild(meta); box.appendChild(row);
+  }
+  function unlockCodes(password) {
+    if (!window.crypto || !window.crypto.subtle) {
+      codeError("이 브라우저에서는 코드 암호화를 지원하지 않습니다. 다른 브라우저에서 열어 주세요.");
+      return;
+    }
+    var step = password ? deriveVaultKey(password).then(function (k) {
+      /* 같은 탭에서 다시 열 때를 위해 복호화 키만 로컬에 보관한다 */
+      return crypto.subtle.exportKey("raw", k).catch(function () { return null; }).then(function (raw) {
+        if (raw) { try { localStorage.setItem(KEY_STORE, bufToB64(raw)); } catch (e) {} }
+        return k;
+      });
+    }) : storedVaultKey();
+
+    step.then(function (key) {
+      if (!key) throw new Error("no-key");
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBuf(VLT.iv) }, key, b64ToBuf(VLT.ct));
+    }).then(function (buf) {
+      renderCodes(JSON.parse(new TextDecoder().decode(buf)));
+    }).catch(function () {
+      codeError("코드를 불러오지 못했습니다. 로그아웃 후 다시 로그인해 주세요.");
+    });
+  }
 
   /* ---------- 실시간 라이브 점검 ---------- */
   var LIVE_PATHS = ["/kit-ko/", "/kit-en/", "/lite-ko/", "/b2b/", "/settle/", "/play/"];
@@ -1093,7 +1167,7 @@ footer a:hover{color:var(--mint)}
     genOut.textContent = h;
     genCopy.setAttribute("data-copy", h);
     if (KNOWN[h]) {
-      genState.textContent = KNOWN[h] + " · Kit 등록됨";
+      genState.textContent = KNOWN[h] + " · Kit에 등록됨";
       genState.style.color = "";
     } else {
       genState.textContent = "미등록 — Kit HASHES 배열에 추가 필요";
