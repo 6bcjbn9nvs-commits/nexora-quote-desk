@@ -602,6 +602,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column;padding-top:6px}
     });
 
     $("nameInput").value = c && c.name ? c.name : "";
+    $("btnShare").textContent = c ? "내 기록으로 역도전 보내기" : "친구한테 도전장 보내기";
   }
 
   function shareText(scoreMs){ return "나 " + fmt(scoreMs) + "초 나왔는데, 이거 이길 수 있어?"; }
