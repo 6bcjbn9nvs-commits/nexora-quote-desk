@@ -20,6 +20,7 @@
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <meta property="og:site_name" content="Nexora Labs">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -77,10 +78,9 @@
 </script>
 <style>
 /* =========================================================================
-   Nexora Labs · /b2b/ — 2026-11-30 메인(nexoralabs.kr) 토큰에 맞춘 재정비
+   Nexora Labs · /b2b/ 시안 (2026-12-02)
+   · 메인(/)의 라이트 톤·SVG 아이콘·미니 UI 목업 언어를 그대로 가져왔다.
    · 색은 전부 hex로 고정. OS 라이트/다크 어느 쪽에서도 색이 바뀌지 않는다.
-   · 메인 랜딩과 같은 리듬: 종이빛 히어로(줄자 눈금) → 회색/흰 섹션 교차
-                       → 다크 CTA 밴드 → 다크 푸터
    ========================================================================= */
 :root{
   color-scheme:light;
@@ -98,20 +98,18 @@
   --sh2:0 18px 44px -26px rgba(12,26,23,.36),0 4px 12px rgba(12,26,23,.05);
   --sh3:0 44px 96px -44px rgba(9,26,20,.46),0 14px 34px -22px rgba(9,26,20,.28);
   --maxw:1164px;
-  --font:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 @supports (color-scheme: only light){:root{color-scheme:only light}}
-/* OS 다크모드 방어 — 색은 위에서 hex로 고정했고, 주요 표면을 한 번 더 못 박는다. */
 @media (prefers-color-scheme: dark){
   :root{color-scheme:light}
   html,body{background:#FFFFFF;color:#28322F}
-  .hd,.sheet,.cmp,.pcard,.sitem,.fit-card,.faq details,.mbar{background-color:#FFFFFF}  .step .sn{background-color:#FFFFFF}
+  .hd,.sheet,.cmp,.pcard,.sitem,.fit-card,.faq details,.mbar,.ba,.wcard,.flow,.gauge{background-color:#FFFFFF}
+  .step .sn{background-color:#FFFFFF}
   .sec.tint{background-color:#F7F8F4}
-  .cmp-col{background-color:#F7F8F4}
-  .cmp-col.best{background-color:#F4FBF8}
+  .price-l{background-color:#0C1A17}
   .final{background-color:#0C1418}
   footer{background-color:#08100E}
-  .price-l{background-color:#0C1A17}
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
@@ -121,6 +119,7 @@ body{
   font-size:16px;line-height:1.7;font-feature-settings:"tnum";
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   padding-bottom:env(safe-area-inset-bottom);
+  overflow-x:clip;
 }
 h1,h2,h3,h4{margin:0;color:var(--ink);line-height:1.24;letter-spacing:-.035em;font-weight:800;word-break:keep-all}
 h1{line-height:1.1;letter-spacing:-.045em}
@@ -149,7 +148,6 @@ img{max-width:100%;display:block}
 .bname{font-size:15px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
 .btag{font-size:9px;font-weight:800;letter-spacing:.14em;padding:3px 6px;border-radius:4px;
   background:var(--brand-tint);color:var(--brand);border:1px solid var(--brand-line)}
-/* 상단 프로그램 4개 — 아이콘(위) + 이름(아래). 지금 페이지만 민트 글자 + 연한 필 */
 .hd-nav{display:flex;align-items:center;gap:2px;justify-self:center;min-width:0}
 .hd-nav .prog{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   padding:4px 13px 5px;border-radius:11px;color:#475569;font-size:11px;font-weight:650;
@@ -158,12 +156,15 @@ img{max-width:100%;display:block}
   stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
 .hd-nav .prog:hover{color:#1F2A33;background:#F2F5F1}
 .hd-nav .prog.on{color:#0B7F72;background:#E8F4EF}
-.hd-r{display:flex;align-items:center;gap:10px;justify-self:end;min-width:0}
+.hd-r{display:flex;align-items:center;gap:8px;justify-self:end;min-width:0}
 @media (max-width:1080px) and (min-width:961px){
   .hd-in{padding:8px 20px;gap:10px}
   .hd-nav .prog{padding:4px 9px 5px;font-size:10.5px}
   .hd-nav .prog .ic{width:21px;height:21px}
 }
+.hd-ghost{display:inline-flex;align-items:center;height:38px;padding:0 13px;border-radius:10px;white-space:nowrap;
+  border:1px solid var(--line2);background:#FFFFFF;color:#48544F;font-size:12.5px;font-weight:750;transition:background .15s,border-color .15s}
+.hd-ghost:hover{background:var(--bg2);border-color:#BFC5BB;color:var(--ink)}
 .hd-cta{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;white-space:nowrap;
   font-size:13px;font-weight:750;background:var(--ink);color:#FFFFFF;transition:background .15s}
 .hd-cta:hover{background:#1B3A31}
@@ -203,14 +204,13 @@ img{max-width:100%;display:block}
     linear-gradient(90deg,rgba(12,26,23,.16) 1px,transparent 1px);
   background-size:56px 13px,14px 7px;background-repeat:repeat-x,repeat-x;background-position:0 100%,0 100%}
 .hero-in{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;
-  padding:58px 24px 62px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,464px);
+  padding:56px 24px 58px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,452px);
   gap:46px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:800;letter-spacing:.14em;
   text-transform:uppercase;color:var(--brand);margin-bottom:18px}
 .eyebrow .dash{width:26px;height:1.5px;border-radius:2px;background:currentColor;opacity:.55;display:block}
 .hero h1{font-size:clamp(31px,3.35vw,46px);color:var(--ink)}
 .hero h1 .hl{color:var(--brand)}
-/* 히어로 가격대 — h1과 상담 CTA 사이에서 가격이 먼저 읽히도록 */
 .hero-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:16px;
   padding:10px 15px;border-radius:13px;background:#FFFFFF;border:1px solid var(--brand-line);
   box-shadow:0 10px 24px -20px rgba(12,26,23,.5);width:fit-content;max-width:100%}
@@ -219,121 +219,243 @@ img{max-width:100%;display:block}
 .hero-price span{font-size:12.4px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
 .hero .lede{margin-top:18px;font-size:16.5px;line-height:1.75;color:#48544F;max-width:512px}
 .hero .lede b{color:var(--ink);font-weight:750}
-.cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px}
 .txtlink{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:750;color:#3C4844;
   border-bottom:1px solid #C9D1C8;padding-bottom:2px;transition:color .15s,border-color .15s}
 .txtlink:hover{color:var(--brand);border-bottom-color:var(--brand)}
-.hero-note{margin-top:14px;font-size:12.5px;color:var(--faint);line-height:1.65;max-width:520px}
+.hero-note{margin-top:12px;font-size:12.5px;color:var(--faint);line-height:1.65;max-width:520px}
 .hero-note a{color:var(--brand);font-weight:700;border-bottom:1px solid var(--brand-line)}
 .hero-note a:hover{color:var(--brand2)}
-
-/* hero 조건 목록 (알약 대신 아이콘+텍스트) */
-.terms{list-style:none;margin:26px 0 0;padding:20px 0 0;border-top:1px solid #E2E7DE;
-  display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;max-width:540px}
-.terms li{display:flex;align-items:flex-start;gap:8px;font-size:13.4px;font-weight:650;color:#414D48;line-height:1.5}
+.terms{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1px solid #E2E7DE;
+  display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;max-width:540px}
+.terms li{display:flex;align-items:flex-start;gap:8px;font-size:13.2px;font-weight:650;color:#414D48;line-height:1.5}
 .terms svg{width:17px;height:17px;flex:none;margin-top:2px;stroke:var(--brand);fill:none;
   stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- 상품 요약 카드 ---------- */
-.sheet{position:relative;background:#FFFFFF;border:1px solid #E6E8E2;border-radius:var(--r-xl);
-  box-shadow:var(--sh3);padding:18px 22px 20px;overflow:hidden}
-.sheet::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+/* ---------- hero art: 자동화 흐름 미니 UI ---------- */
+.hero-art{position:relative;min-width:0}
+.hero-art::before{content:"";position:absolute;right:-30px;top:-26px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(20,165,131,.12),rgba(20,165,131,0) 70%);pointer-events:none}
+.flow{position:relative;z-index:2;background:#FFFFFF;border:1px solid #E3E8E2;border-radius:var(--r-xl);
+  box-shadow:var(--sh3);padding:16px 16px 13px;overflow:hidden}
+.flow::before{content:"";position:absolute;inset:0 0 auto;height:3px;
   background:linear-gradient(90deg,#0B6F5C 0%,#14A583 58%,#BFE3D4 100%)}
-.sheet-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
-.sheet-tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--brand)}
-.sheet-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--muted);
-  background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:3px 7px;white-space:nowrap}
-.sheet-live i{width:6px;height:6px;border-radius:50%;background:var(--brand-l);display:inline-block}
-.sheet-title{font-size:19px;letter-spacing:-.03em}
-.sheet-sub{margin-top:4px;font-size:12.5px;color:var(--faint)}
-.sheet-price{display:flex;align-items:flex-end;gap:7px;margin-top:12px}
-.sheet-price b{font-size:33px;line-height:1;letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums}
-.sheet-price span{font-size:12.5px;font-weight:750;color:var(--muted);padding-bottom:4px}
-.sheet-rows{margin-top:14px;border-top:1px solid var(--line)}
-.sheet-rows>div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:9px 0;
+.flow-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:11px;
   border-bottom:1px solid var(--line)}
-.sheet-rows>div:last-child{border-bottom:0}
-.sheet-rows dt{font-size:12.5px;color:var(--muted);white-space:nowrap}
-.sheet-rows dd{font-size:13.5px;font-weight:750;color:var(--ink);text-align:right}
-.sheet-foot{margin-top:12px;background:var(--clay-tint);border:1px solid #EFDDCB;color:#6B4A14;
-  border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6}
+.flow-ttl{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.flow-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;color:var(--brand);
+  background:var(--brand-tint);border:1px solid var(--brand-line);border-radius:99px;padding:3px 8px;white-space:nowrap}
+.flow-tag i{width:5px;height:5px;border-radius:50%;background:var(--brand-l);box-shadow:0 0 0 3px rgba(20,165,131,.18)}
+.fstep{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;padding-top:13px}
+.fstep:not(.fstep-last)::after{content:"";position:absolute;left:14px;top:46px;bottom:-11px;width:1.5px;
+  background:#DCE4DE}
+.fs-n{position:relative;z-index:1;width:30px;height:30px;border-radius:9px;background:var(--bg2);
+  border:1px solid var(--line2);display:grid;place-items:center;color:#3E4B45}
+.fs-n svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fs-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:22px}
+.fs-h b{font-size:12.6px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.fs-t{margin-left:auto;font-size:9.8px;font-weight:750;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{font-size:9.3px;font-weight:800;letter-spacing:.01em;border-radius:5px;padding:2px 6px;border:1px solid;white-space:nowrap}
+.st.ok{color:#0B6F5C;background:#EAF7F2;border-color:#C6E4D9}
+.st.wait{color:#8A5A20;background:#FDF3E6;border-color:#F1DDC2}
+.st.done{color:#4A5A54;background:#F2F5F1;border-color:#DFE5DC}
+.fs-body{margin-top:7px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);padding:7px 9px}
+.fs-row{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:11px;color:#55625C;padding:2px 0;line-height:1.5}
+.fs-row span{min-width:0;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-row b{font-weight:750;color:#24342E;font-variant-numeric:tabular-nums;flex:none}
+.fs-row svg{width:12px;height:12px;flex:none;fill:none;stroke:#7C8A84;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.att{font-size:8.6px;font-weight:800;color:#4A5A54;background:#FFFFFF;border:1px solid #E2E8E2;border-radius:4px;padding:0 4px;flex:none}
+.msg{margin-top:6px;background:#FFFFFF;border:1px solid var(--line);border-radius:10px 10px 10px 3px;
+  padding:7px 9px;font-size:10.6px;line-height:1.55;color:#43514B}
+.msg b{color:var(--ink);font-weight:750}
+.flow-foot{display:flex;align-items:center;gap:6px;margin-top:11px;padding-top:9px;border-top:1px solid var(--line);
+  font-size:10.2px;color:var(--faint);font-weight:650;line-height:1.45}
+.flow-foot svg{width:13px;height:13px;flex:none;fill:none;stroke:var(--brand);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.flow-foot b{color:var(--ink);font-weight:800}
+.art-note{margin-top:9px;text-align:right;font-size:10.5px;color:var(--faint)}
+
+/* ---------- trust strip ---------- */
+.trust{border-top:1px solid var(--line);background:#FFFFFF;position:relative;z-index:1}
+.trust-in{max-width:var(--maxw);margin:0 auto;padding:14px 24px;display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tr{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#54625C;min-width:0}
+.tr svg{width:19px;height:19px;flex:none;fill:none;stroke:var(--brand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tr b{color:var(--ink);font-weight:750;display:block;font-size:13px;line-height:1.35}
+.tr span{display:block;font-size:11.5px;color:#6C7973;line-height:1.35}
 
 /* ---------- sections ---------- */
-section{padding:100px 0}
+section{padding:92px 0}
 section[id]{scroll-margin-top:84px}
 .sec.tint{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sec-head{max-width:700px;margin-bottom:32px}
+.sec-head{max-width:700px;margin-bottom:30px}
 .sec-head .eyebrow{margin-bottom:12px}
 .sec-head h2{font-size:clamp(23px,2.5vw,32px)}
 .sec-head p{margin-top:12px;color:var(--muted);font-size:15.5px;line-height:1.72}
 .sec-num{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--faint);margin-bottom:10px}
 
-/* ---------- 비용 비교 ---------- */
-.cmp-sec{padding:64px 0 0}
-.cmp{position:relative;overflow:hidden;background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-xl);
-  box-shadow:var(--sh3);padding:30px 32px 24px}
-.cmp::before{content:"";position:absolute;inset:0 0 auto;height:4px;
-  background:linear-gradient(90deg,#14A583,#0B6F5C 55%,#14A583)}
-.cmp-top{max-width:720px}
-.cmp-kicker{font-size:11px;font-weight:800;letter-spacing:.13em;color:var(--brand);text-transform:uppercase}
-.cmp-top h2{margin-top:10px;font-size:clamp(22px,2.6vw,30px)}
-.cmp-top h2 em{font-style:normal;color:var(--brand);white-space:nowrap}
-.cmp-lede{margin-top:12px;font-size:14.6px;color:var(--muted);line-height:1.72}
-.cmp-lede b{color:var(--ink);font-weight:750;white-space:nowrap}
-.cmp-grid{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:14px;align-items:stretch}
-.cmp-col{border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;background:var(--bg2);display:flex;flex-direction:column}
-.cmp-col.best{border-color:var(--brand-line);background:linear-gradient(180deg,#F3FBF8,#FFFFFF)}
-.cmp-lbl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
-.cmp-lbl .k{flex:0 0 auto;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;font-size:10.5px;
-  font-weight:800;background:#EAEDE7;color:#5A6561;border:1px solid #DCE0D8}
-.cmp-col.best .cmp-lbl .k{background:var(--brand-tint);color:var(--brand);border-color:var(--brand-line)}
-.cmp-amt{margin-top:12px;font-size:29px;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--ink);
-  font-variant-numeric:tabular-nums}
-.cmp-col.best .cmp-amt{color:var(--brand)}
-.cmp-amt small{font-size:12.5px;font-weight:700;letter-spacing:-.02em;color:var(--muted);margin-left:4px;
-  white-space:nowrap}
-.cmp-cap{margin-top:7px;font-size:11.5px;color:var(--faint)}
-.cmp-list{margin-top:12px;border-top:1px solid var(--line);padding-top:11px;display:grid;gap:6px}
-.cmp-list li{position:relative;padding-left:13px;font-size:12.9px;color:var(--muted);line-height:1.55}
-.cmp-list li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:#B3BCC7}
-.cmp-col.best .cmp-list li::before{background:var(--brand-l)}
-.cmp-mid{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center}
-.cmp-mid::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:1px;
-  background:repeating-linear-gradient(180deg,var(--line2) 0 4px,transparent 4px 9px)}
-.cmp-vs{position:relative;background:var(--ink);color:#FFFFFF;font-size:15px;font-weight:800;letter-spacing:-.02em;
-  padding:8px 13px;border-radius:999px;box-shadow:0 6px 18px -8px rgba(12,26,23,.6);white-space:nowrap}
-.cmp-vs-sub{position:relative;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.5;white-space:nowrap}
-.cmp-note{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:7px}
-.cmp-note p{font-size:12px;color:var(--faint);line-height:1.65}
-.cmp-note b{color:var(--muted);font-weight:800}
+/* ---------- before / after ---------- */
+.ba-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.vs{position:absolute;left:50%;top:46px;transform:translate(-50%,-50%);z-index:5;
+  width:46px;height:46px;border-radius:50%;background:#FFFFFF;border:1px solid var(--line2);
+  display:grid;place-items:center;font-size:11px;font-weight:900;letter-spacing:.04em;color:#7C8983;
+  box-shadow:0 10px 24px -14px rgba(14,27,24,.4)}
+.ba{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;background-color:#FFFFFF;border:1px solid var(--line);
+  border-radius:var(--r-xl);padding:22px 22px 20px;box-shadow:var(--sh1)}
+.ba::before{content:"";position:absolute;inset:0 0 auto;height:3px}
+.ba.before{background:linear-gradient(180deg,#FDFBFA 0%,#FFFFFF 40%)}
+.ba.before::before{background:linear-gradient(90deg,#C4705E,#E0B0A3)}
+.ba.after{background:linear-gradient(180deg,#F1FAF6 0%,#FFFFFF 50%);border-color:#CFE9DF;
+  box-shadow:0 22px 50px -34px rgba(11,127,114,.5),0 2px 8px rgba(11,127,114,.05)}
+.ba.after::before{background:linear-gradient(90deg,#0B6F5C,#14A583)}
+.ba-hd{display:flex;align-items:center;gap:8px}
+.ba-chip{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:4px 8px;border-radius:6px;
+  background:#F7ECEA;color:#A8443A;border:1px solid #EEDAD6}
+.ba.after .ba-chip{background:var(--brand-tint);color:var(--brand);border-color:var(--brand-line)}
+.ba-time{margin-left:auto;font-size:11.5px;font-weight:800;color:#B0564A;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ba.after .ba-time{color:var(--brand)}
+.ba h3{font-size:19.5px;margin-top:8px;letter-spacing:-.04em}
+.ba-sub{margin-top:5px;font-size:12.8px;color:var(--muted);line-height:1.6}
+.ba-visual{margin:16px 0 18px;flex:1;display:flex;flex-direction:column}
 
-/* 비용 비교 직후 — 다음 행동(1분 사전조사) 버튼 */
-.cmp-cta{margin-top:16px;display:flex;align-items:center;justify-content:space-between;
+.pv{border:1px solid var(--line);border-radius:12px;background:#FFFFFF;overflow:hidden;
+  box-shadow:0 10px 26px -22px rgba(14,27,24,.45)}
+.pv-bar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:#F7F9F7;border-bottom:1px solid var(--line);
+  font-size:10px;font-weight:700;color:#75817B}
+.pv-bar i{width:6px;height:6px;border-radius:50%;background:#DCE3DE}
+.pv-bar .nm{margin-left:5px;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.pv-tbl{width:100%;border-collapse:collapse;font-size:10.8px;table-layout:fixed}
+.pv-tbl th{text-align:left;font-weight:700;color:#939E98;background:#FAFBFA;padding:5px 8px;
+  border-bottom:1px solid #EEF2EF;font-size:9.4px;letter-spacing:.02em}
+.pv-tbl th:last-child,.pv-tbl td:last-child{text-align:right}
+.pv-tbl td{padding:6px 8px;border-bottom:1px solid #F2F5F3;color:#5B6862;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-tbl tr.sum td{background:#FCF6F4;color:#8A4A3C;font-weight:750;border-bottom:0}
+.pv-tbl tr.sum td:last-child{color:#B0392B;text-decoration:underline;text-decoration-style:wavy;
+  text-underline-offset:3px;text-decoration-color:#E4A79D}
+.ba.after .pv-tbl tr.sum td{background:#F4FBF8;color:#0B6F5C}
+.ba.after .pv-tbl tr.sum td:last-child{color:#0B6F5C;text-decoration:none}
+.pv-note{display:flex;align-items:center;gap:6px;padding:7px 10px;font-size:10px;font-weight:650;color:#A06A4F;
+  background:#FBF3EC;border-top:1px solid #F3E2D4;line-height:1.45}
+.pv-note svg{width:12px;height:12px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ba.after .pv-note{color:#0B6F5C;background:#F2FBF7;border-top-color:#D8EFE6}
+.m-stickers{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.stick{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:#7E8A83;
+  background:#FFFFFF;border:1px dashed #D8E1DB;border-radius:8px;padding:4px 7px;white-space:nowrap}
+.stick svg{width:12px;height:12px;flex:none;stroke:#98A49D;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.stick.ok{color:#0B6F5C;border-color:#C6E4D9;background:#F5FCF9}
+.stick.ok svg{stroke:#0B6F5C}
+.memo{position:relative;margin-top:10px;background:#FFFDF3;border:1px solid #F0E4BF;border-radius:9px;
+  padding:8px 10px;font-size:10.2px;color:#8A7440;line-height:1.5;font-weight:650;transform:rotate(-.6deg)}
+.memo::before{content:"";position:absolute;left:12px;top:-5px;width:40px;height:9px;
+  background:rgba(240,224,170,.85);border-radius:1px;transform:rotate(-2deg)}
+.memo.ok-note{background:#F4FBF8;border-color:#D5EDE4;color:#2C6455;transform:none;font-weight:700}
+.memo.ok-note::before{display:none}
+.ba-rows{margin-top:2px;display:flex;flex-direction:column;gap:9px}
+.bar-row{display:flex;gap:9px;align-items:flex-start;font-size:13.2px;line-height:1.5;color:#4B5953}
+.bar-row .ic{width:23px;height:23px;border-radius:8px;flex:none;display:grid;place-items:center;margin-top:1px}
+.bar-row .ic svg{width:13px;height:13px;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.before .bar-row .ic{background:#FBEDEA}
+.before .bar-row .ic svg{stroke:#BF5140}
+.after .bar-row .ic{background:var(--brand-tint)}
+.after .bar-row .ic svg{stroke:var(--brand)}
+.bar-row b{display:block;color:var(--ink);font-weight:750;letter-spacing:-.02em;font-size:13.4px}
+.bar-row span{display:block;font-size:12.3px;color:var(--muted);line-height:1.5;margin-top:1px}
+.ba-foot{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;
+  gap:9px;font-size:12.6px;color:#4E5C56;line-height:1.55;font-weight:650}
+.ba-foot svg{width:17px;height:17px;flex:none;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.before .ba-foot svg{stroke:#B0564A}
+.after .ba-foot svg{stroke:var(--brand)}
+.ba-foot b{color:var(--ink);font-weight:800}
+
+/* ---------- 업무 카드 4종 ---------- */
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.wcard{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-xl);padding:22px;min-width:0;
+  box-shadow:var(--sh1);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s,border-color .18s}
+.wcard:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:#D6E3DC}
+.wc-hd{display:flex;align-items:center;gap:12px}
+.wc-ic{width:44px;height:44px;border-radius:13px;background:var(--brand-tint);border:1px solid var(--brand-line);
+  display:grid;place-items:center;flex:none}
+.wc-ic svg{width:22px;height:22px;fill:none;stroke:var(--brand);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wc-k{display:block;font-size:10.3px;font-weight:800;letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+.wcard h3{font-size:17px;margin-top:2px;letter-spacing:-.035em}
+.wc-p{margin-top:12px;font-size:13.5px;line-height:1.66;color:var(--muted)}
+.wc-p b{color:var(--ink);font-weight:750}
+.wc-pv{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:10px 11px;flex:1;display:flex;flex-direction:column}
+.wc-ok{display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:9px;font-size:10px;font-weight:800;color:var(--brand)}
+.wc-ok svg{margin-top:0}
+.wc-ok svg{width:12px;height:12px;flex:none;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+.mrow{display:flex;align-items:center;gap:7px;font-size:10.6px;color:#55625C;background:#FFFFFF;
+  border:1px solid var(--line);border-radius:7px;padding:5px 7px;line-height:1.4}
+.mrow + .mrow{margin-top:5px}
+.mrow svg{width:12px;height:12px;flex:none;fill:none;stroke:#7C8A84;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mrow .sp{min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.sl{display:flex;justify-content:space-between;gap:8px;font-size:10.6px;padding:4px 0;color:#5B6862;border-bottom:1px solid #EDF1EE}
+.sl b{font-weight:750;color:#24342E;font-variant-numeric:tabular-nums}
+.sl.tot{border-bottom:0;border-top:1.2px solid #22342D;margin-top:2px;padding-top:6px;font-size:11px;color:#12221D;font-weight:750}
+.sl.tot b{font-size:13px;letter-spacing:-.02em}
+
+.pt-pill{font-size:9px;font-weight:800;border-radius:4px;padding:1.5px 5px;border:1px solid;white-space:nowrap;flex:none}
+.pill-ok{color:#0B6F5C;background:#EAF7F2;border-color:#C6E4D9}
+.pill-wait{color:#8A5A20;background:#FDF3E6;border-color:#F1DDC2}
+.pill-ready{color:#40514B;background:#F2F5F1;border-color:#DFE5DC}
+
+.rp{background:#FFFFFF;border:1px solid var(--line);border-radius:10px 10px 10px 3px;padding:8px 10px;
+  font-size:10.5px;line-height:1.55;color:#43514B}
+.rp b{color:var(--ink);font-weight:750}
+.rp-row{display:flex;justify-content:space-between;gap:8px;font-size:10.4px;color:#5B6862;padding:3px 0;border-bottom:1px solid #F1F4F1}
+.rp-row:last-child{border-bottom:0}
+.rp-row b{color:#24342E;font-weight:750;font-variant-numeric:tabular-nums}
+
+/* ---------- 비용 게이지 ---------- */
+.gauge{position:relative;overflow:hidden;background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-xl);
+  box-shadow:var(--sh3);padding:28px 30px 22px}
+.gauge::before{content:"";position:absolute;inset:0 0 auto;height:4px;
+  background:linear-gradient(90deg,#0B6F5C,#14A583 60%,#BFE3D4)}
+.gauge-top{max-width:720px}
+.gauge-kicker{font-size:11px;font-weight:800;letter-spacing:.13em;color:var(--brand);text-transform:uppercase}
+.gauge-top h2{margin-top:10px;font-size:clamp(22px,2.6vw,30px)}
+.gauge-top h2 em{font-style:normal;color:var(--brand);white-space:nowrap}
+.gauge-lede{margin-top:12px;font-size:14.4px;color:var(--muted);line-height:1.7}
+.gauge-lede b{color:var(--ink);font-weight:750}
+.g-head{display:grid;grid-template-columns:170px minmax(0,1fr) 118px;gap:14px;margin-top:24px;
+  padding-bottom:7px;border-bottom:1px solid var(--line);font-size:10px;font-weight:800;letter-spacing:.06em;color:#939E98}
+.g-head span:last-child{text-align:right}
+.g-row{display:grid;grid-template-columns:170px minmax(0,1fr) 118px;gap:14px;align-items:center;
+  padding:13px 0;border-bottom:1px solid #F1F4EF}
+.g-row:last-of-type{border-bottom:0}
+.g-lbl{font-size:12.8px;font-weight:750;color:#3F4D47;line-height:1.35;min-width:0}
+.g-lbl span{display:block;font-size:10.2px;font-weight:650;color:var(--faint);margin-top:2px;line-height:1.4}
+.g-track{height:14px;border-radius:99px;background:#F1F4EF;overflow:hidden;min-width:0}
+.g-fill{display:block;height:100%;border-radius:99px;background:#C9D2CB}
+.g-fill.clay{background:linear-gradient(90deg,#CFA181,#BE8E6C)}
+.g-fill.stone{background:linear-gradient(90deg,#C3CCC6,#AEB9B2)}
+.g-fill.mist{background:linear-gradient(90deg,#C6D2CB,#B4C1BA)}
+.g-fill.best{background:linear-gradient(90deg,#0B6F5C,#14A583)}
+.g-val{font-size:14px;font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.g-row.best .g-val{color:var(--brand)}
+.g-row.best{background:linear-gradient(90deg,rgba(232,244,239,0),rgba(232,244,239,.75));border-radius:9px;
+  padding-left:8px;margin-left:-8px;padding-right:8px;margin-right:-8px}
+.g-note{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:7px}
+.g-note p{font-size:11.9px;color:var(--faint);line-height:1.66}
+.g-note b{color:var(--muted);font-weight:800}
+.g-cta{margin-top:16px;display:flex;align-items:center;justify-content:space-between;
   gap:16px 22px;flex-wrap:wrap;background:linear-gradient(180deg,#F2FBF7,#FFFFFF);
   border:1px solid var(--brand-line);border-radius:var(--r-lg);padding:20px 24px;box-shadow:var(--sh1)}
-.cmp-cta .t{min-width:0;flex:1 1 320px}
-.cmp-cta .t p{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.45}
-.cmp-cta .t span{display:block;margin-top:5px;font-size:12.8px;color:var(--muted);line-height:1.6}
-.cmp-cta .btn{flex:0 0 auto}
-
-/* ---------- 문제 카드 ---------- */
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.pcard{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh1);
-  transition:transform .18s,box-shadow .18s,border-color .18s}
-.pcard:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:var(--line2)}
-.pcard .k{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;
-  background:var(--brand-tint);color:var(--brand);font-size:12px;font-weight:800;margin-bottom:14px}
-.pcard h3{font-size:16.5px;margin-bottom:8px}
-.pcard p{font-size:14px;color:var(--muted);line-height:1.68}
+.g-cta .t{min-width:0;flex:1 1 320px}
+.g-cta .t p{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.45}
+.g-cta .t span{display:block;margin-top:5px;font-size:12.8px;color:var(--muted);line-height:1.6}
+.g-cta .btn{flex:0 0 auto}
 
 /* ---------- 제공 범위 ---------- */
 .scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
-.sitem{display:flex;gap:14px;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;padding:20px}
-.sitem .n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--brand-tint);
-  border:1px solid var(--brand-line);color:var(--brand);font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.sitem{display:flex;gap:13px;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;padding:20px}
+.sitem .n{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--brand-tint);
+  border:1px solid var(--brand-line);color:var(--brand);display:grid;place-items:center}
+.sitem .n svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sitem h3{font-size:15.5px;margin-bottom:6px}
-.sitem p{font-size:13.8px;color:var(--muted);line-height:1.66}
+.sitem p{font-size:13.6px;color:var(--muted);line-height:1.66}
 .out{margin-top:18px;border:1px solid var(--line);background:#FFFFFF;border-radius:14px;padding:18px 20px}
 .out h3{font-size:12px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;font-weight:800;margin-bottom:8px}
 .out p{font-size:13.6px;color:var(--muted);line-height:1.72}
@@ -379,7 +501,7 @@ section[id]{scroll-margin-top:84px}
   border:1px solid var(--brand-line);color:var(--brand);font-size:12.5px;font-weight:800;display:grid;
   place-items:center;margin-bottom:12px}
 .step h3{font-size:15px;margin-bottom:6px;position:relative}
-.step p{font-size:13.4px;color:var(--muted);line-height:1.66}
+.step p{font-size:13.3px;color:var(--muted);line-height:1.66}
 .step .tag{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;
   color:var(--brand);background:var(--brand-tint);border:1px solid var(--brand-line);padding:3px 7px;border-radius:5px}
 
@@ -439,73 +561,75 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
 .mbar .btn{width:100%;min-height:50px}
 
 @media (max-width:960px){
-  .hero-in{grid-template-columns:1fr;gap:34px;padding-top:42px;padding-bottom:52px}
+  .hero-in{grid-template-columns:1fr;gap:30px;padding-top:38px;padding-bottom:44px}
   .hero .lede{max-width:none}
-  .cards3{grid-template-columns:1fr}
+  .hero-art{max-width:520px}
+  .ba-grid{grid-template-columns:1fr;gap:14px}
+  .vs{display:none}
+  .wgrid{grid-template-columns:1fr}
   .scope-grid{grid-template-columns:1fr}
   .price-card{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr;gap:24px 16px}
   .step::before{display:none}
   .fit{grid-template-columns:1fr}
-  .cmp{padding:26px 22px 22px}
-  .cmp-grid{grid-template-columns:1fr;gap:10px}
-  .cmp-mid{flex-direction:row;justify-content:flex-start;gap:10px;text-align:left;padding:2px 0}
-  .cmp-mid::before{display:none}
-  .cmp-vs-sub{max-width:none}
-  /* 모바일: 로고 줄 아래에 4열 아이콘 바 1줄 (드롭다운 메뉴 없음) */
+  .gauge{padding:24px 20px 20px}
+  .g-head{display:none}
+  .g-row{grid-template-columns:minmax(0,1fr) 104px;gap:6px 12px;padding:12px 0}
+  .g-lbl{grid-column:1 / -1}
+  .trust-in{grid-template-columns:1fr 1fr;gap:10px 14px}
   .hd{position:relative}
   .hd-in{display:flex;flex-wrap:wrap;padding:4px 14px 0;gap:8px;row-gap:3px}
   .brand{order:1;flex:1 1 auto;min-width:0}
   .mark{width:28px;height:28px;border-radius:9px;font-size:12.5px}
   .hd-r{order:2;margin-left:auto;flex:none}
-  /* 1줄 바는 로고만 (도입 상담 CTA는 히어로·하단 바가 담당) */
-  .hd .hd-cta{display:none}
-  .hd-nav{order:3;flex:0 0 100%;display:flex;justify-content:center;gap:0;
-    padding:2px 0 6px}
-  .hd-nav .prog{padding:3px 16px 4px;font-size:11px;gap:3px;min-width:0}
+  .hd .hd-ghost{display:none}
+  .hd-nav{order:3;flex:0 0 100%;display:flex;justify-content:center;gap:0;padding:2px 0 6px}
+  .hd-nav .prog{padding:3px 16px 4px;font-size:11px;gap:3px;min-width:0;position:relative}
   .hd-nav .prog .ic{width:21px;height:21px}
-  /* 손가락 탭 영역을 45px 이상으로 (보이는 높이는 그대로) */
-  .hd-nav .prog{position:relative}
   .hd-nav .prog::after{content:"";position:absolute;left:0;right:0;top:-3px;bottom:-3px}
 }
 @media (max-width:640px){
-  /* 폰: 4개가 화면 가로를 4등분해 1줄로 꼭 맞는다 (줄바꿈·가로넘침 0) */
   .hd-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:1px 0 4px}
   .hd-nav .prog{margin:0 2px;padding:2px 0 3px;border-radius:10px;font-size:10.5px;gap:2px}
   .hd-nav .prog .ic{width:20px;height:20px}
+  .hd .hd-cta{display:none}
   .hd-in{padding-left:12px;padding-right:12px}
   .wrap{padding:0 16px}
-  .hero-in{padding:30px 16px 46px}
-  .hero h1{font-size:30px}
-  .hero .lede{font-size:15.4px;margin-top:18px}
+  .hero-in{padding:26px 16px 40px}
+  .hero h1{font-size:29px}
+  .hero .lede{font-size:15.2px;margin-top:16px}
   .eyebrow{font-size:10.5px;letter-spacing:.1em;margin-bottom:14px}
   .cta{flex-direction:column;align-items:stretch;gap:12px;margin-top:22px}
   .cta .btn{width:100%}
   .cta .txtlink{justify-content:flex-start;border-bottom:0;padding:11px 0}
-  .terms{margin-top:22px;padding-top:16px;gap:9px;grid-template-columns:1fr}
-  .terms li{font-size:12.6px}
-  section{padding:56px 0}
-  .sec-head{margin-bottom:24px}
+  /* 모바일: 히어로의 가격 알약과 같은 내용이라 목록은 접고, 첫 화면에 흐름 목업이 올라오게 한다 */
+  .terms{display:none}
+  section{padding:54px 0}
+  .sec-head{margin-bottom:22px}
+  .hero-art{max-width:none}
+  .flow{padding:14px 13px 12px}
+  .fs-h b{font-size:12.2px}
+  .ba{padding:18px 16px 16px}
+  .ba h3{font-size:18px}
+  .wcard{padding:18px 16px}
   .price-l,.price-r{padding:26px 22px}
   .price-l .amount{font-size:38px}
   .steps{grid-template-columns:1fr}
+  .gauge{padding:20px 16px 18px}
+  .g-val{font-size:13px}
+  .g-cta{padding:18px;flex-direction:column;align-items:stretch;gap:14px}
+  .g-cta .t{flex:none}
+  .g-cta .btn{width:100%}
   .final .wrap{flex-direction:column;align-items:flex-start;gap:22px}
   .final .cta{width:100%}
   .final .cta .btn{width:100%;min-width:0}
   .mbar{display:block}
   body{padding-bottom:78px}
   .faq .a{padding-left:18px}
-  .cmp-sec{padding:26px 0 0}
   .hero-price{margin-top:14px;padding:9px 13px;gap:2px 8px}
   .hero-price b{font-size:20px}
   .hero-price span{font-size:11.8px}
-  .cmp-cta{padding:18px;flex-direction:column;align-items:stretch;gap:14px}
-  .cmp-cta .t{flex:none}
-  .cmp-cta .btn{width:100%}
-  .cmp-amt{font-size:26px}
-  .cmp-vs{font-size:13.5px;padding:7px 11px}
-  .sheet{padding:16px 18px 18px}
-  .sheet-price b{font-size:30px}
+  .art-note{text-align:left}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -542,7 +666,8 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
       </a>
     </nav>
     <div class="hd-r">
-      <a class="hd-cta" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScTSC359-zVA2sFBBFPOxIxb4WcDmJ2uDETgRWaZEDEN7TPpw/viewform" target="_blank" rel="noopener">도입 상담 신청</a>
+      <a class="hd-ghost" href="../lite-ko/">무료로 시작</a>
+      <a class="hd-cta" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScTSC359-zVA2sFBBFPOxIxb4WcDmJ2uDETgRWaZEDEN7TPpw/viewform" target="_blank" rel="noopener">1분 상담</a>
     </div>
   </div>
 </header>
@@ -554,17 +679,15 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
   <div class="glow" aria-hidden="true"></div>
   <div class="hero-in">
     <div>
-      <p class="eyebrow"><span class="dash" aria-hidden="true"></span>직원 5~50인 업체 · 업무 자동화 · 도입 상담</p>
+      <p class="eyebrow"><span class="dash" aria-hidden="true"></span>직원 5~50인 업체 · 업무자동화 · 도입 상담</p>
       <h1>우리 회사 반복 업무,<br><span class="hl">월 29.9만 원</span>으로 자동화.</h1>
       <p class="hero-price"><b>월 299,000원</b><span>부가세 포함 · 3개월 단위 · 지금 결제 0원</span></p>
-      <p class="lede">직원들이 매달 반복하는 <b>견적·정산·재고</b> 업무를 표준 템플릿과 브라우저에서 바로 쓰는 자동 계산 도구로 정리합니다.</p>
+      <p class="lede">메일·엑셀로 흩어져 오는 <b>주문서를 한 표에 모으고</b>, 견적·정산표를 검산하고, 마감 보고를 정해진 시간에 보냅니다. 사람이 매번 복사·붙여넣던 일만 바꿉니다.</p>
       <div class="cta">
         <a class="btn primary lg" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScTSC359-zVA2sFBBFPOxIxb4WcDmJ2uDETgRWaZEDEN7TPpw/viewform" target="_blank" rel="noopener">무료 도입 상담 신청 <span class="arw" aria-hidden="true">→</span></a>
-        <a class="txtlink" href="#scope">제공 범위 보기 <span class="arw" aria-hidden="true">→</span></a>
+        <a class="txtlink" href="#work">어떤 일을 맡기나 보기 <span class="arw" aria-hidden="true">→</span></a>
       </div>
       <p class="hero-note">7문항·1분 · <b>지금 결제 없음</b> · 비구속 의향서. 상담을 원하지 않으시면 응답만으로 종료됩니다.</p>
-      <p class="hero-note">도구 모습 먼저 보기 — <a href="../settle/">정산 검산 콘솔 시연 (가상 데이터) →</a></p>
-      <p class="hero-note">이 페이지 안에서 — <a href="#price">가격 보기 →</a> · <a href="#faq">자주 묻는 질문 →</a></p>
       <ul class="terms">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>월 299,000원 (부가세 포함)</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>3개월 단위</li>
@@ -573,66 +696,267 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
       </ul>
     </div>
 
-    <aside class="sheet" aria-label="상품 요약">
-      <div class="sheet-hd">
-        <span class="sheet-tag">사전 의향서 기준</span>
-        <span class="sheet-live"><i aria-hidden="true"></i>결제 없음</span>
+    <div class="hero-art">
+      <div class="flow" role="img" aria-label="업무 자동화 흐름 예시: 오전 9시 메일과 엑셀 주문서가 들어와 자동으로 모이고, 9시 5분에 분류와 검산이 끝나고, 다음 날 오전 8시에 요약 보고가 도착합니다.">
+        <div class="flow-top">
+          <span class="flow-ttl">업무 자동화 흐름</span>
+          <span class="flow-tag"><i aria-hidden="true"></i>가동 중</span>
+        </div>
+
+        <div class="fstep">
+          <span class="fs-n" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2.4"/><path d="m3.6 7 8.4 6 8.4-6"/></svg></span>
+          <div>
+            <div class="fs-h"><b>메일·엑셀 주문서 들어옴</b><span class="fs-t">09:02</span></div>
+            <div class="fs-body">
+              <div class="fs-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2.4"/><path d="m3.6 7 8.4 6 8.4-6"/></svg>거래처 메일 3통 <i class="att">첨부 2</i></span><b>자동 수집</b></div>
+              <div class="fs-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 3.4H7.2a2 2 0 0 0-2 2v13.2a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V9z"/><path d="M13.6 3.4V9h5.4"/></svg>주문서 엑셀 2개</span><b>12건</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fstep">
+          <span class="fs-n" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="7" height="7" rx="1.8"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.8"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.8"/><path d="m13.9 17.1 1.9 1.9 3.4-3.6"/></svg></span>
+          <div>
+            <div class="fs-h"><b>자동 분류·검산</b><span class="st ok">검산 완료</span><span class="fs-t">09:05</span></div>
+            <div class="fs-body">
+              <div class="fs-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>한 표로 정리</span><b>12건</b></div>
+              <div class="fs-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg>합계 어긋난 줄</span><b>0건</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fstep fstep-last">
+          <span class="fs-n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.4 3.6 3.6 10.4l6.6 2.4 2.4 6.6z"/><path d="M20.4 3.6 10.2 12.8"/></svg></span>
+          <div>
+            <div class="fs-h"><b>아침 요약 보고 도착</b><span class="st done">발송 완료</span><span class="fs-t">08:00</span></div>
+            <div class="fs-body">
+              <div class="msg"><b>어제 주문 12건</b> 정리하고, 정산 3건 검산했습니다. 확인이 필요한 건 1건입니다.</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="flow-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg>사람이 한 일 — 확인 <b>1건</b> (약 30초)</p>
       </div>
-      <h2 class="sheet-title">업무자동화 월 구독</h2>
-      <p class="sheet-sub">반복 업무 1~2개 표준화 · 월 1회 점검</p>
-      <div class="sheet-price"><b>299,000</b><span>원 / 월</span></div>
-      <dl class="sheet-rows">
-        <div><dt>부가세</dt><dd>포함</dd></div>
-        <div><dt>계약 기간</dt><dd>3개월 단위</dd></div>
-        <div><dt>지금 하는 일</dt><dd>의향·상담 접수만</dd></div>
-        <div><dt>시작 조건</dt><dd>상담 후 범위 확정</dd></div>
-      </dl>
-      <p class="sheet-foot">의향서는 구속력이 없습니다. 실제 계약과 결제는 업무 범위를 확인한 뒤 별도로 진행합니다.</p>
-    </aside>
+      <p class="art-note">예시 화면 · 가상 데이터</p>
+    </div>
   </div>
-  <div class="ruler" aria-hidden="true"></div>
+
+  <div class="trust">
+    <div class="trust-in">
+      <div class="tr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.8" y="10.2" width="14.4" height="10.2" rx="2.4"/><path d="M8.4 10.2V7.8a3.6 3.6 0 0 1 7.2 0v2.4"/></svg><span><b>지금 결제 0원</b><span>의향서는 비구속</span></span></div>
+      <div class="tr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="4.4" width="17.6" height="15.2" rx="2.6"/><path d="M3.2 8.8h17.6"/><path d="M6.4 6.6h.1M8.9 6.6h.1"/></svg><span><b>설치 없음</b><span>링크로 바로 실행</span></span></div>
+      <div class="tr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l1.9 5.1 5.1 1.9-5.1 1.9L12 17.6l-1.9-5.1L5 10.6l5.1-1.9z"/></svg><span><b>0원 파일럿</b><span>검증 후 도입</span></span></div>
+      <div class="tr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 4.8 6v5.4c0 4.3 3 7.7 7.2 9.4 4.2-1.7 7.2-5.1 7.2-9.4V6z"/><path d="m9.2 12.1 2 2 3.6-3.9"/></svg><span><b>파일은 회사 소유</b><span>계약 끝나면 그대로</span></span></div>
+    </div>
+  </div>
 </section>
 
-<section id="compare" class="cmp-sec" aria-labelledby="cmp-title">
+<section id="compare">
   <div class="wrap">
-    <div class="cmp">
-      <div class="cmp-top">
-        <p class="cmp-kicker">비용 비교 · 반복 행정 업무 기준</p>
-        <h2 id="cmp-title">사무 담당자 1명 채용 비용의 <em>약 1/10</em></h2>
-        <p class="cmp-lede">매달 반복되는 정리·입력·집계 업무만 놓고 보면, 1명을 더 채용하는 비용(4대보험·퇴직급여 포함 월 약 300만 원)과 월 구독 <b>29.9만 원</b>은 약 1/10 차이입니다. 채용 공고·면접 없이 시작합니다.</p>
+    <div class="sec-head">
+      <span class="sec-num">01 — 전후 비교</span>
+      <h2>같은 마감, 사람이 하는 하루와 자동화가 하는 하루</h2>
+      <p>일이 달라지는 게 아닙니다. 매일 같은 일을 누가 하느냐만 달라집니다.</p>
+    </div>
+
+    <div class="ba-grid">
+      <span class="vs" aria-hidden="true">VS</span>
+
+      <article class="ba before">
+        <div class="ba-hd">
+          <span class="ba-chip">지금</span>
+          <span class="ba-time">매일 2시간</span>
+        </div>
+        <h3>사람이 손으로 복붙</h3>
+        <p class="ba-sub">메일을 열고, 엑셀에 옮겨 적고, 계산기를 다시 두드립니다.</p>
+
+        <div class="ba-visual">
+          <div class="pv">
+            <div class="pv-bar"><i></i><i></i><i></i><span class="nm">주문 취합_12월.xlsx</span></div>
+            <table class="pv-tbl">
+              <thead><tr><th>거래처</th><th>건수</th><th>금액</th></tr></thead>
+              <tbody>
+                <tr><td>한빛상사</td><td>5</td><td>620,000</td></tr>
+                <tr><td>대성유통</td><td>4</td><td>410,000</td></tr>
+                <tr><td>— 누락 —</td><td>?</td><td>?</td></tr>
+                <tr class="sum"><td>합계</td><td>9</td><td>1,030,000</td></tr>
+              </tbody>
+            </table>
+            <div class="pv-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2 21 20H3z"/><path d="M12 9.6v4.6M12 17.2v.1"/></svg>계산기로 다시 확인 · 부가세는 따로 적기</div>
+          </div>
+          <div class="m-stickers" aria-hidden="true">
+            <span class="stick"><svg viewBox="0 0 24 24"><path d="M12 7.4V12l3 1.8"/><circle cx="12" cy="12" r="8.4"/></svg>복붙 2시간</span>
+            <span class="stick"><svg viewBox="0 0 24 24"><path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/></svg>누락 3건</span>
+            <span class="stick"><svg viewBox="0 0 24 24"><path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/></svg>오타 2건</span>
+          </div>
+          <div class="memo">어제 온 거래처 메일 하나를 못 봤다…</div>
+        </div>
+
+        <div class="ba-rows">
+          <div class="bar-row"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/></svg></span><div><b>메일 3통·엑셀 2개를 옮겨 적기</b><span>한 통만 빠져도 합계가 틀어집니다.</span></div></div>
+          <div class="bar-row"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/></svg></span><div><b>합계를 계산기로 다시 확인</b><span>맞는지 확인될 때까지 퇴근을 못 합니다.</span></div></div>
+          <div class="bar-row"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/></svg></span><div><b>마감 보고는 기억으로 쓰기</b><span>빠진 건은 다음 달에야 발견됩니다.</span></div></div>
+        </div>
+        <p class="ba-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 1.8"/></svg>담당자 한 명의 하루에서 <b>2시간</b>이 매일 사라집니다.</p>
+      </article>
+
+      <article class="ba after">
+        <div class="ba-hd">
+          <span class="ba-chip">자동화</span>
+          <span class="ba-time">3분</span>
+        </div>
+        <h3>자동으로 모이고, 검산까지</h3>
+        <p class="ba-sub">들어오는 대로 쌓이고, 어긋난 줄만 사람이 봅니다.</p>
+
+        <div class="ba-visual">
+          <div class="pv">
+            <div class="pv-bar"><i></i><i></i><i></i><span class="nm">오늘 마감 · 자동 정리</span><span class="st ok">검산 완료</span></div>
+            <table class="pv-tbl">
+              <thead><tr><th>거래처</th><th>건수</th><th>금액</th></tr></thead>
+              <tbody>
+                <tr><td>한빛상사</td><td>5</td><td>620,000</td></tr>
+                <tr><td>대성유통</td><td>4</td><td>410,000</td></tr>
+                <tr><td>서진물산</td><td>3</td><td>210,000</td></tr>
+                <tr class="sum"><td>합계</td><td>12</td><td>1,240,000</td></tr>
+              </tbody>
+            </table>
+            <div class="pv-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg>합계 일치 · 어긋난 줄 0건</div>
+          </div>
+          <div class="m-stickers" aria-hidden="true">
+            <span class="stick ok"><svg viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg>자동 3분</span>
+            <span class="stick ok"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>확인 1건</span>
+            <span class="stick ok"><svg viewBox="0 0 24 24"><path d="M12 3.6l1.9 5.1 5.1 1.9-5.1 1.9L12 17.6l-1.9-5.1L5 10.6l5.1-1.9z"/></svg>0원 파일럿</span>
+          </div>
+          <div class="memo ok-note">사람이 할 일은 확인 1건뿐 — 나머지는 기록으로 남습니다.</div>
+        </div>
+
+        <div class="ba-rows">
+          <div class="bar-row"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg></span><div><b>들어온 순서대로 한 표에</b><span>아직 안 들어온 거래처는 목록에 표시됩니다.</span></div></div>
+          <div class="bar-row"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg></span><div><b>합계·부가세 검산 후 표시</b><span>사람은 어긋난 줄만 확인합니다.</span></div></div>
+          <div class="bar-row"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg></span><div><b>다음 날 아침 요약 도착</b><span>어제 한 일과 확인할 일이 한 장에.</span></div></div>
+        </div>
+        <p class="ba-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 4.8 6v5.4c0 4.3 3 7.7 7.2 9.4 4.2-1.7 7.2-5.1 7.2-9.4V6z"/><path d="m9.2 12.1 2 2 3.6-3.9"/></svg><b>0원 파일럿</b>으로 먼저 검증한 뒤 도입합니다.</p>
+      </article>
+    </div>
+    <p class="art-note" style="text-align:left;margin-top:12px">2시간·3분은 반복 업무 1~2개를 기준으로 한 예시입니다. 실제 시간은 거래처 수와 문서 양에 따라 달라집니다.</p>
+  </div>
+</section>
+
+<section id="work" class="sec tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02 — 업무</span>
+      <h2>어떤 업무를 맡기나요?</h2>
+      <p>네 가지 가운데 지금 가장 손이 많이 가는 1~2개부터 시작합니다. 회사 전체를 한 번에 바꾸지 않습니다.</p>
+    </div>
+
+    <div class="wgrid">
+      <article class="wcard">
+        <div class="wc-hd">
+          <span class="wc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2.4"/><path d="m3.6 7 8.4 6 8.4-6"/></svg></span>
+          <div><span class="wc-k">01 · 수집</span><h3>거래처 메일·첨부 취합</h3></div>
+        </div>
+        <p class="wc-p">메일·카톡·엑셀로 흩어져 오는 주문서와 첨부를 <b>한 표에 모읍니다.</b> 아직 안 들어온 거래처도 표시됩니다.</p>
+        <div class="wc-pv">
+          <div class="mrow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2.4"/><path d="m3.6 7 8.4 6 8.4-6"/></svg><span class="sp">한빛상사 · 12월 주문서</span><i class="att">첨부</i></div>
+          <div class="mrow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2.4"/><path d="m3.6 7 8.4 6 8.4-6"/></svg><span class="sp">대성유통 · 발주 확인</span><i class="att">첨부</i></div>
+          <div class="mrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 12.2c0 4-3.8 7.2-8.4 7.2-1 0-2-.15-2.9-.42L4.2 20.4l1.5-4.1a6.8 6.8 0 0 1-2.1-4.1c0-4 3.8-7.2 8.4-7.2s8.4 3.2 8.4 7.2z"/></svg><span class="sp">서진물산 · 카톡 주문</span><i class="att">2건</i></div>
+          <p class="wc-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg>3곳 중 3곳 취합 · 누락 0</p>
+        </div>
+      </article>
+
+      <article class="wcard">
+        <div class="wc-hd">
+          <span class="wc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.4" y="4.2" width="17.2" height="15.6" rx="2.4"/><path d="M3.4 9.2h17.2M9.4 9.2v10.6M14.6 9.2v10.6M3.4 14.5h17.2"/></svg></span>
+          <div><span class="wc-k">02 · 검산</span><h3>엑셀·견적·정산표 정리</h3></div>
+        </div>
+        <p class="wc-p">파일마다 다른 단가와 서식을 <b>한 서식으로 맞추고</b>, 합계·부가세가 어긋난 줄만 표시합니다.</p>
+        <div class="wc-pv">
+          <div class="sl"><span>자재비</span><b>1,460,000</b></div>
+          <div class="sl"><span>노무비</span><b>1,480,000</b></div>
+          <div class="sl"><span>부가세 10%</span><b>294,000</b></div>
+          <div class="sl tot"><span>합계</span><b>3,234,000원</b></div>
+          <p class="wc-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg>합계 일치 · 어긋난 줄 0</p>
+        </div>
+      </article>
+
+      <article class="wcard">
+        <div class="wc-hd">
+          <span class="wc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.2 7.4h2.6l2.1 9.4h8.9l2-6.6H8"/><circle cx="10.2" cy="19.4" r="1.3"/><circle cx="16.6" cy="19.4" r="1.3"/></svg></span>
+          <div><span class="wc-k">03 · 주문</span><h3>쇼핑몰·주문서 확인</h3></div>
+        </div>
+        <p class="wc-p">쇼핑몰·오픈마켓 주문을 같은 기준으로 훑어 <b>입금·배송 상태를 정리하고</b>, 확인이 필요한 건만 남깁니다.</p>
+        <div class="wc-pv">
+          <div class="mrow"><span class="sp">12/02 · 3만 원 · 김O희</span><span class="pt-pill pill-ok">입금완료</span></div>
+          <div class="mrow"><span class="sp">12/02 · 8만 원 · 이O수</span><span class="pt-pill pill-ready">배송준비</span></div>
+          <div class="mrow"><span class="sp">12/01 · 4만 원 · 박O진</span><span class="pt-pill pill-wait">확인필요</span></div>
+          <div class="mrow"><span class="sp">12/01 · 6만 원 · 최O영</span><span class="pt-pill pill-ok">배송완료</span></div>
+          <p class="wc-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg>확인할 건 1건만 남김</p>
+        </div>
+      </article>
+
+      <article class="wcard">
+        <div class="wc-hd">
+          <span class="wc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.2" y="3.4" width="15.6" height="17.2" rx="2.4"/><path d="M8 8.2h8M8 12h8M8 15.8h4.6"/></svg></span>
+          <div><span class="wc-k">04 · 보고</span><h3>일일 마감 요약 보고</h3></div>
+        </div>
+        <p class="wc-p">오늘 처리한 양과 확인할 건을 <b>한 장으로 정리</b>해, 정해진 시간에 메일·메신저로 보냅니다.</p>
+        <div class="wc-pv">
+          <div class="rp"><b>12/02 마감 요약</b><br>주문 12건 정리 · 정산 3건 검산 완료. 확인이 필요한 건 1건입니다.</div>
+          <div class="rp-row" style="margin-top:6px"><span>주문 정리</span><b>12건</b></div>
+          <div class="rp-row"><span>정산 검산</span><b>3건</b></div>
+          <div class="rp-row"><span>확인 필요</span><b>1건</b></div>
+          <div class="rp-row"><span>발송</span><b>08:00 · 메일 2곳</b></div>
+          <p class="wc-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.6 4.4 4.4L19 7.4"/></svg>매일 같은 시간에 도착</p>
+        </div>
+      </article>
+    </div>
+    <p class="art-note" style="text-align:left;margin-top:14px">업무 이름과 화면은 예시입니다. 쓰시는 서식과 도구를 그대로 두고 그 위에 정리합니다.</p>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="wrap">
+    <div class="gauge">
+      <div class="gauge-top">
+        <p class="gauge-kicker">비용 비교 · 반복 행정 업무 기준</p>
+        <h2>사무 담당자 1명 채용의 <em>약 1/10</em></h2>
+        <p class="gauge-lede">매달 반복되는 정리·입력·집계 업무만 놓고 본 월 비용입니다. 채용·외주 모두 <b>매달 사람 손을 다시 사야</b> 하지만, 도구와 서식은 회사에 남습니다.</p>
       </div>
-      <div class="cmp-grid">
-        <div class="cmp-col">
-          <p class="cmp-lbl"><span class="k" aria-hidden="true">A</span>사무·행정 담당자 1명 추가 채용</p>
-          <p class="cmp-amt">약 300<small>만 원 / 월</small></p>
-          <p class="cmp-cap">4대보험 사업주 부담 · 퇴직급여 포함</p>
-          <ul class="cmp-list">
-            <li>채용 공고·면접·교육에 시간이 먼저 듭니다</li>
-            <li>업무량이 줄어도 매달 같은 인건비가 나갑니다</li>
-            <li>퇴사하면 인수인계와 업무 공백이 생깁니다</li>
-          </ul>
-        </div>
-        <div class="cmp-mid">
-          <span class="cmp-vs">약 1/10</span>
-          <span class="cmp-vs-sub">채용 한 달 ≈ 구독 10개월분<br>299,000 × 10 ≈ 300만 원</span>
-        </div>
-        <div class="cmp-col best">
-          <p class="cmp-lbl"><span class="k" aria-hidden="true">B</span>업무자동화 월 구독</p>
-          <p class="cmp-amt">299,000<small>원 / 월</small></p>
-          <p class="cmp-cap">부가세(VAT) 포함 · 3개월 단위</p>
-          <ul class="cmp-list">
-            <li>같은 입력에는 새벽에도 같은 계산·정리 결과</li>
-            <li>옮겨 적기·집계에서 생기는 누락·오타를 줄입니다</li>
-            <li>채용 공고·면접 없이 시작, 3개월마다 재확인</li>
-          </ul>
-        </div>
+
+      <div class="g-head" aria-hidden="true"><span>방법</span><span>월 비용</span><span>금액</span></div>
+
+      <div class="g-row">
+        <div class="g-lbl">사무·행정 담당자 1명 채용<span>4대보험·퇴직급여 포함</span></div>
+        <div class="g-track"><span class="g-fill clay" style="width:99.3%"></span></div>
+        <div class="g-val">약 298만 원</div>
       </div>
-      <div class="cmp-note">
-        <p><b>비교 기준</b> — 매달 반복되는 행정·입력·집계 업무입니다. 사람을 대체하거나 사람보다 모든 면에서 낫다는 뜻이 아니며, 판단·협상·대면 응대·현장 업무는 포함하지 않습니다. 자동 계산은 입력이 같으면 결과가 같지만, 입력값과 최종 확인의 책임은 담당자에게 있습니다.</p>
-        <p><b>인건비 산출</b> — 2026년 최저임금 월 환산액 2,156,880원(월 209시간)에 사업주 4대보험 부담(약 11%)을 더하면 약 239만 원, 퇴직급여 충당(월 급여의 1/12)까지 포함하면 약 257만 원입니다. 월급 250만 원 기준으로는 4대보험·퇴직급여를 포함해 약 298만 원이므로, 실제 채용 비용은 월 약 300만 원으로 봅니다(최저선 257만 원). 채용·교육 기간과 퇴사 시 공백은 별도입니다.</p>
+
+      <div class="g-row">
+        <div class="g-lbl">시간제 사무보조<span>주 20시간 · 최저임금 기준</span></div>
+        <div class="g-track"><span class="g-fill stone" style="width:40%"></span></div>
+        <div class="g-val">약 120만 원</div>
+      </div>
+
+      <div class="g-row">
+        <div class="g-lbl">외주 사무보조<span>월 20시간 · 시급 2만 원 기준</span></div>
+        <div class="g-track"><span class="g-fill mist" style="width:13.3%"></span></div>
+        <div class="g-val">약 40만 원</div>
+      </div>
+
+      <div class="g-row best">
+        <div class="g-lbl">업무자동화 월 구독<span>부가세 포함 · 3개월 단위</span></div>
+        <div class="g-track"><span class="g-fill best" style="width:10%"></span></div>
+        <div class="g-val">299,000원</div>
+      </div>
+
+      <div class="g-note">
+        <p><b>산출</b> — 2026년 최저임금 월 환산 2,156,880원(월 209시간). 채용은 월급 250만 원에 사업주 4대보험(약 11%)과 퇴직급여(월 급여의 1/12)를 더해 약 298만 원입니다. 시간제는 시급 10,320원 × 월 104.4시간에 4대보험을 더해 약 120만 원, 외주는 시급 2만 원 × 20시간으로 40만 원입니다(외주 단가는 업체마다 다릅니다).</p>
+        <p><b>비교 기준</b> — 매달 반복되는 행정·입력·집계 업무만 비교합니다. 사람을 대체하거나 사람보다 모든 면에서 낫다는 뜻이 아니며, 판단·협상·대면 응대·현장 업무는 포함하지 않습니다. 자동 계산은 입력이 같으면 결과가 같지만, 입력값과 최종 확인의 책임은 담당자에게 있습니다.</p>
       </div>
     </div>
-    <div class="cmp-cta">
+
+    <div class="g-cta">
       <div class="t">
         <p>우리 회사는 어디서 시간이 새는지, 1분으로 확인해 보세요.</p>
         <span>7문항 · 결제 없음 · 상담을 원하지 않으시면 응답만으로 종료</span>
@@ -642,55 +966,28 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
   </div>
 </section>
 
-<section id="problem">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num">01 — 문제</span>
-      <h2>매달 같은 일이, 다시 사람을 기다립니다</h2>
-      <p>업무를 바꾸자는 이야기가 아닙니다. 이미 매달 반복되는 일 가운데 손이 가장 많이 가는 부분만 골라 정리합니다.</p>
-    </div>
-    <div class="cards3">
-      <article class="pcard">
-        <span class="k" aria-hidden="true">A</span>
-        <h3>견적·발주 정리</h3>
-        <p>거래처별 단가와 조건이 파일마다 다르고, 담당자가 바뀌면 처음부터 다시 확인합니다.</p>
-      </article>
-      <article class="pcard">
-        <span class="k" aria-hidden="true">B</span>
-        <h3>월말 정산·증빙</h3>
-        <p>매출·매입 자료를 모아 세금계산서와 정산표를 손으로 맞춥니다. 빠뜨린 건은 다음 달에 발견됩니다.</p>
-      </article>
-      <article class="pcard">
-        <span class="k" aria-hidden="true">C</span>
-        <h3>재고·고객 응대</h3>
-        <p>재고 확인, 납기 회신, 같은 질문에 대한 답변이 매번 새로 만들어집니다.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section id="scope" class="sec tint">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-num">02 — 제공 범위</span>
+      <span class="sec-num">03 — 제공 범위</span>
       <h2>무엇을 해 드리나요</h2>
       <p>한 번에 회사를 바꾸지 않습니다. 3개월 동안 반복 업무 1~2개를 표준화하는 것이 기본 범위입니다.</p>
     </div>
     <div class="scope-grid">
       <article class="sitem">
-        <span class="n" aria-hidden="true">1</span>
+        <span class="n" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4 4"/></svg></span>
         <div><h3>반복 업무 진단 (구축 시 1회)</h3><p>어떤 일이 매달 반복되고, 어디서 시간이 새는지 함께 정리합니다.</p></div>
       </article>
       <article class="sitem">
-        <span class="n" aria-hidden="true">2</span>
+        <span class="n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.6 3.4H7.2a2 2 0 0 0-2 2v13.2a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V9z"/><path d="M13.6 3.4V9h5.4"/><path d="M8.8 12.6h6.4M8.8 16h4.2"/></svg></span>
         <div><h3>표준 시트·문서 템플릿</h3><p>거래처·품목·단가 기준을 한곳에 모아, 누가 해도 같은 결과가 나오게 만듭니다.</p></div>
       </article>
       <article class="sitem">
-        <span class="n" aria-hidden="true">3</span>
+        <span class="n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.4 3.2 5.6 13.4h5.2l-.6 7.4 8-10.6h-5.4z"/></svg></span>
         <div><h3>자동 계산·정리 도구</h3><p>견적·정산·재고 계산을 브라우저에서 바로 쓰는 도구로 만듭니다. 설치 없이 링크로 열립니다.</p></div>
       </article>
       <article class="sitem">
-        <span class="n" aria-hidden="true">4</span>
+        <span class="n" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.2 16.4a8 8 0 0 1 15.6 0"/><path d="M12 16.4l3.6-4"/><circle cx="12" cy="16.6" r="1.3"/><path d="M4 19.4h16"/></svg></span>
         <div><h3>월 1회 점검·수정</h3><p>사용 기록을 확인하고, 막히는 부분을 고칩니다. 점검은 30분 내외입니다.</p></div>
       </article>
     </div>
@@ -706,7 +1003,7 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
 <section id="price">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-num">03 — 가격</span>
+      <span class="sec-num">04 — 가격</span>
       <h2>가격은 하나입니다</h2>
       <p>가격대별 선택지를 두지 않습니다. 첫 검증은 월 29.9만 원 단일 상품으로 진행합니다.</p>
     </div>
@@ -750,7 +1047,7 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
 <section id="how" class="sec tint">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-num">04 — 진행 방식</span>
+      <span class="sec-num">05 — 진행 방식</span>
       <h2>결제는 마지막에, 결정은 범위를 확인한 뒤에</h2>
       <p>조사와 상담 단계에서는 비용이 발생하지 않습니다. 4단계 중 원하는 곳에서 멈추셔도 됩니다.</p>
     </div>
@@ -786,7 +1083,7 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
 <section id="fit">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-num">05 — 대상</span>
+      <span class="sec-num">06 — 대상</span>
       <h2>이런 업체에 맞습니다</h2>
       <p>맞지 않는 경우도 먼저 알려 드립니다. 상담 전에 판단하실 수 있게 적어 두었습니다.</p>
     </div>
@@ -816,7 +1113,7 @@ footer{background:#08100E;color:var(--d-muted);padding:36px 0 46px;
 <section id="faq" class="sec tint">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-num">06 — 자주 묻는 질문</span>
+      <span class="sec-num">07 — 자주 묻는 질문</span>
       <h2>계약 전에 확인하세요</h2>
     </div>
     <div class="faq">
