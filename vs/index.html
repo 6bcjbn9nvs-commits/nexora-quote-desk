@@ -11,10 +11,10 @@
 <meta name="theme-color" content="#FAF9F5">
 <meta name="color-scheme" content="light">
 <title>딱멈춰 — 가운데서 딱 멈춰!</title>
-<meta name="description" content="움직이는 칼을 기둥 한가운데서 딱 멈춰라. 직선·곡선·직각 궤적, 칼 스킨과 타격 효과. 3라운드, 갈수록 빨라진다.">
+<meta name="description" content="날아오는 오리·슈퍼맨·고양이·립스틱을 기둥 한가운데서 딱 멈춰라. 1·3·5판, 직선·곡선·직각 궤적, 8종 캐릭터 세트와 정확도별 타격 연출.">
 <meta property="og:site_name" content="딱멈춰">
 <meta property="og:title" content="딱멈춰 — 내 기록을 이겨봐">
-<meta property="og:description" content="가운데에서 딱 멈춰. 3라운드, 갈수록 빨라진다. 친구 기록에 도전해봐.">
+<meta property="og:description" content="오리·슈퍼맨·고양이·립스틱이 날아온다. 가운데에서 딱 멈춰. 1·3·5판, 갈수록 빨라진다. 친구 기록에 도전해봐.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nexoralabs.kr/vs/">
 <meta property="og:image" content="https://nexoralabs.kr/vs/og-ddalmeomchwo.png">
@@ -23,7 +23,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="딱멈춰 — 내 기록을 이겨봐">
-<meta name="twitter:description" content="가운데에서 딱 멈춰. 3라운드, 갈수록 빨라진다.">
+<meta name="twitter:description" content="오리·슈퍼맨·고양이·립스틱이 날아온다. 가운데에서 딱 멈춰. 1·3·5판.">
 <meta name="twitter:image" content="https://nexoralabs.kr/vs/og-ddalmeomchwo.png">
 <style>
 :root{
@@ -146,6 +146,14 @@ h1,h2,p{margin:0}
 .mode .ds{font-size:9.5px;color:var(--muted);font-weight:800;letter-spacing:-.03em;white-space:nowrap}
 .mode[aria-pressed="true"]{background:var(--lime);box-shadow:0 3px 0 var(--ink)}
 .mode[aria-pressed="true"] .nm i{background:var(--ink)}
+
+.rpick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rbtn{display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 4px 6px;border-radius:11px;
+  background:#fff;border:1.6px solid rgba(20,20,15,.42);transition:transform .1s,box-shadow .1s,background .15s}
+.rbtn b{font-size:11.5px;font-weight:900;color:var(--ink);letter-spacing:-.04em}
+.rbtn span{font-size:8.5px;font-weight:800;color:var(--muted);letter-spacing:-.02em}
+.rbtn:active{transform:translateY(1px)}
+.rbtn[aria-pressed="true"]{background:var(--lime);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
 
 .skinbar{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:15px;
   background:#fff;border:1.8px solid var(--ink);box-shadow:var(--hard-xs);text-align:left;
@@ -390,7 +398,7 @@ h1,h2,p{margin:0}
       <span class="face" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M8.4 9.2v2.6" stroke="#14140F" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M14.6 9.4l2 1.4-2 1.4" stroke="#14140F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8.8 15.2c1.6 1.5 4.2 1.5 5.8 0" stroke="#14140F" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M12 15.6c0 1.6.6 2.4 1.6 2.4s1.3-1 .6-1.9" stroke="#FF6B6B" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
       </span>
-      <span class="bt"><b>딱멈춰</b><span class="lv">V4</span></span>
+      <span class="bt"><b>딱멈춰</b><span class="lv">V4.1</span></span>
     </span>
     <div class="top-r">
       <button class="ib" id="btnCustom" aria-label="꾸미기 열기">
@@ -417,7 +425,7 @@ h1,h2,p{margin:0}
     <div class="hero">
       <span class="kicker">딱 —!</span>
       <h1 id="heroTitle">가운데서<br><em>딱 멈춰!</em></h1>
-      <p id="heroSub">움직이는 칼을 기둥 한가운데서 멈추면 끝.<br><b>3번 중 제일 잘한 기록</b>으로 겨뤄요.</p>
+      <p id="heroSub">날아오는 캐릭터를 기둥 한가운데서 멈추면 끝.<br><b>1·3·5판 중 고른 횟수</b>로 겨뤄요.</p>
       <svg class="squig" viewBox="0 0 104 9" fill="none" aria-hidden="true"><path d="M2 6.2c9-4.6 17 2.2 26-1.2s17 3.4 26-1 17 3.2 26-1.2 13 2.2 22 1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
     </div>
 
@@ -430,6 +438,11 @@ h1,h2,p{margin:0}
     </div>
 
     <div class="home-panel">
+      <div class="rpick" id="roundRow">
+        <button class="rbtn" data-r="1" aria-pressed="false"><b>1판</b><span>단판</span></button>
+        <button class="rbtn" data-r="3" aria-pressed="true"><b>3판</b><span>기본</span></button>
+        <button class="rbtn" data-r="5" aria-pressed="false"><b>5판</b><span>길게</span></button>
+      </div>
       <div class="mode-row" id="modeRow">
         <button class="mode" data-m="straight" aria-pressed="true"><span class="nm"><i></i>직선</span><span class="ds">일자 왕복</span></button>
         <button class="mode" data-m="curve" aria-pressed="false"><span class="nm"><i></i>곡선</span><span class="ds">물결 궤적</span></button>
@@ -534,7 +547,15 @@ h1,h2,p{margin:0}
     <div class="dw-head"><b>꾸미기<span>고르면 위 화면에서 바로 시험해요</span></b><button class="dw-x" id="dwClose">닫기</button></div>
     <div class="dw-body">
       <div class="sec">
-        <div class="sec-h"><b>궤적</b><span>칼이 움직이는 길</span></div>
+        <div class="sec-h"><b>횟수</b><span>몇 번 멈출까요</span></div>
+        <div class="rpick" id="roundGrid">
+          <button class="rbtn" data-r="1" aria-pressed="false"><b>1판</b><span>단판</span></button>
+          <button class="rbtn" data-r="3" aria-pressed="true"><b>3판</b><span>기본</span></button>
+          <button class="rbtn" data-r="5" aria-pressed="false"><b>5판</b><span>길게</span></button>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><b>궤적</b><span>캐릭터가 움직이는 길</span></div>
         <div class="mgrid" id="modeGrid">
           <button class="mcard" data-m="straight" aria-pressed="true"><canvas width="132" height="76"></canvas><b>직선</b><span>일자 왕복</span></button>
           <button class="mcard" data-m="curve" aria-pressed="false"><canvas width="132" height="76"></canvas><b>곡선</b><span>물결처럼</span></button>
@@ -542,11 +563,11 @@ h1,h2,p{margin:0}
         </div>
       </div>
       <div class="sec">
-        <div class="sec-h"><b>칼 스킨</b><span>6종 · 프리미엄 3종은 체험</span></div>
+        <div class="sec-h"><b>스킨 세트</b><span>8종 · 캐릭터 5 · 프리미엄 5종 체험</span></div>
         <div class="srow" id="skinRow"></div>
       </div>
       <div class="sec">
-        <div class="sec-h"><b>타격 효과</b><span>기둥이 부서지는 방식</span></div>
+        <div class="sec-h"><b>타격 효과</b><span>맞은 자리·정확도에 따라</span></div>
         <div class="fxrow" id="fxRow">
           <button class="fx" data-fx="auto" aria-pressed="true"><b>자동</b><span>스킨 전용</span></button>
           <button class="fx" data-fx="slice" aria-pressed="false"><b>싹둑</b><span>잘려 낙하</span></button>
@@ -561,6 +582,6 @@ h1,h2,p{margin:0}
   <div class="toast" id="toast"></div>
 </div>
 
-<script src="v4.js?v=4.0.3"></script>
+<script src="v4.js?v=4.1.0"></script>
 </body>
 </html>
