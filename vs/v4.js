@@ -606,7 +606,7 @@ const HIT_TRIM = { classic:1.15, jelly:1.15, duck:1.00, makeup:0.88, super:0.99,
 const HIT_BY_FX = { watermelon:"classic", slice:"classic", jellymelt:"jelly", melt:"jelly",
   cheese:"duck", glam:"makeup", collapse:"super", milk:"cat", crater:"ufo", bone:"shiba", burst:"super" };
 const HIT_BUF = {};
-let hitFetch = null;
+let hitFetch = null, HIT_LAST = null;
 function hitKey(fx, skin){
   if(HIT_BY_FX[fx]) return HIT_BY_FX[fx];
   if(HIT_SRC[skin]) return skin;
@@ -657,6 +657,7 @@ function sHit(fx, skin, grade, dst){
       g.gain.value = (HIT_TRIM[key] || 1) * (grade === "miss" ? .74 : 1);
       src.connect(g); g.connect(out);
       src.start(c.currentTime);
+      HIT_LAST = { key, t:Date.now(), grade:grade||"perfect", dur:+buf.duration.toFixed(3) };
       return;
     }catch(e){}
   }
@@ -4461,7 +4462,7 @@ function boot(){
     getAudio:()=>actx?{state:actx.state, sr:actx.sampleRate}:null,
     nodes:()=>({actx, master:AMAST, bgm:ABGM, sfx:ASFX, comp:ACOMP}),
     hits:()=>({ src:HIT_SRC, loaded:Object.keys(HIT_BUF).sort(),
-      dur:Object.fromEntries(Object.entries(HIT_BUF).map(([k,b])=>[k,+b.duration.toFixed(3)])), trim:HIT_TRIM }),
+      dur:Object.fromEntries(Object.entries(HIT_BUF).map(([k,b])=>[k,+b.duration.toFixed(3)])), trim:HIT_TRIM, last:HIT_LAST }),
     bgm:()=>({on:BGM.on, scene:BGM.scene, step:BGM.step, level:BGM.level, bus:ABGM?+ABGM.gain.value.toFixed(3):0, timer:!!BGM.timer}) } }; }
 }
 
