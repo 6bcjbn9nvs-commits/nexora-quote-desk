@@ -222,6 +222,7 @@ function unlockAudio(){
     }
     if(actx.state === "suspended") actx.resume();
     audioGraph();
+    hitPreload();
     if(audioReady){ bgmWake(); return; }
     const n = Math.max(1, Math.floor(actx.sampleRate * 0.03));
     const buf = actx.createBuffer(1, n, actx.sampleRate);
@@ -250,6 +251,7 @@ function ac(){
     if(!actx){ const A = window.AudioContext || window.webkitAudioContext; if(!A) return null; actx = new A(); }
     if(actx.state === "suspended") actx.resume();
     audioGraph();
+    if(!hitFetch) hitPreload();
     return actx;
   }catch(e){ return null; }
 }
@@ -586,166 +588,80 @@ function sWhoosh(){
   const c = ac(); if(!c) return; const t = c.currentTime;
   nTo(fxBus(), .22, 900, 2400, .115, t, 1.1, "bandpass", .035);
 }
-/* ---------- v4.3.1 타격음: 캐릭터 8종 시그니처 ----------
-   폰 스피커 기준 설계
-   · 120~260Hz 펀치 바디  — 손에 "퍽" 하고 닿는 무게
-   · 1~3.5kHz 어택 클릭   — "짝/쾅" 하고 튀는 선명도
-   · 그 위에 캐릭터 고유 소리(꽥·야옹·멍·삐융·쿠웅·샤라랑·보잉·스웩)를 가장 크게
+/* ---------- v4.4 실제 녹음 타격음: 캐릭터 8종 시그니처 샘플 ----------
+   v4.3.1의 오실레이터/포먼트 합성(fmtVoice)은 "꽥/야옹"이 아니라 기계음으로 들렸다.
+   실제 녹음(CC0 · 퍼블릭도메인 · 상업용 무료) 소스를 ffmpeg로 다듬어 8종 MP3로 탑재:
+   vs/sfx/hit_*.mp3 — 0.50~0.78초, 피크 -2dBFS, 44.1kHz 모노 128kbps.
+   첫 제스처에서 decodeAudioData 로 프리로드하고, 재생 직전 BGM 을 0.15배로 덕킹한다.
+   출처·라이선스: vs/sfx/CREDITS.md
    ------------------------------------------------------------------ */
-/* 펀치 바디 + 어택 클릭 (모든 타격의 공통 뼈대) */
-function hitBody(B, t, f0, f1, dur, gain){
-  oTo(B, f0, f1, dur, "sine", gain, t, {atk:.002});
-  oTo(B, f0*1.55, f1*1.45, dur*0.55, "triangle", gain*0.40, t, {atk:.002});
-  nTo(B, dur*0.5, 260, 90, gain*0.42, t, 0.8, "lowpass", .003);
+const HIT_SRC = {
+  classic:"sfx/hit_classic.mp3", jelly:"sfx/hit_jelly.mp3", duck:"sfx/hit_duck.mp3",
+  makeup:"sfx/hit_makeup.mp3", super:"sfx/hit_super.mp3", cat:"sfx/hit_cat.mp3",
+  ufo:"sfx/hit_ufo.mp3", shiba:"sfx/hit_shiba.mp3"
+};
+/* 세트별 음량 보정 — 8종이 같은 세기로 들리도록 실측 A가중 음량 기준으로 맞춤 */
+const HIT_TRIM = { classic:1.15, jelly:1.15, duck:1.00, makeup:0.88, super:0.99, cat:0.60, ufo:1.09, shiba:0.96 };
+/* 예전 도전 링크(legacy 스킨)와 fx 이름으로도 샘플을 찾는다 */
+const HIT_BY_FX = { watermelon:"classic", slice:"classic", jellymelt:"jelly", melt:"jelly",
+  cheese:"duck", glam:"makeup", collapse:"super", milk:"cat", crater:"ufo", bone:"shiba", burst:"super" };
+const HIT_BUF = {};
+let hitFetch = null;
+function hitKey(fx, skin){
+  if(HIT_BY_FX[fx]) return HIT_BY_FX[fx];
+  if(HIT_SRC[skin]) return skin;
+  return "classic";
 }
-function hitClick(B, t, freq, gain){
-  nTo(B, .026, freq, freq*0.52, gain, t, 1.15, "bandpass", .001);
-  oTo(B, 3600, 1500, .034, "square", gain*0.34, t, {atk:.001});
+function hitPreload(){
+  if(hitFetch || S.muted) return hitFetch;
+  const c = actx; if(!c || !c.decodeAudioData) return null;
+  const jobs = Object.keys(HIT_SRC).map(k => {
+    if(HIT_BUF[k]) return Promise.resolve();
+    return fetch(HIT_SRC[k]).then(r => {
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.arrayBuffer();
+    }).then(ab => new Promise((res, rej) => {
+      c.decodeAudioData(ab, b => { HIT_BUF[k] = b; res(); }, rej);
+    })).catch(() => {});
+  });
+  hitFetch = Promise.all(jobs);
+  return hitFetch;
 }
-/* 포먼트 음성 — 꽥/야옹/멍 같은 동물·기계 소리 (톱니파 → 포먼트 밴드패스) */
-function fmtVoice(B, t, o){
-  if(!actx || !B) return;
+/* 샘플이 아직 없을 때(로딩 전·오프라인) 아주 짧은 기본 클릭 — 합성 동물음은 쓰지 않는다 */
+function hitFallback(c, out, grade){
   try{
-    const dur = o.dur || .18;
-    const os = actx.createOscillator(), out = actx.createGain();
-    os.type = o.type || "sawtooth";
-    os.frequency.setValueAtTime(Math.max(30, o.f0), t);
-    if(o.f1) os.frequency.exponentialRampToValueAtTime(Math.max(30, o.f1), t + dur*(o.f1at==null?.55:o.f1at));
-    if(o.f2) os.frequency.exponentialRampToValueAtTime(Math.max(30, o.f2), t + dur);
-    if(o.vib){
-      const lfo = actx.createOscillator(), la = actx.createGain();
-      lfo.type = "sine"; lfo.frequency.value = o.vib; la.gain.value = o.vibAmt || 18;
-      lfo.connect(la); la.connect(os.frequency);
-      lfo.start(t); lfo.stop(t + dur + .05);
-    }
-    (o.formants || [[800,6,.9]]).forEach(f => {
-      const bq = actx.createBiquadFilter(); bq.type = "bandpass";
-      bq.frequency.setValueAtTime(f[0], t); bq.Q.value = f[1];
-      const bg = actx.createGain(); bg.gain.value = f[2];
-      os.connect(bq); bq.connect(bg); bg.connect(out);
-    });
-    /* 몸통(숨소리·그르렁) */
-    const lp = actx.createBiquadFilter(); lp.type = "lowpass";
-    lp.frequency.setValueAtTime(o.body || 700, t);
-    const lg = actx.createGain(); lg.gain.value = .40;
-    os.connect(lp); lp.connect(lg); lg.connect(out);
-    const g = o.gain == null ? .2 : o.gain;
-    out.gain.setValueAtTime(.0001, t);
-    out.gain.exponentialRampToValueAtTime(Math.max(.0003, g), t + (o.atk||.006));
-    out.gain.exponentialRampToValueAtTime(Math.max(.0003, g*.72), t + dur*.5);
-    out.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    out.connect(B);
-    os.start(t); os.stop(t + dur + .05);
+    const t = c.currentTime;
+    const g = c.createGain(); g.gain.value = .5; g.connect(out);
+    const os = c.createOscillator(); os.type = "triangle";
+    os.frequency.setValueAtTime(grade === "miss" ? 240 : 340, t);
+    os.frequency.exponentialRampToValueAtTime(120, t + .07);
+    const eg = c.createGain();
+    eg.gain.setValueAtTime(.0001, t);
+    eg.gain.exponentialRampToValueAtTime(.30, t + .003);
+    eg.gain.exponentialRampToValueAtTime(.0001, t + .09);
+    os.connect(eg); eg.connect(g);
+    os.start(t); os.stop(t + .12);
   }catch(e){}
 }
-/* 파편·유리·콘크리트 부서지는 잔조각 */
-function shards(B, t, n, spread, gain, f0){
-  for(let i=0;i<n;i++){
-    const f = f0*(0.55 + Math.random()*1.15);
-    nTo(B, .045+Math.random()*.05, f, f*0.55, gain*(0.7+Math.random()*.6), t + spread*(i/n) + Math.random()*.03, 1.3, "bandpass", .002);
-  }
-}
-/* 세트별 음량 트림 — 8종이 같은 세기로 들리도록 (클리핑 방지용 헤드룸 포함) */
-function hitBus(skin, dest){
-  const trims = { classic:1.00, jelly:1.06, duck:1.00, makeup:1.02, super:.95, cat:1.05, ufo:.74, shiba:1.30 };
-  const gk = trims[skin] || 1;
-  if(!actx || Math.abs(gk-1) < 0.01) return dest;
-  try{
-    const tg = actx.createGain(); tg.gain.value = gk; tg.connect(dest);
-    setTimeout(()=>{ try{ tg.disconnect(); }catch(e){} }, 1800);
-    return tg;
-  }catch(e){ return dest; }
-}
-/* 세트 전용 타격음 — 8종 1:1 (dst 로 홈 미리보기 볼륨 조절) */
+/* 세트 전용 타격음 — 실제 녹음 샘플 8종 1:1 (dst 로 홈 미리보기 볼륨 조절) */
 function sHit(fx, skin, grade, dst){
   const c = ac(); if(!c) return;
-  const B = hitBus(skin, dst || fxBus());
-  const t0 = c.currentTime, g = grade || "perfect";
+  const out = dst || fxBus();
   if(!dst) duckBgm(.15, .30);
-  switch(fx){
-    case "watermelon": case "slice":      /* 클래식 칼 — 금속 슬래시 "스웩!" + 수박 쩍 파열 */
-      hitBody(B, t0, 250, 108, .17, .30);
-      hitClick(B, t0, 3100, .17);
-      nTo(B, .14, 6800, 2500, .17, t0, 2.5, "bandpass", .002);          /* 금속 슬래시 */
-      oTo(B, 3200, 900, .07, "triangle", .10, t0+.008, {atk:.001});
-      nTo(B, .22, 1600, 300, .21, t0+.022, 1.0, "lowpass", .004);       /* 과육 파열 */
-      oTo(B, 185, 68, .24, "sine", .17, t0+.05, {atk:.004});
-      nTo(B, .11, 900, 260, .08, t0+.11, 1.1, "bandpass", .006);        /* 즙 튐 */
-      break;
-    case "jellymelt": case "melt":        /* 말랑 젤리 — "보잉~" 탄성 + 찰박 */
-      hitBody(B, t0, 215, 120, .15, .28);
-      hitClick(B, t0, 2600, .18);
-      nTo(B, .05, 3400, 1500, .07, t0, 1.4, "bandpass", .001);
-      oTo(B, 150, 430, .16, "sine", .30, t0, {atk:.004});               /* 보잉 상승 */
-      oTo(B, 430, 142, .30, "sine", .26, t0+.135, {vib:11, vibAmt:38, atk:.006});
-      nTo(B, .22, 1150, 320, .11, t0+.10, 1.3, "bandpass", .012);       /* 젤리 찰박 */
-      break;
-    case "cheese":                        /* 멍한 오리 — 펀치 + "꽥-꽥!" 2연타 */
-      hitBody(B, t0, 240, 120, .14, .30);
-      hitClick(B, t0, 2900, .17);
-      fmtVoice(B, t0+.03, { f0:470, f1:330, dur:.15, formants:[[760,7,.95],[1900,9,.58],[2750,10,.26]], gain:.44, body:900, vib:24, vibAmt:16 });
-      fmtVoice(B, t0+.175, { f0:430, f1:290, dur:.15, formants:[[720,7,.92],[1800,9,.55],[2650,10,.24]], gain:.38, body:850, vib:22, vibAmt:15 });
-      oTo(B, 300, 180, .10, "triangle", .09, t0+.31, {atk:.01});
-      break;
-    case "glam":                          /* 메이크업 변신 — 묵직 팝 + "샤라랑~" / 빗나가면 "푸쉬-뾱!" */
-      if(g === "miss"){
-        oTo(B, 340, 92, .26, "sawtooth", .21, t0, {ff:900, ft:"bandpass", q:2, vib:16, vibAmt:46, atk:.006});
-        oTo(B, 130, 62, .20, "sine", .15, t0+.03, {atk:.006});
-        nTo(B, .10, 1300, 520, .07, t0+.02, 1.2, "bandpass", .004);
-      }else{
-        hitBody(B, t0, 225, 96, .15, .29);
-        hitClick(B, t0, 2700, .13);
-        const ar = g === "normal" ? [[1046,.11],[1318,.11],[1568,.10]]
-                                  : [[1046,.12],[1318,.12],[1568,.12],[2093,.11]];
-        ar.forEach((f,i)=>oTo(B, f[0], f[0], .22, "sine", f[1], t0+.04+i*.045, {atk:.003}));
-        nTo(B, .26, 5200, 8400, .05, t0+.02, 1.2, "bandpass", .02);     /* 샤라랑 */
-        oTo(B, 2093, 3136, .16, "triangle", .05, t0+.20, {atk:.006});
-      }
-      break;
-    case "collapse":                      /* 허당 슈퍼맨 — 초인 착지 "쿠웅!!" + 와장창 */
-      hitBody(B, t0, 165, 46, .44, .36);
-      nTo(B, .32, 340, 62, .17, t0, 0.7, "lowpass", .004);              /* 땅 울림 */
-      oTo(B, 96, 38, .52, "sine", .18, t0+.05, {atk:.006});
-      nTo(B, .05, 3200, 1400, .10, t0, 1.2, "bandpass", .001);
-      shards(B, t0+.09, 7, .30, .105, 3400);                            /* 유리·콘크리트 파편 */
-      break;
-    case "milk":                          /* 냥냥 펀치 — "퍽!" + "야옹!" + 팩 터짐 */
-      hitBody(B, t0, 225, 110, .14, .29);
-      hitClick(B, t0, 2800, .17);
-      fmtVoice(B, t0+.03, { f0:560, f1:780, dur:.12, f1at:.45, formants:[[1050,9,.9],[2000,10,.6],[3200,10,.26]], gain:.40, body:900 });
-      fmtVoice(B, t0+.14, { f0:720, f1:430, dur:.20, formants:[[1080,9,.86],[2050,10,.56],[3150,10,.24]], gain:.42, body:820, vib:6, vibAmt:10 });
-      nTo(B, .08, 1500, 700, .11, t0+.10, 1.2, "bandpass", .002);       /* 팩 터짐 */
-      oTo(B, 190, 92, .12, "sine", .12, t0+.10, {atk:.003});
-      break;
-    case "crater":                        /* 외계인 UFO — "삐유웅!" 레이저 + 운석 "쿠웅!" */
-      hitBody(B, t0, 200, 72, .28, .30);
-      oTo(B, 2150, 240, .28, "sine", .26, t0, {vib:28, vibAmt:80, atk:.003});
-      oTo(B, 1500, 340, .22, "square", .10, t0, {ff:3000, ft:"lowpass", q:1, atk:.004});
-      oTo(B, 110, 34, .46, "sine", .30, t0+.11, {atk:.005});
-      nTo(B, .34, 320, 58, .15, t0+.11, 0.7, "lowpass", .004);
-      shards(B, t0+.16, 4, .22, .07, 2400);
-      break;
-    case "bone":                          /* 시바견 로켓 — 힘찬 "멍!" + 뼈다귀 "와작!" */
-      hitBody(B, t0, 215, 100, .14, .29);
-      hitClick(B, t0, 2900, .16);
-      fmtVoice(B, t0+.02, { f0:340, f1:265, dur:.17, formants:[[560,7,.92],[1150,8,.52],[2350,9,.24]], gain:.46, body:700, vib:18, vibAmt:12 });
-      fmtVoice(B, t0+.20, { f0:310, f1:235, dur:.11, formants:[[550,7,.85],[1120,8,.48],[2280,9,.22]], gain:.28, body:680 });
-      for(let i=0;i<3;i++) nTo(B, .05, 2300-i*260, 1200-i*160, .085, t0+.30+i*.055, 1.3, "bandpass", .002);  /* 와작 */
-      oTo(B, 140, 60, .20, "sine", .12, t0+.30, {atk:.004});
-      break;
-    case "burst":                         /* 옛 링크 세트(홀로그램·번개) */
-      hitBody(B, t0, 190, 55, .40, .30);
-      nTo(B, .34, 1500, 120, .16, t0, .9, "bandpass", .004);
-      hitClick(B, t0, 3600, .12);
-      break;
-    default:
-      hitBody(B, t0, 220, 100, .16, .28);
-      hitClick(B, t0, 3000, .14);
-      nTo(B, .16, 4200, 900, .12, t0, 2.2, "bandpass", .003);
+  const key = hitKey(fx, skin);
+  const buf = HIT_BUF[key];
+  if(buf){
+    try{
+      const src = c.createBufferSource(); src.buffer = buf;
+      const g = c.createGain();
+      g.gain.value = (HIT_TRIM[key] || 1) * (grade === "miss" ? .74 : 1);
+      src.connect(g); g.connect(out);
+      src.start(c.currentTime);
+      return;
+    }catch(e){}
   }
-  if(skin === "neon") oTo(B, 2600, 900, .09, "square", .026, t0+.02, {atk:.002});
-  if(skin === "bolt") nTo(B, .40, 5200, 2400, .04, t0+.02, 2.4, "bandpass", .01);
-  if(skin === "holo") [1200,1600,2000].forEach((f,i)=>oTo(B, f, f*1.02, .08, "sine", .032, t0+.03+i*.05, {atk:.004}));
+  hitFallback(c, out, grade);
+  hitPreload();
 }
 
 function buzz(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
@@ -4544,6 +4460,8 @@ function boot(){
   if(window.__nxQA){ window.__ddal = { S, G, pathAt, crossError, MODES, SKINS, FXS, ROUND_GAPS, setRounds, buildUrl, parseChallenge, skinFx, qaImpact, _dbg:{ drawSlice, drawBurst, drawMelt, drawChip, drawGlam, drawPillar, drawBody, drawCharacter, drawHumanFace, pillarGeom, drawBG, paintKnife, paintSkinIcon, charSize, burstFor, jagHole, drawCrackFan, drawImpactFlash, charVis:()=>CHAR_VIS, sHit, unlockAudio, sJudge, sFinale, sSnap, sPop, sRoundPop, sCopyDone, sLaunch, sTurnTick, sWhoosh, audioProbe, bgmTick,
     getAudio:()=>actx?{state:actx.state, sr:actx.sampleRate}:null,
     nodes:()=>({actx, master:AMAST, bgm:ABGM, sfx:ASFX, comp:ACOMP}),
+    hits:()=>({ src:HIT_SRC, loaded:Object.keys(HIT_BUF).sort(),
+      dur:Object.fromEntries(Object.entries(HIT_BUF).map(([k,b])=>[k,+b.duration.toFixed(3)])), trim:HIT_TRIM }),
     bgm:()=>({on:BGM.on, scene:BGM.scene, step:BGM.step, level:BGM.level, bus:ABGM?+ABGM.gain.value.toFixed(3):0, timer:!!BGM.timer}) } }; }
 }
 
