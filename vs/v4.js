@@ -4171,6 +4171,9 @@ function shareText(){
 }
 function doShare(){
   const url = buildUrl(), text = shareText();
+  /* 공유 "시도"를 먼저 남긴다 — challenge_share는 완료(전송/복사)만 잡히므로
+     시트를 열고 닫는 사람까지 보이게 한다. */
+  track("challenge_share_click", { mission:S.mission, has_challenge:S.challenge?1:0, rounds:S.rounds });
   const ok = method => {
     track("challenge_share", {
       score_ms:S.finalMs, share_method:method, share_type: method==="native"?"web_share":"clipboard",
@@ -4181,14 +4184,17 @@ function doShare(){
   };
   if(navigator.share){
     navigator.share({ title:"딱멈춰", text, url }).then(()=>ok("native"))
-      .catch(err=>{ if(!err || err.name!=="AbortError") copy(text+"\n"+url, ok); });
+      .catch(err=>{
+        if(!err || err.name!=="AbortError") copy(text+"\n"+url, ok);
+        else track("challenge_share_cancel", { method:"native" });
+      });
   }else{
     copy(text+"\n"+url, ok);
   }
 }
 function copy(str, ok){
   const done = ()=>ok("copy");
-  const fail = ()=>{ window.prompt("이 문구를 복사해 카톡에 붙여넣으세요", str); };
+  const fail = ()=>{ track("challenge_share_copy_fail", {}); window.prompt("이 문구를 복사해 카톡에 붙여넣으세요", str); };
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(str).then(done).catch(fail);
   }else{

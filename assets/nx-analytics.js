@@ -98,13 +98,16 @@
         var v = utmContent(href);
         if (v) p.cta_variant = v;
         send('cta_click', p);
-        // 유료 Kit/Pro/Lite로 나가는 클릭은 별도 전환 이벤트로도 남긴다
-        if (calculatorPage() && kind.indexOf('buy_') === 0) {
+        /* 유료 Kit/Pro/Lite로 나가는 클릭은 페이지와 상관없이 별도 전환 이벤트로도 남긴다.
+           (예전에는 계산기 페이지에서만 보내서 /, /kit-*, /b2b/의 구매 클릭이 gumroad_click에
+            하나도 잡히지 않았다 — 28일 0건의 원인) */
+        if (kind.indexOf('buy_') === 0) {
           send('gumroad_click', {
             product: kind.replace('buy_', ''),
             cta_section: p.cta_section,
             cta_variant: p.cta_variant || '',
-            page_lang: pageLang()
+            page_lang: pageLang(),
+            cta_page: calculatorPage() ? 'calculator' : 'marketing'
           });
         }
       }

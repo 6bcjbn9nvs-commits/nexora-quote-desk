@@ -229,6 +229,10 @@
   }
   .ad-sim-fill { height: 100%; width: 0%; background: var(--accent-green); transition: width 0.1s linear; }
 </style>
+<!-- nx-analytics: 이 게임 페이지에는 GA4·Clarity 태그가 아예 없어서 /play/ 유입·플레이가 하나도 집계되지 않았다 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RQG9XZQW8C"></script>
+<script>/* nx-qa-guard: 내부 QA·캡처 접속(?qa= ?v= ?shot= ?nx_skip=1, /qa/)은 GA4·Clarity로 보내지 않는다 */window.__nxQA=(function(){try{return /(?:^|[?&])(qa|v|shot|nx_skip)=/.test(location.search)||/\/qa\//.test(location.pathname);}catch(e){return false;}})();</script>
+<script>if(!window.__nxQA){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-RQG9XZQW8C');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlnes7qjbe");}</script>
 </head>
 <body>
 <div class="app-shell">
@@ -349,6 +353,14 @@
 </div>
 
 <script>
+/* GA4 이벤트 도우미 — 이 페이지 전용(arcade_*)으로만 쓴다. 입력값·개인정보는 보내지 않는다. */
+window.nxTrack = function(name, params){
+  try{
+    if (window.__nxQA || typeof window.gtag !== 'function') return;
+    if (name === 'arcade_first_drop') { if (window.__nxDropTracked) return; window.__nxDropTracked = 1; }
+    window.gtag('event', name, params || {});
+  }catch(e){}
+};
 (() => {
   // === 1. Production Ad / Analytics Bridge (Ready for Poki / CrazyGames / AdSense H5) ===
   window.NexoraAdBridge = {
@@ -648,6 +660,7 @@
   function dropBall(x) {
     if (gameOver || dropCooldown > 0 || activeTool) return;
     ensureAudio();
+    nxTrack('arcade_first_drop');
     const tier = currentTier;
     const r = TIERS[tier].r;
     const clampedX = Math.max(r + 6, Math.min(W - r - 6, x));
@@ -984,6 +997,7 @@
 
   function showGameOverModal() {
     const earned = Math.max(5, Math.floor(score / 40));
+    nxTrack('arcade_over', { score: score, top_tier: maxTierReached, lang: lang });
     coins += earned;
     localStorage.setItem('nexora_coins', String(coins));
     document.getElementById('coinDisplay').textContent = coins;
@@ -1024,6 +1038,7 @@
 
   document.getElementById('btnShare').addEventListener('click', async () => {
     const txt = `NEON DROP : MERGE — ${score.toLocaleString()} pts (${TIERS[maxTierReached].name} Core)! 🔥`;
+    nxTrack('arcade_share', { score: score, method: navigator.share ? 'native' : 'clipboard' });
     if (navigator.share) {
       try { await navigator.share({ title: 'NEON DROP : MERGE', text: txt, url: location.href }); return; } catch {}
     }

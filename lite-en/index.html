@@ -20,12 +20,14 @@
   window.gtag = function(){ window.dataLayer.push(arguments); };
   gtag("js", new Date());
   gtag("config", "G-RQG9XZQW8C");
+  /* Clarity를 이 페이지에도 건다 — 72.73% 이탈이 "어디서" 나가는지 세션 기록으로 본다 */
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlnes7qjbe");
 })();
 </script>
 <script src="/assets/nx-analytics.js" defer></script>
 <script>window.__nxErr=[];window.addEventListener("error",function(e){window.__nxErr.push(String((e&&e.message)||e));});window.addEventListener("unhandledrejection",function(e){window.__nxErr.push("promise:"+String(e&&e.reason));});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src data: blob: https://www.googletagmanager.com https://*.google-analytics.com; font-src data:; media-src 'none'; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' https://www.googletagmanager.com https://*.clarity.ms; style-src 'unsafe-inline'; img-src data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com; font-src data:; media-src 'none'; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Free Contractor Estimate Calculator | Nexora Quote Lite</title>
 <link rel="canonical" href="https://nexoralabs.kr/lite-en/">
 <link rel="alternate" hreflang="en" href="https://nexoralabs.kr/lite-en/">
@@ -446,10 +448,15 @@
   }
 /* ===== conversion layer: 1-click demo + upgrade CTA ===== */
   .hero-cta{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
-  .btn.demo{border-color:#bfe3db; background:linear-gradient(180deg,#eef8f6,#e2f2ee); color:#0a6a61; font-weight:750}
-  .btn.demo:hover{background:linear-gradient(180deg,#e6f5f2,#d9eee9); border-color:#a9d8cf}
+  /* 무료 계산기 페이지의 주 행동은 "내 견적 만들기"다. 첫 화면에 같은 크기로 크게 울리는 버튼은 하나만 둔다. */
+  .btn.demo{border-color:#0e2a47; background:linear-gradient(180deg,#173f63,#0e2a47); color:#fff; font-weight:750; box-shadow:0 1px 2px rgba(14,42,71,.3), inset 0 1px 0 rgba(255,255,255,.08)}
+  .btn.demo:hover{background:linear-gradient(180deg,#1b4a73,#10314f); border-color:#10314f}
   .btn.kit{background:linear-gradient(180deg,#c07912,#a35c05); border-color:#a35c05; color:#fff; font-weight:750; box-shadow:0 1px 2px rgba(163,92,5,.28), inset 0 1px 0 rgba(255,255,255,.14)}
   .btn.kit:hover{background:linear-gradient(180deg,#cf8415,#b06405); border-color:#b06405}
+  /* 히어로에서는 유료 Kit을 두 번째 행동으로 낮춘다(아래 본문·사이드·하단에 진한 CTA는 그대로 있음) */
+  .hero-cta .btn.kit{background:#fff; color:#8a4b04; border-color:#e2b877; box-shadow:0 1px 2px rgba(163,92,5,.10)}
+  .hero-cta .btn.kit:hover{background:#fffaf1; border-color:#d0a25c}
+  .hero-note{font-size:11.8px; color:#7b8494; line-height:1.5; margin-top:8px; max-width:560px}
   .btn.block{width:100%}
   .upgrade-cta{display:grid; gap:7px; margin-top:13px}
   .upgrade-cta .btn{width:100%; justify-content:center}
@@ -473,6 +480,13 @@
   .cmp-acts .note{font-size:11.6px; color:#8a7c64; line-height:1.55; max-width:560px}
   @media (max-width:620px){
     .hero-cta .btn{flex:1 1 100%; justify-content:center}
+    .brand-tag#sampleBadge{display:inline-flex}
+    .page-head .lede{max-width:none}
+    /* 모바일·첫 화면: 설명 한 줄과 결과 숫자가 더 위에 오도록 유료 설명·샘플바 버튼은 접는다
+       (같은 동작은 바로 위 히어로 버튼에 있다) */
+    .hero-note{display:none}
+    .sample-bar #sampleClear{display:none}
+    .sample-bar{font-size:11.8px; line-height:1.45; padding:7px 12px}
     .cmp-cols{grid-template-columns:1fr}
     .cmp-col{padding:14px 15px 16px}
     .cmp-col + .cmp-col{border-left:none; border-top:1px solid #f1e3cc}
@@ -512,7 +526,7 @@
   <div class="sample-bar" id="sampleBar" hidden>
     <div class="sb-in">
       <span class="sb-dot"></span>
-      <span><strong>Sample estimate</strong> — a filled-in job so you can see the light, the sheet and the print layout. Change any number you like; press the button when you want a blank one.</span>
+      <span><strong>Example estimate</strong> — filled with a sample job so you can see the numbers, the sheet and the print layout. Change any number to make it yours.</span>
       <button class="btn sm" type="button" id="sampleClear">Start my own estimate</button>
     </div>
   </div>
@@ -521,17 +535,18 @@
 <main class="wrap">
   <div class="page-head">
     <div>
-      <p class="eyebrow">Estimate builder</p>
+      <p class="eyebrow">For remodel, repair &amp; install crews</p>
       <h1>Price the job, not your time.</h1>
       <p class="what"><b>Free contractor estimate &amp; margin calculator</b> — no sign-up, no install.</p>
-      <p class="lede">Enter what the job costs you. Nexora prices it at your target margin, adds sales tax where it applies, and prints a US Letter estimate you can send today.</p>
+      <p class="lede">Type your cost → it prices at your margin, adds tax and prints a US Letter quote. About 30 seconds.</p>
       <div class="hero-cta">
         <button class="btn demo" type="button" id="btnDemoTop">
           <svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;flex:none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
-          Try it filled in
+          <span id="demoTopLabel">See a filled-in example</span>
         </button>
         <a class="btn kit" href="https://nexoralabs112.gumroad.com/l/business-kit?utm_source=nexora_lite_en&amp;utm_medium=cta&amp;utm_campaign=quote_desk_kit&amp;utm_content=lite_top" target="_blank" rel="noopener">Get the Business Kit · $27</a>
       </div>
+      <p class="hero-note">This calculator is free and stays free. The $27 Kit adds saved history, 50 lines per estimate and on-site signatures.</p>
     </div>
     <div class="head-chips">
       <span class="chip"><span class="dot"></span>Works offline</span>
@@ -1615,8 +1630,10 @@
   if ($("btnDemoTop")) $("btnDemoTop").addEventListener("click", function () {
     var wrapEl = document.querySelector(".sheet-wrap");
     if (sampleActive) {
-      if (wrapEl && wrapEl.scrollIntoView) wrapEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      toast("The sample is already filled in — change any number to see it recalculate.");
+      /* 예시가 이미 채워진 상태 — 버튼은 "내 숫자로 시작"을 가리킨다 */
+      clearSample();
+      var first = document.querySelector("#itemRows tr .i-cost");
+      if (first && first.focus) setTimeout(function () { try { first.focus(); } catch (e) {} }, 120);
       return;
     }
     if (countRows() > 1 || $("q_client").value) {
@@ -1700,6 +1717,16 @@
   var AREA_SQFT = { "sq ft": 1, "sq yd": 9, "m2": 10.7639, "pyeong": 35.58317 };
   var sampleActive = false;
   var sampleDismissed = false;
+  var sampleBiz = false;
+  var DEMO_COMPANY = {
+    c_name: "Northline Interiors",
+    c_owner: "Jordan Miles",
+    c_tel: "(512) 555-0148",
+    c_email: "jordan@northlineinteriors.com",
+    c_addr: "2410 E 7th St, Austin, TX 78702",
+    c_license: "TX #TACLB-48219",
+    c_pay: "Zelle: pay@northlineinteriors.com · Check payable to Northline Interiors"
+  };
   var draft = { savedAt: "", failed: false };
   var draftTimer = null;
   var wiping = false;
@@ -1822,7 +1849,7 @@
       if (wiping) return;
       var payload = {
         product: "NexoraQuoteDesk", schemaVersion: SCHEMA, kind: "draft", tier: "lite",
-        currency: "USD", savedAt: new Date().toISOString(), estimate: captureEstimate()
+        currency: "USD", savedAt: new Date().toISOString(), sample: sampleActive === true, estimate: captureEstimate()
       };
       var ok = lstoreSet(LKEY.draft, JSON.stringify(payload));
       draft.failed = !ok;
@@ -1881,23 +1908,34 @@
     };
   }
 
-  function openSample() {
+  /* 히어로 버튼은 지금 상태에서 실제로 쓸 수 있는 다음 행동 하나만 가리킨다. */
+  function paintHero() {
+    var lbl = $("demoTopLabel");
+    if (lbl) lbl.textContent = sampleActive ? "Start with my own numbers" : "See a filled-in example";
+  }
+
+  function openSample(opts) {
+    var auto = !!(opts && opts.auto);
     var s = samplePayload();
     lstoreSet(LKEY.sample, JSON.stringify(s));
     applyEstimate(s.estimate);
-    $("c_name").value = "Northline Interiors";
-    $("c_owner").value = "Jordan Miles";
-    $("c_tel").value = "(512) 555-0148";
-    $("c_email").value = "jordan@northlineinteriors.com";
-    $("c_addr").value = "2410 E 7th St, Austin, TX 78702";
-    $("c_license").value = "TX #TACLB-48219";
-    $("c_pay").value = "Zelle: pay@northlineinteriors.com · Check payable to Northline Interiors";
-    saveCompany();
+    /* 예시의 회사 정보는 빈 칸만 채운다 — 방문자가 이미 넣어 둔 상호·연락처를 덮어쓰지 않는다.
+       auto(첫 방문 자동 예시)에서는 아예 건드리지 않는다: 남의 상호가 박힌 견적서를 그대로 인쇄하는 일을 막는다. */
+    sampleBiz = false;
+    if (!auto) {
+      ["c_name", "c_owner", "c_tel", "c_email", "c_addr", "c_license", "c_pay"].forEach(function (id) {
+        var el = $(id);
+        if (el && !el.value.trim()) { el.value = DEMO_COMPANY[id] || ""; sampleBiz = true; }
+      });
+      if (sampleBiz) saveCompany();
+    }
     sampleActive = true;
     $("sampleBar").hidden = false;
     $("sampleBadge").hidden = false;
+    paintHero();
     paintDraftHint();
     recalc();
+    saveDraft(true);
   }
 
   function clearSample() {
@@ -1907,8 +1945,16 @@
     lstoreDel(LKEY.draft);
     draft = { savedAt: "", failed: false };
     lstoreDel(LKEY_LEGACY);
-    try { localStorage.removeItem(LKEY.settings); } catch (e) { /* ignore */ }
-    ["c_name", "c_owner", "c_tel", "c_email", "c_addr", "c_license", "c_pay", "q_client", "q_tel", "q_site"].forEach(function (id) {
+    /* 방문자가 직접 넣은 회사 정보는 남긴다. 예시 상호가 채워 둔 칸만 비운다. */
+    if (sampleBiz) {
+      ["c_name", "c_owner", "c_tel", "c_email", "c_addr", "c_license", "c_pay"].forEach(function (id) {
+        var el = $(id);
+        if (el && DEMO_COMPANY[id] && el.value === DEMO_COMPANY[id]) el.value = "";
+      });
+      try { localStorage.removeItem(LKEY.settings); } catch (e) { /* ignore */ }
+    }
+    sampleBiz = false;
+    ["q_client", "q_tel", "q_site"].forEach(function (id) {
       $(id).value = "";
     });
     $("q_note").value = "";
@@ -1926,7 +1972,10 @@
     addRow();
     $("sampleBar").hidden = true;
     $("sampleBadge").hidden = true;
-    lstoreSet(LKEY.settings, JSON.stringify({ sampleDismissed: true }));
+    var keptSettings = lparse(lstoreGet(LKEY.settings)) || {};
+    keptSettings.sampleDismissed = true;
+    lstoreSet(LKEY.settings, JSON.stringify(keptSettings));
+    paintHero();
     paintDraftHint();
     recalc();
     toast("Sample cleared. Type your own numbers — they save in this browser.");
@@ -2151,13 +2200,22 @@
     sampleDismissed = settings.sampleDismissed === true;
 
     var restored = lparse(lstoreGet(LKEY.draft));
-    /* Open blank (empty fields + faint placeholder examples); the sample only
-       appears when the customer presses [Sample]. */
+    /* 첫 방문은 빈 $0.00 입력 화면이 아니라 "이미 채워진 예시 견적"으로 연다.
+       계산기가 무엇을 해 주는지 숫자로 바로 보이게 해서 1~3초 안에 끝나지 않게 한다.
+       (이미 쓰던 초안·예시를 지운 사람·?blank=1에는 적용하지 않는다) */
     if (restored && restored.estimate) {
       applyEstimate(restored.estimate);
       draft.savedAt = restored.savedAt || "";
+      if (restored.sample === true) {
+        sampleActive = true;
+        $("sampleBar").hidden = false;
+        $("sampleBadge").hidden = false;
+      }
       toast("Draft restored from your last visit.");
+    } else if (!sampleDismissed && !/(?:^|[?&])(?:blank|fresh)=1/.test(location.search) && landingAmounts().cost === null && landingAmounts().price === null) {
+      openSample({ auto: true });
     }
+    paintHero();
     paintDraftHint();
     paintLight(lastTotalsLite);
     bindV2();
