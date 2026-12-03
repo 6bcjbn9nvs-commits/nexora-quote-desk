@@ -8,7 +8,7 @@
 
 /* ---------- config ---------- */
 const CFG = {
-  version: 4.3, linkVersion: 3, rounds: 3,
+  version: 4.4, linkVersion: 3, rounds: 3,
   gaps: [1200, 1000, 780],     // (기본 3판) 중앙 통과 간격(ms)
   tieMs: 20, minValid: 15, maxRound: 6000, countStep: 480, perfectMs: 30
 };
@@ -3767,7 +3767,6 @@ function startGame(){
   S.demo = false;
   if(S.challenge){
     S.mode = S.challenge.mode || "straight";
-    S.skin = S.challenge.skin || S.skin;
     S.mission = S.challenge.mission;
     if(ROUND_GAPS[S.challenge.rounds.length]){ S.rounds = S.challenge.rounds.length; S.gaps = ROUND_GAPS[S.rounds]; }
   }else{
