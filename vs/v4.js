@@ -3596,12 +3596,14 @@ function updateRun(now){
   const p = pathAt(S.mode, s);
   const tg = tangent(S.mode, s);
   G.blade = { x:p.x, y:p.y, a:Math.atan2(tg.dy*S.arena.h, tg.dx*S.arena.w) };
-  /* 방향이 꺾이는 순간(끝단 반전·직각 코너)에 아주 은은한 "톡" */
-  const dir = tg.dx >= 0 ? 1 : -1;
-  if(S.lastDir && dir !== S.lastDir && now - (S.lastTick||0) > 150){
+  /* 방향이 꺾이는 순간(끝단 반전·직각 코너·곡선 마루)에 아주 은은한 "톡" */
+  const dirx = tg.dx > 0.0004 ? 1 : (tg.dx < -0.0004 ? -1 : (S.lastDir || 0));
+  const diry = tg.dy > 0.0004 ? 1 : (tg.dy < -0.0004 ? -1 : (S.lastDirY || 0));
+  const flip = (dirx && S.lastDir && dirx !== S.lastDir) || (diry && S.lastDirY && diry !== S.lastDirY);
+  if(flip && now - (S.lastTick||0) > 200){
     S.lastTick = now; sTurnTick();
   }
-  S.lastDir = dir;
+  S.lastDir = dirx; S.lastDirY = diry;
   pushTrail(now);
 }
 function crossError(s){
@@ -3663,7 +3665,7 @@ function startRound(){
   const m = MODES[S.mode];
   S.gap = gap; S.P = m.per(gap); S.startPhase = m.start;
   S.running = true; S.armed = true; S.started = performance.now();
-  S.lastDir = 0; S.lastTick = 0;
+  S.lastDir = 0; S.lastDirY = 0; S.lastTick = 0;
   G.dmg = null; G.trail.length = 0; G.ghost = null;
   G.appearAt = performance.now();
   sLaunch();
@@ -4250,6 +4252,7 @@ function boot(){
     S.muted = !S.muted;
     try{ localStorage.setItem(LS_MUTE, S.muted?"1":"0"); }catch(e){}
     paintSoundBtn();
+    track("sound_toggle", { muted:S.muted });
     if(!S.muted){ unlockAudio(); sGo(); bgmWake(); }
     else { bgmStop(); }
   });
