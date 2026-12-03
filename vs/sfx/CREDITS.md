@@ -40,3 +40,20 @@ MP3 128kbps. 원본 파일은 저장소에 넣지 않았습니다.
 - **Pixabay Content License** (https://pixabay.com/service/license-summary/): 상업·비상업
   프로젝트에 무료 사용, 출처 표시 불필요. 음원 자체를 단독 상품으로 재판매하는 것만 금지 —
   게임·웹앱에 넣어 쓰는 것은 허용 범위입니다.
+
+## 검증 (라이브 https://nexoralabs.kr/vs/sfx/ 실측)
+
+| 파일 | 길이 | 피크 | 스펙트럼 중심 | 용량 |
+|---|---|---|---|---|
+| `hit_classic.mp3` | 0.68s | -1.7 dBFS | 8518 Hz | 11 KB |
+| `hit_jelly.mp3` | 0.49s | -1.7 dBFS | 4042 Hz | 8 KB |
+| `hit_duck.mp3` | 0.59s | -2.0 dBFS | 1872 Hz | 10 KB |
+| `hit_makeup.mp3` | 0.58s | -2.1 dBFS | 2784 Hz | 10 KB |
+| `hit_super.mp3` | 0.78s | -2.1 dBFS | 2424 Hz | 13 KB |
+| `hit_cat.mp3` | 0.55s | -2.3 dBFS | 3447 Hz | 9 KB |
+| `hit_ufo.mp3` | 0.62s | -1.8 dBFS | 3247 Hz | 10 KB |
+| `hit_shiba.mp3` | 0.68s | -1.9 dBFS | 4044 Hz | 11 KB |
+
+- 8종 모두 44.1kHz 모노 · MP3 128kbps · 0.495~0.78초 · 피크 -1.7~-2.3 dBFS.
+- Chromium(라이브)에서 8종 전부 `decodeAudioData` 성공, `AudioContext` running(48kHz), 재생 경로 확인.
+- 미리듣기: `downloads/딱멈춰_v4.4_리얼타격음_미리듣기.wav` (칼→젤리→오리→메이크업→슈퍼맨→냥냥→UFO→시바, 0.3초 간격).
