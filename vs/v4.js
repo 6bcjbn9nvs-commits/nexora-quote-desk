@@ -514,23 +514,27 @@ function sTurnTick(){
   oTo(fxBus(), 1180, 880, .04, "triangle", .022, t, {atk:.001});
   nTo(fxBus(), .02, 3000, 2600, .012, t, 1.6, "bandpass", .001);
 }
-/* 판정음 */
-function sJudge(err){
-  const c = ac(); if(!c) return; const t = c.currentTime + .02;
-  duckBgm(.45, .30);
+/* 판정음 — 캐릭터 타격음이 주인공이 되도록 낮게 깔리는 보조 레이어.
+   soft=true 이면 타격음 위에 아주 작게(약 1/3)만 얹고 55ms 늦게 들어간다. */
+function sJudge(err, soft){
+  const c = ac(); if(!c) return;
+  const t = c.currentTime + (soft ? .055 : .02);
+  const K = soft ? .34 : 1;
+  if(!soft) duckBgm(.45, .30);
   if(err <= 20){
-    /* 띠링✨ 3화음 팡파레 차임 */
-    [[NT.C6,.105],[NT.E6,.105],[NT.G6,.115]].forEach(([f,g],i)=>oTo(fxBus(), f, f, .26, "triangle", g, t+i*.045, {atk:.003}));
-    oTo(fxBus(), 2093, 2093, .30, "sine", .038, t+.16, {atk:.01});
-    nTo(fxBus(), .22, 5200, 7000, .022, t+.10, 1.2, "bandpass", .03);
+    /* 띠링 — 아주 짧은 2음 차임 (본체는 캐릭터 소리가 맡는다) */
+    oTo(fxBus(), NT.C6, NT.C6, .16, "triangle", .085*K, t, {atk:.003});
+    oTo(fxBus(), NT.G6, NT.G6, .20, "triangle", .075*K, t+.045, {atk:.003});
+    oTo(fxBus(), 2093, 2093, .22, "sine", .030*K, t+.11, {atk:.008});
+    nTo(fxBus(), .18, 6000, 8200, .020*K, t+.06, 1.3, "bandpass", .02);
   }else if(err <= 60){
     /* 밝은 확인음 */
-    oTo(fxBus(), 784, 784, .12, "triangle", .09, t, {atk:.004});
-    oTo(fxBus(), 1175, 1175, .15, "sine", .062, t+.075, {atk:.006});
+    oTo(fxBus(), 880, 880, .09, "triangle", .070*K, t, {atk:.004});
+    oTo(fxBus(), 1319, 1319, .12, "sine", .050*K, t+.06, {atk:.006});
   }else{
     /* 짧고 웃긴 하강 "뿌웅~" */
-    oTo(fxBus(), 430, 108, .26, "sawtooth", .065, t, {ff:620, ft:"bandpass", q:1.5, vib:13, vibAmt:26, atk:.01});
-    oTo(fxBus(), 190, 72, .30, "sine", .07, t+.02, {atk:.01});
+    oTo(fxBus(), 430, 108, .26, "sawtooth", .075*K, t, {ff:620, ft:"bandpass", q:1.5, vib:13, vibAmt:26, atk:.01});
+    oTo(fxBus(), 190, 72, .30, "sine", .080*K, t+.02, {atk:.01});
   }
 }
 /* 라운드 팝 등장 — 짧은 아케이드 스팅 */
@@ -582,91 +586,168 @@ function sWhoosh(){
   const c = ac(); if(!c) return; const t = c.currentTime;
   nTo(fxBus(), .22, 900, 2400, .115, t, 1.1, "bandpass", .035);
 }
+/* ---------- v4.3.1 타격음: 캐릭터 8종 시그니처 ----------
+   폰 스피커 기준 설계
+   · 120~260Hz 펀치 바디  — 손에 "퍽" 하고 닿는 무게
+   · 1~3.5kHz 어택 클릭   — "짝/쾅" 하고 튀는 선명도
+   · 그 위에 캐릭터 고유 소리(꽥·야옹·멍·삐융·쿠웅·샤라랑·보잉·스웩)를 가장 크게
+   ------------------------------------------------------------------ */
+/* 펀치 바디 + 어택 클릭 (모든 타격의 공통 뼈대) */
+function hitBody(B, t, f0, f1, dur, gain){
+  oTo(B, f0, f1, dur, "sine", gain, t, {atk:.002});
+  oTo(B, f0*1.55, f1*1.45, dur*0.55, "triangle", gain*0.40, t, {atk:.002});
+  nTo(B, dur*0.5, 260, 90, gain*0.42, t, 0.8, "lowpass", .003);
+}
+function hitClick(B, t, freq, gain){
+  nTo(B, .026, freq, freq*0.52, gain, t, 1.15, "bandpass", .001);
+  oTo(B, 3600, 1500, .034, "square", gain*0.34, t, {atk:.001});
+}
+/* 포먼트 음성 — 꽥/야옹/멍 같은 동물·기계 소리 (톱니파 → 포먼트 밴드패스) */
+function fmtVoice(B, t, o){
+  if(!actx || !B) return;
+  try{
+    const dur = o.dur || .18;
+    const os = actx.createOscillator(), out = actx.createGain();
+    os.type = o.type || "sawtooth";
+    os.frequency.setValueAtTime(Math.max(30, o.f0), t);
+    if(o.f1) os.frequency.exponentialRampToValueAtTime(Math.max(30, o.f1), t + dur*(o.f1at==null?.55:o.f1at));
+    if(o.f2) os.frequency.exponentialRampToValueAtTime(Math.max(30, o.f2), t + dur);
+    if(o.vib){
+      const lfo = actx.createOscillator(), la = actx.createGain();
+      lfo.type = "sine"; lfo.frequency.value = o.vib; la.gain.value = o.vibAmt || 18;
+      lfo.connect(la); la.connect(os.frequency);
+      lfo.start(t); lfo.stop(t + dur + .05);
+    }
+    (o.formants || [[800,6,.9]]).forEach(f => {
+      const bq = actx.createBiquadFilter(); bq.type = "bandpass";
+      bq.frequency.setValueAtTime(f[0], t); bq.Q.value = f[1];
+      const bg = actx.createGain(); bg.gain.value = f[2];
+      os.connect(bq); bq.connect(bg); bg.connect(out);
+    });
+    /* 몸통(숨소리·그르렁) */
+    const lp = actx.createBiquadFilter(); lp.type = "lowpass";
+    lp.frequency.setValueAtTime(o.body || 700, t);
+    const lg = actx.createGain(); lg.gain.value = .40;
+    os.connect(lp); lp.connect(lg); lg.connect(out);
+    const g = o.gain == null ? .2 : o.gain;
+    out.gain.setValueAtTime(.0001, t);
+    out.gain.exponentialRampToValueAtTime(Math.max(.0003, g), t + (o.atk||.006));
+    out.gain.exponentialRampToValueAtTime(Math.max(.0003, g*.72), t + dur*.5);
+    out.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    out.connect(B);
+    os.start(t); os.stop(t + dur + .05);
+  }catch(e){}
+}
+/* 파편·유리·콘크리트 부서지는 잔조각 */
+function shards(B, t, n, spread, gain, f0){
+  for(let i=0;i<n;i++){
+    const f = f0*(0.55 + Math.random()*1.15);
+    nTo(B, .045+Math.random()*.05, f, f*0.55, gain*(0.7+Math.random()*.6), t + spread*(i/n) + Math.random()*.03, 1.3, "bandpass", .002);
+  }
+}
+/* 세트별 음량 트림 — 8종이 같은 세기로 들리도록 (클리핑 방지용 헤드룸 포함) */
+function hitBus(skin, dest){
+  const trims = { classic:1.00, jelly:1.06, duck:1.00, makeup:1.02, super:.95, cat:1.05, ufo:.74, shiba:1.30 };
+  const gk = trims[skin] || 1;
+  if(!actx || Math.abs(gk-1) < 0.01) return dest;
+  try{
+    const tg = actx.createGain(); tg.gain.value = gk; tg.connect(dest);
+    setTimeout(()=>{ try{ tg.disconnect(); }catch(e){} }, 1800);
+    return tg;
+  }catch(e){ return dest; }
+}
 /* 세트 전용 타격음 — 8종 1:1 (dst 로 홈 미리보기 볼륨 조절) */
 function sHit(fx, skin, grade, dst){
   const c = ac(); if(!c) return;
-  const B = dst || fxBus();
+  const B = hitBus(skin, dst || fxBus());
   const t0 = c.currentTime, g = grade || "perfect";
-  if(!dst) duckBgm(.34, .26);
+  if(!dst) duckBgm(.15, .30);
   switch(fx){
-    case "watermelon": case "slice":      /* 클래식 칼 — 날카로운 슬래시 + 과육 짝 */
-      nTo(B, .14, 6000, 2200, .105, t0, 2.2, "bandpass", .002);
-      oTo(B, 2600, 760, .055, "triangle", .05, t0+.01, {atk:.001});
-      oTo(B, 520, 118, .13, "sine", .13, t0+.05, {atk:.004});
-      nTo(B, .09, 1400, 420, .07, t0+.05, 1.0, "lowpass", .003);
-      oTo(B, 1500, 320, .03, "square", .045, t0+.045, {atk:.001});
-      nTo(B, .06, 7200, 5600, .032, t0+.10, 1.6, "bandpass", .002);
+    case "watermelon": case "slice":      /* 클래식 칼 — 금속 슬래시 "스웩!" + 수박 쩍 파열 */
+      hitBody(B, t0, 250, 108, .17, .30);
+      hitClick(B, t0, 3100, .17);
+      nTo(B, .14, 6800, 2500, .17, t0, 2.5, "bandpass", .002);          /* 금속 슬래시 */
+      oTo(B, 3200, 900, .07, "triangle", .10, t0+.008, {atk:.001});
+      nTo(B, .22, 1600, 300, .21, t0+.022, 1.0, "lowpass", .004);       /* 과육 파열 */
+      oTo(B, 185, 68, .24, "sine", .17, t0+.05, {atk:.004});
+      nTo(B, .11, 900, 260, .08, t0+.11, 1.1, "bandpass", .006);        /* 즙 튐 */
       break;
-    case "jellymelt": case "melt":        /* 말랑 젤리 — 통통 출렁 + 스플래시 */
-      oTo(B, 190, 560, .10, "sine", .085, t0, {atk:.005});
-      oTo(B, 600, 210, .09, "sine", .05, t0+.02, {atk:.004});
-      oTo(B, 300, 150, .32, "sine", .06, t0+.10, {vib:9, vibAmt:42, atk:.01});
-      nTo(B, .24, 1200, 320, .045, t0+.08, 1.4, "bandpass", .02);
+    case "jellymelt": case "melt":        /* 말랑 젤리 — "보잉~" 탄성 + 찰박 */
+      hitBody(B, t0, 215, 120, .15, .28);
+      hitClick(B, t0, 2600, .18);
+      nTo(B, .05, 3400, 1500, .07, t0, 1.4, "bandpass", .001);
+      oTo(B, 150, 430, .16, "sine", .30, t0, {atk:.004});               /* 보잉 상승 */
+      oTo(B, 430, 142, .30, "sine", .26, t0+.135, {vib:11, vibAmt:38, atk:.006});
+      nTo(B, .22, 1150, 320, .11, t0+.10, 1.3, "bandpass", .012);       /* 젤리 찰박 */
       break;
-    case "cheese":                        /* 멍한 오리 — 우당탕 + 꽥! */
-      oTo(B, 900, 540, .11, "sawtooth", .075, t0, {ff:1500, ft:"bandpass", q:5, atk:.004});
-      oTo(B, 780, 470, .09, "sawtooth", .05, t0+.10, {ff:1300, ft:"bandpass", q:5, atk:.004});
-      nTo(B, .05, 2600, 1800, .06, t0+.02, 1.6, "bandpass", .002);
-      nTo(B, .05, 2200, 1500, .05, t0+.11, 1.6, "bandpass", .002);
-      nTo(B, .06, 1800, 1200, .045, t0+.20, 1.6, "bandpass", .002);
-      oTo(B, 150, 58, .20, "sine", .10, t0+.05, {atk:.004});
+    case "cheese":                        /* 멍한 오리 — 펀치 + "꽥-꽥!" 2연타 */
+      hitBody(B, t0, 240, 120, .14, .30);
+      hitClick(B, t0, 2900, .17);
+      fmtVoice(B, t0+.03, { f0:470, f1:330, dur:.15, formants:[[760,7,.95],[1900,9,.58],[2750,10,.26]], gain:.44, body:900, vib:24, vibAmt:16 });
+      fmtVoice(B, t0+.175, { f0:430, f1:290, dur:.15, formants:[[720,7,.92],[1800,9,.55],[2650,10,.24]], gain:.38, body:850, vib:22, vibAmt:15 });
+      oTo(B, 300, 180, .10, "triangle", .09, t0+.31, {atk:.01});
       break;
-    case "glam":                          /* 메이크업 변신 — 샤방~ / 뾱 */
+    case "glam":                          /* 메이크업 변신 — 묵직 팝 + "샤라랑~" / 빗나가면 "푸쉬-뾱!" */
       if(g === "miss"){
-        oTo(B, 300, 86, .22, "sawtooth", .078, t0, {ff:900, ft:"bandpass", q:2, vib:18, vibAmt:40, atk:.006});
-        nTo(B, .10, 1400, 520, .06, t0+.02, 1.2, "bandpass", .004);
-        oTo(B, 120, 60, .18, "sine", .09, t0+.04, {atk:.006});
-      }else if(g === "normal"){
-        [[784,.062],[1046,.07],[1318,.07]].forEach(([f,gn],i)=>oTo(B, f, f, .15, "sine", gn, t0+i*.045, {atk:.004}));
-        nTo(B, .18, 5200, 7200, .018, t0, 1.2, "bandpass", .03);
+        oTo(B, 340, 92, .26, "sawtooth", .21, t0, {ff:900, ft:"bandpass", q:2, vib:16, vibAmt:46, atk:.006});
+        oTo(B, 130, 62, .20, "sine", .15, t0+.03, {atk:.006});
+        nTo(B, .10, 1300, 520, .07, t0+.02, 1.2, "bandpass", .004);
       }else{
-        [[784,.062],[988,.07],[1318,.078],[1568,.072],[2093,.06]].forEach(([f,gn],i)=>oTo(B, f, f, .20, "sine", gn, t0+i*.045, {atk:.004}));
-        nTo(B, .24, 5200, 7200, .02, t0, 1.2, "bandpass", .03);
-        oTo(B, 392, 392, .30, "triangle", .038, t0, {atk:.02});
+        hitBody(B, t0, 225, 96, .15, .29);
+        hitClick(B, t0, 2700, .13);
+        const ar = g === "normal" ? [[1046,.11],[1318,.11],[1568,.10]]
+                                  : [[1046,.12],[1318,.12],[1568,.12],[2093,.11]];
+        ar.forEach((f,i)=>oTo(B, f[0], f[0], .22, "sine", f[1], t0+.04+i*.045, {atk:.003}));
+        nTo(B, .26, 5200, 8400, .05, t0+.02, 1.2, "bandpass", .02);     /* 샤라랑 */
+        oTo(B, 2093, 3136, .16, "triangle", .05, t0+.20, {atk:.006});
       }
       break;
-    case "collapse":                      /* 허당 슈퍼맨 — 웅장한 착지 쾅 + 와장창 */
-      nTo(B, .24, 300, 1800, .05, t0, 1.0, "bandpass", .05);
-      oTo(B, 120, 32, .55, "sine", .125, t0+.14, {atk:.004});
-      nTo(B, .32, 220, 60, .06, t0+.14, .7, "lowpass", .005);
-      for(const [d,f] of [[.20,2800],[.28,2300],[.36,2600]]) nTo(B, .07, f, f*.6, .04, t0+d, 1.2, "bandpass", .004);
+    case "collapse":                      /* 허당 슈퍼맨 — 초인 착지 "쿠웅!!" + 와장창 */
+      hitBody(B, t0, 165, 46, .44, .36);
+      nTo(B, .32, 340, 62, .17, t0, 0.7, "lowpass", .004);              /* 땅 울림 */
+      oTo(B, 96, 38, .52, "sine", .18, t0+.05, {atk:.006});
+      nTo(B, .05, 3200, 1400, .10, t0, 1.2, "bandpass", .001);
+      shards(B, t0+.09, 7, .30, .105, 3400);                            /* 유리·콘크리트 파편 */
       break;
-    case "milk":                          /* 냥냥 펀치 — 냥! + 우유팩 퍽 */
-      oTo(B, 560, 760, .09, "sawtooth", .072, t0, {ff:1100, ft:"bandpass", q:3, atk:.006});
-      oTo(B, 760, 430, .16, "sawtooth", .066, t0+.09, {ff:1000, ft:"bandpass", q:3, vib:11, vibAmt:30, atk:.008});
-      nTo(B, .06, 1500, 900, .14, t0+.06, 1.4, "bandpass", .002);
-      oTo(B, 210, 90, .12, "sine", .115, t0+.06, {atk:.003});
-      nTo(B, .10, 700, 300, .05, t0+.08, 1.0, "bandpass", .004);
+    case "milk":                          /* 냥냥 펀치 — "퍽!" + "야옹!" + 팩 터짐 */
+      hitBody(B, t0, 225, 110, .14, .29);
+      hitClick(B, t0, 2800, .17);
+      fmtVoice(B, t0+.03, { f0:560, f1:780, dur:.12, f1at:.45, formants:[[1050,9,.9],[2000,10,.6],[3200,10,.26]], gain:.40, body:900 });
+      fmtVoice(B, t0+.14, { f0:720, f1:430, dur:.20, formants:[[1080,9,.86],[2050,10,.56],[3150,10,.24]], gain:.42, body:820, vib:6, vibAmt:10 });
+      nTo(B, .08, 1500, 700, .11, t0+.10, 1.2, "bandpass", .002);       /* 팩 터짐 */
+      oTo(B, 190, 92, .12, "sine", .12, t0+.10, {atk:.003});
       break;
-    case "crater":                        /* 외계인 UFO — 레이저 삐융 + 운석 쿵 */
-      oTo(B, 1900, 220, .24, "sine", .07, t0, {vib:30, vibAmt:60, atk:.004});
-      oTo(B, 240, 1700, .22, "sine", .055, t0+.14, {vib:16, vibAmt:40, atk:.006});
-      oTo(B, 96, 34, .45, "sine", .15, t0+.20, {atk:.005});
-      nTo(B, .34, 340, 60, .09, t0+.20, .7, "lowpass", .004);
-      nTo(B, .12, 2600, 900, .04, t0+.22, 1.4, "bandpass", .003);
+    case "crater":                        /* 외계인 UFO — "삐유웅!" 레이저 + 운석 "쿠웅!" */
+      hitBody(B, t0, 200, 72, .28, .30);
+      oTo(B, 2150, 240, .28, "sine", .26, t0, {vib:28, vibAmt:80, atk:.003});
+      oTo(B, 1500, 340, .22, "square", .10, t0, {ff:3000, ft:"lowpass", q:1, atk:.004});
+      oTo(B, 110, 34, .46, "sine", .30, t0+.11, {atk:.005});
+      nTo(B, .34, 320, 58, .15, t0+.11, 0.7, "lowpass", .004);
+      shards(B, t0+.16, 4, .22, .07, 2400);
       break;
-    case "bone":                          /* 시바견 로켓 — 슈웅 + 와작 */
-      nTo(B, .30, 360, 1250, .075, t0, 1.4, "bandpass", .06);
-      oTo(B, 90, 220, .30, "sawtooth", .06, t0, {ff:600, ft:"lowpass", q:.6, atk:.02});
-      oTo(B, 520, 330, .09, "square", .10, t0+.26, {ff:1200, ft:"bandpass", q:3, atk:.004});
-      oTo(B, 470, 300, .09, "square", .092, t0+.35, {ff:1100, ft:"bandpass", q:3, atk:.004});
-      nTo(B, .06, 2200, 1300, .085, t0+.30, 1.3, "bandpass", .002);
-      nTo(B, .06, 1900, 1100, .075, t0+.35, 1.3, "bandpass", .002);
-      nTo(B, .07, 1600, 900, .07, t0+.40, 1.3, "bandpass", .002);
-      oTo(B, 100, 46, .26, "sine", .145, t0+.31, {atk:.004});
+    case "bone":                          /* 시바견 로켓 — 힘찬 "멍!" + 뼈다귀 "와작!" */
+      hitBody(B, t0, 215, 100, .14, .29);
+      hitClick(B, t0, 2900, .16);
+      fmtVoice(B, t0+.02, { f0:340, f1:265, dur:.17, formants:[[560,7,.92],[1150,8,.52],[2350,9,.24]], gain:.46, body:700, vib:18, vibAmt:12 });
+      fmtVoice(B, t0+.20, { f0:310, f1:235, dur:.11, formants:[[550,7,.85],[1120,8,.48],[2280,9,.22]], gain:.28, body:680 });
+      for(let i=0;i<3;i++) nTo(B, .05, 2300-i*260, 1200-i*160, .085, t0+.30+i*.055, 1.3, "bandpass", .002);  /* 와작 */
+      oTo(B, 140, 60, .20, "sine", .12, t0+.30, {atk:.004});
       break;
     case "burst":                         /* 옛 링크 세트(홀로그램·번개) */
-      nTo(B, .34, 1500, 120, .14, t0, .9, "bandpass", .004);
-      oTo(B, 180, 46, .42, "sine", .13, t0, {atk:.005});
+      hitBody(B, t0, 190, 55, .40, .30);
+      nTo(B, .34, 1500, 120, .16, t0, .9, "bandpass", .004);
+      hitClick(B, t0, 3600, .12);
       break;
     default:
-      nTo(B, .16, 4200, 900, .11, t0, 2.2, "bandpass", .003);
-      oTo(B, 900, 240, .10, "triangle", .055, t0, {atk:.003});
+      hitBody(B, t0, 220, 100, .16, .28);
+      hitClick(B, t0, 3000, .14);
+      nTo(B, .16, 4200, 900, .12, t0, 2.2, "bandpass", .003);
   }
   if(skin === "neon") oTo(B, 2600, 900, .09, "square", .026, t0+.02, {atk:.002});
   if(skin === "bolt") nTo(B, .40, 5200, 2400, .04, t0+.02, 2.4, "bandpass", .01);
   if(skin === "holo") [1200,1600,2000].forEach((f,i)=>oTo(B, f, f*1.02, .08, "sine", .032, t0+.03+i*.05, {atk:.004}));
 }
+
 function buzz(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
 /* QA 계측용: 마스터 출력 피크 */
 function audioProbe(){
@@ -883,6 +964,18 @@ function inkLine(w, alpha){
   ctx.strokeStyle = alpha===undefined ? INK : "rgba(20,20,15,"+alpha+")";
   ctx.lineWidth = w;
   ctx.lineJoin = "round"; ctx.lineCap = "round";
+}
+/* v4.3.1 — 들쭉날쭉 파단면. 매끈한 원(arc) 대신 톱니 다각형으로 뜯긴 자리를 만든다.
+   현재 path 에 이어 붙이므로 beginPath 없이 moveTo/lineTo 만 쓴다(evenodd 클립용). */
+function jagHole(cx, cy, rx, ry, teeth, seed, jit){
+  const n = Math.max(7, teeth|0), j = jit==null?.30:jit, s = seed||0;
+  for(let i=0;i<=n;i++){
+    const a = (i%n)/n*TAU;
+    const k = 1 + Math.sin(i*12.9898 + s*78.233)*j + Math.cos(i*5.233 + s*37.719)*j*0.70;
+    const x = cx + Math.cos(a)*rx*k, y = cy + Math.sin(a)*ry*k;
+    if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y);
+  }
+  ctx.closePath();
 }
 
 /* ---------- background ---------- */
@@ -1683,46 +1776,58 @@ function drawChip(pg,d,t,now){
   const ix = pg.cx + d.u*w*0.5;
   const r = w*0.34*easeOut(clamp(t*2.6,0,1));
   const sk = SKINS[S.skin];
+  const sd = (d.side||1)*3.7 + (d.u||0)*11 + (d.grade==="perfect"?2.4:0);
 
   ctx.save();
   ctx.translate(pg.cx, pg.bottom);
   ctx.rotate(d.side*0.016*Math.sin(Math.min(1,t*1.5)*Math.PI));
   ctx.translate(-pg.cx, -pg.bottom);
 
-  // 기둥 - 맞은 쪽만 오목하게 파인 모양
+  // 기둥 — 맞은 쪽만 들쭉날쭉 뜯겨 나간 모양(톱니 단면)
   ctx.save();
   ctx.beginPath();
   rrPath(x, pg.top, w, pg.bottom-pg.top, Math.min(w*0.46,(pg.bottom-pg.top)/2));
-  ctx.arc(ix, cut, r, 0, TAU, true);
+  jagHole(ix, cut, r*1.02, r*0.94, 9, sd);
   ctx.clip("evenodd");
   drawBody(x, pg.top, pg.bottom, w, { face:gradeFace(d), now });
   ctx.restore();
 
-  // 파인 자리 단면
+  // 파인 자리 단면 — 안쪽 그늘(두께) → 과육 → 찢긴 섬유 → 톱니 테두리
   ctx.save();
   bodyPath(x, pg.top, pg.bottom, w); ctx.clip();
+  ctx.fillStyle = "rgba(20,20,15,.34)";
+  ctx.beginPath(); jagHole(ix, cut+r*0.12, r*1.05, r*0.98, 9, sd+1.7); ctx.fill();
   ctx.fillStyle = sk.flesh;
-  ctx.beginPath(); ctx.arc(ix, cut, r, 0, TAU); ctx.fill();
+  ctx.beginPath(); jagHole(ix, cut, r, r*0.92, 9, sd); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.50)"; ctx.lineWidth = Math.max(1, w*0.017);
+  for(let i=0;i<5;i++){
+    const a = i*1.31+0.4;
+    ctx.beginPath();
+    ctx.moveTo(ix+Math.cos(a)*r*0.28, cut+Math.sin(a)*r*0.24);
+    ctx.lineTo(ix+Math.cos(a)*r*0.84, cut+Math.sin(a)*r*0.76);
+    ctx.stroke();
+  }
   ctx.fillStyle = sk.seed;
   for(let i=0;i<4;i++){
     const a = i*1.43+0.4;
     ctx.beginPath();
-    ctx.ellipse(ix+Math.cos(a)*r*0.45, cut+Math.sin(a)*r*0.42, Math.max(1,r*0.11), Math.max(1,r*0.07), a, 0, TAU);
+    ctx.ellipse(ix+Math.cos(a)*r*0.42, cut+Math.sin(a)*r*0.38, Math.max(1,r*0.11), Math.max(1,r*0.07), a, 0, TAU);
     ctx.fill();
   }
   ctx.strokeStyle = INK; ctx.lineWidth = Math.max(1.8, w*0.04);
-  ctx.beginPath(); ctx.arc(ix, cut, r, 0, TAU); ctx.stroke();
+  ctx.beginPath(); jagHole(ix, cut, r, r*0.92, 9, sd); ctx.stroke();
   chipExtra(sk.kind, ix, cut, r, w, sk);
   ctx.restore();
 
-  // 금 간 선
+  // 균열 — 파인 자리에서 위·아래로 갈라진다
+  drawCrackFan(ix, cut, w, 0.85, 5, sd, r*0.92);
   ctx.save();
-  ctx.globalAlpha = Math.max(0,1-t*1.6)*0.7;
-  inkLine(1.6,.7);
+  ctx.globalAlpha = Math.max(0,1-t*1.6)*0.8;
+  inkLine(Math.max(1.3, w*0.026), .75);
   ctx.beginPath();
-  ctx.moveTo(ix + d.side*r*0.35, cut - r*0.95);
-  ctx.lineTo(ix + d.side*r*0.05, cut - r*1.55);
-  ctx.lineTo(ix + d.side*r*0.40, cut - r*1.95);
+  ctx.moveTo(ix + d.side*r*0.30, cut + r*0.85);
+  ctx.lineTo(ix + d.side*r*0.02, cut + r*1.35);
+  ctx.lineTo(ix + d.side*r*0.36, cut + r*1.80);
   ctx.stroke();
   ctx.restore();
   ctx.restore();
@@ -1981,22 +2086,47 @@ const FULLFX = {
   crater: drawCrater, bone: drawBone
 };
 
-/* 충격 자리에서 뻗는 금 */
-function drawCrackFan(cx, y, w, k, n){
-  n = n || 5;
-  ctx.save();
-  ctx.globalAlpha = 0.85*Math.max(0, 1-k*0.25);
-  inkLine(Math.max(1.3, w*0.026), .8);
+/* 충격 자리에서 뻗는 금 — 갈라지는 지그재그 균열(굵기 점감 + 가지 + 하이라이트) */
+function drawCrackFan(cx, y, w, k, n, seed, r0){
+  n = n || 5; seed = seed || 0; r0 = r0 || 0;
+  const life = Math.max(0, 1-k*0.22), steps = 4;
+  const legs = [];
   for(let i=0;i<n;i++){
-    const a = -Math.PI*0.5 + (i-(n-1)/2)*0.62;
-    const len = w*(0.44+0.26*(1-Math.abs(i-(n-1)/2)/(((n-1)/2)||1)));
-    let px = cx, py = y;
-    ctx.beginPath(); ctx.moveTo(px, py);
-    for(let j=1;j<=3;j++){
-      px += Math.cos(a)*len/3;
-      py += Math.sin(a)*len/3;
-      ctx.lineTo(px + (j%2?1:-1)*w*0.045, py);
+    const t01 = (i+0.5)/n;
+    legs.push({ a:(-0.5+t01)*Math.PI*1.05 + Math.sin(i*7.3+seed*4.1)*0.34,
+                len:w*(0.24+0.28*Math.abs(Math.sin(i*3.1+seed*2.3))), br:0.22+0.10*(i%3) });
+  }
+  legs.push({ a:-Math.PI*0.5+Math.sin(seed)*0.12, len:w*(0.30+0.16*Math.abs(Math.cos(seed))), br:0.18 });
+  legs.push({ a: Math.PI*0.5+Math.sin(seed*2.1)*0.12, len:w*(0.26+0.14*Math.abs(Math.sin(seed))), br:0.16 });
+  ctx.save();
+  /* 기둥 살 위에만 금이 가도록 클립 */
+  const _pg = pillarGeom();
+  ctx.beginPath(); bodyPath(_pg.cx-_pg.w/2, _pg.top, _pg.bottom, _pg.w); ctx.clip();
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  for(let i=0;i<legs.length;i++){
+    const L = legs[i];
+    let px = cx + Math.cos(L.a)*r0, py = y + Math.sin(L.a)*r0;
+    const pts = [[px,py]];
+    for(let j=1;j<=steps;j++){
+      const taper = 1-j/(steps+1.4);
+      px += Math.cos(L.a)*L.len/steps + (j%2?1:-1)*w*0.048*taper;
+      py += Math.sin(L.a)*L.len/steps;
+      pts.push([px,py]);
     }
+    const drawP = (ox,oy) => {
+      ctx.beginPath(); ctx.moveTo(pts[0][0]+(ox||0),pts[0][1]+(oy||0));
+      for(let j=1;j<pts.length;j++) ctx.lineTo(pts[j][0]+(ox||0),pts[j][1]+(oy||0));
+    };
+    /* 바깥 어두운 테 → 안쪽 진한 선 → 한쪽 밝은 면 (패인 두깨) */
+    ctx.globalAlpha = 0.22*life; ctx.strokeStyle = "#14140F"; ctx.lineWidth = Math.max(3, w*0.062); drawP(); ctx.stroke();
+    ctx.globalAlpha = 0.92*life; ctx.strokeStyle = "#14140F"; ctx.lineWidth = Math.max(1.2, w*0.028*(1-k*0.3)); drawP(); ctx.stroke();
+    ctx.globalAlpha = 0.40*life; ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = Math.max(.8, w*0.010);
+    drawP(1.3,1.1); ctx.stroke();
+    /* 가지 균열 */
+    const bp = pts[2] || pts[1], ba = L.a + ((i%2)?L.br:-L.br);
+    ctx.globalAlpha = 0.74*life; ctx.strokeStyle = "#14140F"; ctx.lineWidth = Math.max(1, w*0.018);
+    ctx.beginPath(); ctx.moveTo(bp[0], bp[1]);
+    ctx.lineTo(bp[0]+Math.cos(ba)*L.len*0.42 + w*0.02, bp[1]+Math.sin(ba)*L.len*0.42);
     ctx.stroke();
   }
   ctx.restore();
@@ -2166,26 +2296,31 @@ function drawMilk(pg,d,t,now){
   ctx.scale(1+0.075*sq+wob, 1-0.055*sq);
   ctx.translate(-pg.cx, -pg.bottom);
 
-  /* 찌그러진 팩 (타원 홈) */
+  /* 찌그러져 뜯긴 팩 (톱니 홈) */
   ctx.save();
   ctx.beginPath();
   rrPath(x, pg.top, w, pg.bottom-pg.top, Math.min(w*0.46,(pg.bottom-pg.top)/2));
-  ctx.ellipse(pg.cx, cut, r*1.18, r*0.90, 0, 0, TAU, true);
+  jagHole(pg.cx, cut, r*1.18, r*0.90, 11, 4.3);
   ctx.clip("evenodd");
   drawBody(x, pg.top, pg.bottom, w, { face:gradeFace(d), now });
   ctx.restore();
 
-  /* 홈 안쪽 — 흰 우유 단면 + 눌린 그늘 */
+  /* 홈 안쪽 — 안쪽 그늘(종이 두께) + 흰 우유 단면 + 눌린 그늘 */
   ctx.save();
   bodyPath(x, pg.top, pg.bottom, w); ctx.clip();
-  ctx.beginPath(); ctx.ellipse(pg.cx, cut, r*1.18, r*0.90, 0, 0, TAU);
+  ctx.fillStyle = "rgba(20,20,15,.30)";
+  ctx.beginPath(); jagHole(pg.cx, cut+r*0.11, r*1.22, r*0.94, 11, 6.1); ctx.fill();
+  ctx.beginPath(); jagHole(pg.cx, cut, r*1.18, r*0.90, 11, 4.3);
   const gg = ctx.createLinearGradient(0, cut-r, 0, cut+r);
   gg.addColorStop(0,"rgba(146,182,208,.97)");
   gg.addColorStop(.32,"rgba(212,237,250,.99)");
   gg.addColorStop(.64,"rgba(255,255,255,1)");
   gg.addColorStop(1,"rgba(255,255,255,1)");
   ctx.fillStyle = gg; ctx.fill();
-  inkLine(Math.max(1.6, w*0.038), .95); ctx.stroke();
+  ctx.beginPath(); jagHole(pg.cx, cut+r*0.06, r*1.10, r*0.84, 11, 4.3);
+  inkLine(Math.max(2.2, w*0.052), .95); ctx.stroke();
+  ctx.beginPath(); jagHole(pg.cx, cut, r*1.18, r*0.90, 11, 4.3);
+  inkLine(Math.max(1.4, w*0.030), .55); ctx.stroke();
   /* 눌린 주름 */
   ctx.globalAlpha = al*0.55;
   inkLine(Math.max(1.1, w*0.022), .7);
@@ -2196,6 +2331,9 @@ function drawMilk(pg,d,t,now){
     ctx.stroke();
   }
   ctx.restore();
+
+  /* 뚫린 자리에서 갈라지는 균열 */
+  drawCrackFan(pg.cx, cut, w, 0.8, 5, 4.3, r*1.05);
 
   /* 터진 우유 — 홈 둘레로 튀어나온 방울 */
   const st = clamp((t-0.04)/0.32, 0, 1);
@@ -2283,7 +2421,7 @@ function drawCrater(pg,d,t,now){
   ctx.save();
   ctx.beginPath();
   rrPath(x, pg.top, w, pg.bottom-pg.top, Math.min(w*0.46,(pg.bottom-pg.top)/2));
-  ctx.arc(pg.cx, cut, rr2, 0, TAU, true);
+  jagHole(pg.cx, cut, rr2, rr2*0.94, 12, 7.9);
   ctx.clip("evenodd");
   drawBody(x, pg.top, pg.bottom, w, { face:gradeFace(d), now });
   ctx.restore();
@@ -2293,13 +2431,16 @@ function drawCrater(pg,d,t,now){
   bodyPath(x, pg.top, pg.bottom, w); ctx.clip();
   ctx.strokeStyle = "rgba(255,255,255,.55)";
   ctx.lineWidth = Math.max(2, w*0.07);
-  ctx.beginPath(); ctx.arc(pg.cx, cut, rr2*1.10, 0, TAU); ctx.stroke();
+  ctx.beginPath(); jagHole(pg.cx, cut, rr2*1.10, rr2*1.03, 12, 7.9); ctx.stroke();
   ctx.restore();
 
   // 분화구 안 (달 표면 실루엣 밖으로 새지 않게 클립)
   ctx.save();
   bodyPath(x, pg.top, pg.bottom, w); ctx.clip();
-  ctx.beginPath(); ctx.arc(pg.cx, cut, rr2, 0, TAU);
+  /* 안쪽으로 페인 깊이(그림자) */
+  ctx.fillStyle = "rgba(20,20,15,.42)";
+  ctx.beginPath(); jagHole(pg.cx, cut+rr2*0.13, rr2*1.02, rr2*0.96, 12, 9.2); ctx.fill();
+  ctx.beginPath(); jagHole(pg.cx, cut, rr2, rr2*0.94, 12, 7.9);
   const gg = ctx.createRadialGradient(pg.cx+rr2*0.18, cut+rr2*0.20, rr2*0.06, pg.cx, cut, rr2);
   gg.addColorStop(0,"#3E4859");
   gg.addColorStop(.58,"#66718A");
@@ -2314,8 +2455,11 @@ function drawCrater(pg,d,t,now){
   // 초록 발광
   ctx.globalAlpha = al*0.45*(0.4+0.6*Math.abs(Math.sin(t*6)));
   ctx.strokeStyle = "#D9FFB8"; ctx.lineWidth = Math.max(1.2, w*0.026);
-  ctx.beginPath(); ctx.arc(pg.cx, cut, rr2*0.92, 0, TAU); ctx.stroke();
+  ctx.beginPath(); jagHole(pg.cx, cut, rr2*0.92, rr2*0.86, 12, 7.9); ctx.stroke();
   ctx.restore();
+
+  /* 분화구에서 갈라지는 균열 */
+  drawCrackFan(pg.cx, cut, w, 0.75, 5, 7.9, rr2*0.95);
 
   // 충격 링 + 튀는 달 먼지
   const rk = clamp((t-0.02)/0.55, 0, 1);
@@ -3060,6 +3204,8 @@ function drawCharacter(c, id, s, t, o){
 }
 
 function charSize(){ const A = S.arena; return clamp(A.w*0.40, 88, 150); }
+/* v4.3.1: 캐릭터·칼이 화면에 그려지는 크기만 13% 축소 (기둥·판정·UI는 그대로) */
+const CHAR_VIS = 0.87;
 
 /* 미리보기 썸네일 · 홈 스와치 공용 */
 function paintSkinIcon(c, id, w, h, now){
@@ -3237,13 +3383,14 @@ function drawBlade(now){
     }else{
       ctx.rotate(ang);
     }
-    ctx.translate(-spec.L*0.18, 0);   // 칼날 가운데가 기준점에 오도록
-    paintKnife(ctx, S.skin, spec.L, spec.T, now);
+    const LV = spec.L*CHAR_VIS;        // 표시 크기만 축소 (판정은 spec.L 그대로)
+    ctx.translate(-LV*0.18, 0);       // 칼날 가운데가 기준점에 오도록
+    paintKnife(ctx, S.skin, LV, LV*0.132, now);
     ctx.restore();
     return;
   }
   /* 캐릭터: 진행 방향으로 몸을 돌리고, 앞끝(부리·주먹)이 기준점에 닿게 */
-  const s = charSize();
+  const s = charSize()*CHAR_VIS;
   const dir = Math.cos(ang) >= 0 ? 1 : -1;
   const slope = Math.atan2(Math.sin(ang), Math.abs(Math.cos(ang)));
   const tilt = clamp(slope*0.55, -0.42, 0.42);
@@ -3265,7 +3412,7 @@ function drawBlade(now){
 
 /* ---------- particles ---------- */
 function addParts(n, x, y, o){
-  const max = LOW ? 26 : 70;
+  const max = LOW ? 34 : 120;
   const sk = SKINS[o.skin||S.skin];
   for(let i=0;i<n;i++){
     if(G.parts.length >= max) break;
@@ -3279,6 +3426,7 @@ function addParts(n, x, y, o){
       color: o.colors ? o.colors[(Math.random()*o.colors.length)|0] : sk.c2,
       shape: o.shape||"dot",
       rot: Math.random()*TAU, vr: (Math.random()-0.5)*10,
+      verts: o.verts||5, rot0: Math.random()*TAU, k: 0.55+Math.random()*0.9,
       grav: o.grav===undefined?0.9:o.grav
     });
   }
@@ -3311,13 +3459,38 @@ function drawParts(){
       ctx.strokeStyle = INK; ctx.lineWidth = 1.1; ctx.stroke();
       ctx.restore();
     }else if(p.shape==="chunk"){
+      /* v4.3.1: 각진 깨진 조각 — 둥근 사각 대신 모서리가 다른 다각형 */
       ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
-      const s2 = p.size;
-      rrLocal(ctx, -s2*0.9, -s2*0.9, s2*1.8, s2*1.8, s2*0.55);
+      const s2 = p.size, n = p.verts||6, ph = p.rot0||0;
+      ctx.beginPath();
+      for(let i=0;i<n;i++){
+        const a = (i/n)*TAU + ph;
+        const rk = 0.72 + Math.abs(Math.sin(i*2.2 + ph))*0.42;
+        const vx = Math.cos(a)*s2*rk, vy = Math.sin(a)*s2*rk*0.92;
+        if(i) ctx.lineTo(vx,vy); else ctx.moveTo(vx,vy);
+      }
+      ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.lineJoin = "round"; ctx.stroke();
       ctx.fillStyle = "rgba(255,255,255,.42)";
-      rrLocal(ctx, -s2*0.66, -s2*0.70, s2*0.72, s2*0.42, s2*0.22); ctx.fill();
+      ctx.beginPath(); ctx.arc(-s2*0.26,-s2*0.30, s2*0.30, 0, TAU); ctx.fill();
+      ctx.restore();
+    }else if(p.shape==="rock"){
+      /* v4.3.1: 각지게 깨진 파편 — 변마다 반지름이 달라 매번 모양이 다르다 */
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      const s2 = p.size*(p.k==null?1:p.k), n = p.verts||5, ph = p.rot0||0;
+      ctx.beginPath();
+      for(let i=0;i<n;i++){
+        const a = (i/n)*TAU + ph;
+        const rk = 0.58 + Math.abs(Math.sin(i*2.7 + ph*1.9))*0.62;
+        const vx = Math.cos(a)*s2*rk, vy = Math.sin(a)*s2*rk*0.88;
+        if(i) ctx.lineTo(vx,vy); else ctx.moveTo(vx,vy);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = INK; ctx.lineWidth = Math.max(1.1, s2*0.20); ctx.lineJoin = "round"; ctx.stroke();
+      ctx.globalAlpha *= .55; ctx.fillStyle = "rgba(255,255,255,.85)";
+      ctx.beginPath(); ctx.arc(-s2*0.22,-s2*0.26, s2*0.26, 0, TAU); ctx.fill();
       ctx.restore();
     }else if(p.shape==="spark"){
       ctx.save(); ctx.globalAlpha = Math.max(0,k)*0.9;
@@ -3424,6 +3597,13 @@ function burstFor(type, x, y, dir, grade){
     addParts(5, x, y, { skin:S.skin, spread:2.2, size:2.0, life:600, shape:"spark", colors:["#FFC93C","#FFFFFF"], grav:.2 });
   } else if(kind==="spoon"){
     addParts(8, x, y, { skin:S.skin, spread:2.4, size:2.6, life:760, shape:"drop", colors:["#FFB6CE","#FF7BA6"], grav:1.4 });
+  }
+  /* --- v4.3.1: 각진 파편 — 부서지는 테마는 크기·모양 제각각인 조각이 돌며 튄다 --- */
+  if(type==="slice"||type==="cheese"||type==="collapse"||type==="milk"||type==="crater"||type==="bone"||type==="burst"){
+    const pw = pillarGeom().w;
+    addParts(LOW?6:8, x, y, { skin:S.skin, spread:4.2, vx:1.2, vy:-.2, size:pw*0.115, life:1250, shape:"rock", verts:5, colors:[sk.base, sk.flesh, sk.deep, sk.light], grav:1.35 });
+    addParts(LOW?3:5, x, y, { skin:S.skin, spread:5.4, vy:-.7, size:pw*0.082, life:1050, shape:"rock", verts:6, colors:[sk.fleshDeep, sk.base, "#FFFFFF"], grav:1.55 });
+    addParts(LOW?2:3, x, y, { skin:S.skin, spread:6.4, vy:-1.2, size:pw*0.052, life:880, shape:"rock", verts:4, colors:[sk.shade, sk.deep, "#FFFFFF"], grav:1.7 });
   }
   if(g==="perfect"){
     addParts(10, x, y, { skin:S.skin, spread:2.6, vy:-1.5, size:2.4, life:900, shape:"star", colors:["#FFC93C","#FFF0A8","#FFFFFF"], grav:.25 });
@@ -3554,6 +3734,37 @@ function drawFlash(){
   ctx.restore();
 }
 
+/* v4.3.1 — 타격 지점의 하얀 임팩트 플래시 + 방사 스파이크 (짧게) */
+function drawImpactFlash(now){
+  const d = G.dmg; if(!d) return;
+  const age = (now - d.t0)/195; if(age >= 1 || age < 0) return;
+  const A = S.arena, pg = pillarGeom();
+  const x = pg.cx + (d.u||0)*pg.w*0.5;
+  const y = clamp(A.y + d.ny*A.h, pg.top+10, pg.bottom-10);
+  const k = 1-age, R = pg.w*(0.62+1.95*age);
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  ctx.globalAlpha = Math.min(1, 1.05*k);
+  const g = ctx.createRadialGradient(x,y,1,x,y,R);
+  g.addColorStop(0,"rgba(255,255,255,1)");
+  g.addColorStop(.26,"rgba(255,255,240,.80)");
+  g.addColorStop(.55,"rgba(255,252,220,.34)");
+  g.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x,y,R,0,TAU); ctx.fill();
+  ctx.globalAlpha = 0.9*k;
+  ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = Math.max(1.4, pg.w*0.036);
+  ctx.lineCap = "round";
+  for(let i=0;i<8;i++){
+    const a = (i/8)*TAU + 0.17 + d.side*0.1, L = pg.w*(0.30+0.60*age)*(i%2?0.62:1);
+    ctx.beginPath();
+    ctx.moveTo(x+Math.cos(a)*pg.w*0.09, y+Math.sin(a)*pg.w*0.09);
+    ctx.lineTo(x+Math.cos(a)*L, y+Math.sin(a)*L);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
 function frame(now){
   const dt = Math.min(64, now - (G.last||now));
   G.last = now;
@@ -3571,15 +3782,30 @@ function frame(now){
 
   drawBG(now);
   if(S.scene !== "result"){
+    /* v4.3.1: 타격 순간의 짧은 기둥·화면 휘들림 */
+    let shx = 0, shy = 0;
+    if(G.shake){
+      const k = (now - G.shake.t0)/G.shake.dur;
+      if(k >= 1) G.shake = null;
+      else{
+        const e = (1-k)*(1-k), a = G.shake.amp;
+        shx = Math.sin(now*0.93)*a*e;
+        shy = Math.cos(now*1.17)*a*e*0.72;
+      }
+    }
+    ctx.save();
+    if(shx || shy) ctx.translate(shx, shy);
     drawArenaFrame(now);
     ctx.save();
     ctx.beginPath(); ctx.rect(A.x-1, A.y-1, A.w+2, A.h+2); ctx.clip();
     drawGhost();
     drawPillar(now);
+    drawImpactFlash(now);
     drawBlade(now);   // 캐릭터·칼 모두 기둥 앞 — 얼굴이 가려지지 않게
     drawParts();
     drawPops(now);
     drawFlash();
+    ctx.restore();
     ctx.restore();
   }
 
@@ -3716,7 +3942,7 @@ function stopRound(t){
   const word = (HIT_WORD[S.skin] || ["","",""])[grade==="perfect"?0:grade==="normal"?1:2];
 
   const fx = fxType();
-  sSnap();
+  if(!contact) sSnap();
   if(contact){
     const cutY = clamp(by, pg.top+22, pg.bottom-22);
     // 실제 닿은 좌표: 캐릭터 앞끝(=기준점)이 기둥 폭 안 어디인가 (-1 왼끝 … 0 중앙 … +1 오른끝)
@@ -3734,6 +3960,7 @@ function stopRound(t){
               grade, u, center, side: u<0?-1:1 };
     burstFor(fx, hitX, cutY, dir, grade);
     G.flash = err<=20 ? .85 : .6;
+    G.shake = { t0:performance.now(), dur: err<=20 ? 320 : 240, amp: (err<=20 ? 7.5 : 4.6)*clamp(pg.w/70,.75,1.25) };
     sHit(fx, S.skin, grade);
     buzz(err<=20 ? 18 : 12);
     popup(word+" "+fmt(err)+"초", hitX, Math.max(S.arena.y+26, cutY-78), err<=20 ? "#7FA611" : INK);
@@ -3744,7 +3971,7 @@ function stopRound(t){
     popup("빗나감", bx, by-24, "#D6403F");
     G.flash = .15;
   }
-  sJudge(err);
+  sJudge(err, contact);
 
   const c = S.challenge, cmp = $("rpCmp"), sub = $("rpSub");
   $("rpBig").textContent = fmt(err);
@@ -4314,7 +4541,7 @@ function boot(){
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>resize()).catch(()=>{});
   setTimeout(resize, 300);
   setTimeout(resize, 1000);
-  if(window.__nxQA){ window.__ddal = { S, G, pathAt, crossError, MODES, SKINS, FXS, ROUND_GAPS, setRounds, buildUrl, parseChallenge, skinFx, qaImpact, _dbg:{ drawSlice, drawBurst, drawMelt, drawChip, drawGlam, drawPillar, drawBody, drawCharacter, drawHumanFace, pillarGeom, drawBG, paintKnife, paintSkinIcon, charSize, sHit, unlockAudio, sJudge, sFinale, sSnap, sPop, sRoundPop, sCopyDone, sLaunch, sTurnTick, sWhoosh, audioProbe, bgmTick,
+  if(window.__nxQA){ window.__ddal = { S, G, pathAt, crossError, MODES, SKINS, FXS, ROUND_GAPS, setRounds, buildUrl, parseChallenge, skinFx, qaImpact, _dbg:{ drawSlice, drawBurst, drawMelt, drawChip, drawGlam, drawPillar, drawBody, drawCharacter, drawHumanFace, pillarGeom, drawBG, paintKnife, paintSkinIcon, charSize, burstFor, jagHole, drawCrackFan, drawImpactFlash, charVis:()=>CHAR_VIS, sHit, unlockAudio, sJudge, sFinale, sSnap, sPop, sRoundPop, sCopyDone, sLaunch, sTurnTick, sWhoosh, audioProbe, bgmTick,
     getAudio:()=>actx?{state:actx.state, sr:actx.sampleRate}:null,
     nodes:()=>({actx, master:AMAST, bgm:ABGM, sfx:ASFX, comp:ACOMP}),
     bgm:()=>({on:BGM.on, scene:BGM.scene, step:BGM.step, level:BGM.level, bus:ABGM?+ABGM.gain.value.toFixed(3):0, timer:!!BGM.timer}) } }; }
