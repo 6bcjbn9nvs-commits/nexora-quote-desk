@@ -49,6 +49,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nexoralabs.kr/"/>
   </url>
   <url>
+    <loc>https://nexoralabs.kr/vs/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nexoralabs.kr/privacy/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
