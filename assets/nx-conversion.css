@@ -13,7 +13,7 @@ input,select,textarea{font-size:16px}
 .nexora-faq summary{min-height:44px;cursor:pointer;font-weight:700}
 .nexora-sticky-cta{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;display:none;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;background:#111;color:#fff;border-radius:14px;box-shadow:0 8px 30px rgb(0 0 0/.25)}
 .nexora-sticky-cta a{color:inherit;font-weight:700;white-space:nowrap}
-.nexora-vs-banner{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;background:#111;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgb(0 0 0/.25)}
+.nexora-vs-banner{position:fixed;right:12px;top:max(12px,env(safe-area-inset-top));z-index:9999;background:#111;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgb(0 0 0/.25)}
 @media(max-width:720px){.nexora-cta-row>*{flex:1 1 100%}.nexora-sticky-cta{display:flex}.nexora-vs-banner{font-size:13px;padding:9px 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 @page{size:A4;margin:12mm}
