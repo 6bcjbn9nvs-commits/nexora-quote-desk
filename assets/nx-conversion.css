@@ -1,0 +1,20 @@
+/* Nexora conversion patch 2026-12-19: mobile accessibility + print (merged after page styles) */
+html{-webkit-text-size-adjust:100%}
+img,svg,video{max-width:100%;height:auto}
+:focus-visible{outline:3px solid #005fcc;outline-offset:3px}
+input,select,textarea{font-size:16px}
+.nexora-demo-cta,.nexora-faq{max-width:1080px;margin:32px auto;padding:28px 20px}
+.nexora-demo-cta{background:#f6f8ff;border:1px solid #dbe4ff;border-radius:18px}
+.nexora-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.nexora-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border:1px solid currentColor;border-radius:10px;text-decoration:none;font-weight:700}
+.nexora-btn-primary{background:#111;color:#fff}
+.nexora-trust-note{line-height:1.7}
+.nexora-faq details{border-top:1px solid #ddd;padding:14px 0}
+.nexora-faq summary{min-height:44px;cursor:pointer;font-weight:700}
+.nexora-sticky-cta{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;display:none;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;background:#111;color:#fff;border-radius:14px;box-shadow:0 8px 30px rgb(0 0 0/.25)}
+.nexora-sticky-cta a{color:inherit;font-weight:700;white-space:nowrap}
+.nexora-vs-banner{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;background:#111;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgb(0 0 0/.25)}
+@media(max-width:720px){.nexora-cta-row>*{flex:1 1 100%}.nexora-sticky-cta{display:flex}.nexora-vs-banner{font-size:13px;padding:9px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@page{size:A4;margin:12mm}
+@media print{.no-print,nav,footer,.nexora-sticky-cta,.nexora-vs-banner,.nexora-demo-cta{display:none!important}table{display:table;overflow:visible}tr,.quote-total,.signature-block{break-inside:avoid}a{color:inherit;text-decoration:none}body.nx-locked *{visibility:hidden!important}}
