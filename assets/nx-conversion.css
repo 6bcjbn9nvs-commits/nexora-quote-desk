@@ -1,6 +1,6 @@
 /* Nexora conversion patch 2026-12-19: mobile accessibility + print (merged after page styles) */
 html{-webkit-text-size-adjust:100%}
-img,svg,video{max-width:100%;height:auto}
+img{max-width:100%}
 :focus-visible{outline:3px solid #005fcc;outline-offset:3px}
 input,select,textarea{font-size:16px}
 .nexora-demo-cta,.nexora-faq{max-width:1080px;margin:32px auto;padding:28px 20px}
