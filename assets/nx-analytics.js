@@ -226,7 +226,7 @@
     window.nexoraTrack=track;
       var path=location.pathname;
         if(path.indexOf('/lite-')===0)track('lite_view',{product:path});
-          if(path.indexOf('/vs/')===0)track('vs_view',{});
+          if(path.indexOf('/vs/')===0)track('vs_view',{});var vb=document.querySelector('.nexora-vs-banner');if(vb&&vb.parentNode!==document.body)document.body.appendChild(vb);
             var started=false,completed=false;
               document.addEventListener('input',function(e){if(started)return;if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){started=true;track('calc_start',{product:path});}},true);
                 document.addEventListener('click',function(e){
