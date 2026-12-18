@@ -219,3 +219,26 @@
     send('accordion_toggle', { row: d.id || '', state: d.open ? 'open' : 'close', page_lang: pageLang() });
   }, true);
 })();
+
+/* Conversion events 2026-12-19: existing GA4 tag only; no personal data, amounts, or company names. */
+(function(){
+  function track(name,params){var payload=Object.assign({page_path:location.pathname},params||{});if(typeof window.gtag==='function')window.gtag('event',name,payload);window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:name},payload));}
+    window.nexoraTrack=track;
+      var path=location.pathname;
+        if(path.indexOf('/lite-')===0)track('lite_view',{product:path});
+          if(path.indexOf('/vs/')===0)track('vs_view',{});
+            var started=false,completed=false;
+              document.addEventListener('input',function(e){if(started)return;if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){started=true;track('calc_start',{product:path});}},true);
+                document.addEventListener('click',function(e){
+                    var el=e.target.closest?e.target.closest('[data-nexora-event]'):null;
+                        if(el){track(el.getAttribute('data-nexora-event'),{cta_location:el.getAttribute('data-nexora-location')||'unknown'});return;}
+                            var a=e.target.closest?e.target.closest('a,button'):null;if(!a)return;
+                                var text=(a.textContent||'').trim();var href=a.href||'';
+                                    if(/예시 견적|샘플|sample|example/i.test(text)){track('sample_load',{product:path});if(!started){started=true;track('calc_start',{product:path});}if(!completed){completed=true;setTimeout(function(){track('calc_complete',{product:path,method:'sample'});},300);}}
+                                        else if(/데모|demo/i.test(text))track('demo_request_click',{cta_location:path});
+                                            else if(/kmong|gumroad/i.test(href)||/구매|주문|buy|purchase/i.test(text))track('purchase_click',{link_domain:a.hostname||location.hostname});
+                                                else if(href.indexOf('/b2b/')>-1||/forms\.gle|docs\.google\.com\/forms/.test(href))track('b2b_consult_click',{cta_location:path});
+                                                    else if(/게임 시작|start/i.test(text)&&path.indexOf('/vs/')===0)track('vs_game_start',{});
+                                                      },true);
+                                                      })();
+                                                      
