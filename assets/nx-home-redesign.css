@@ -61,6 +61,16 @@ body{background:linear-gradient(rgba(21,42,68,.045) 1px,transparent 1px),linear-
 .shot-bar{background:var(--ink);color:#dbe4f0}.shot img{display:block;width:100%;height:auto}
 .ba{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow-s)}
 
+/* Post-deploy contrast fixes */
+.hd-en{background:transparent!important;color:#dbe4f0!important}
+.ft .bname,.ft .brand{color:#fff!important}
+.nexora-demo-cta{padding:84px 24px!important}
+.nexora-demo-cta .btn.ghost{color:#fff!important;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.06)}
+.nexora-faq{padding-inline:24px}
+.nexora-faq details{padding:0 22px}
+.nexora-faq details p{padding-bottom:20px}
+@media(max-width:640px){.nexora-demo-cta{padding:56px 18px!important}.nexora-faq{padding-inline:18px}}
+
 /* Legacy token + detail unification */
 :root{--text:#2c3d55;--soft2:#efe6d6;--brand-l:#c9973f;--tint:#f7ecd4;--tint2:#fbf3df;--tline:#e0cfa5;--amber:#96650f;--amber-t:#f7ecd4;--amber-l:#e4c57e;--red-l:#f0b7ae;--line2:#cfc2a8;--r-xl:18px;--r-lg:16px;--r-md:13px;--maxw:1180px}
 .wrap{width:auto;max-width:1180px;padding-inline:24px}
