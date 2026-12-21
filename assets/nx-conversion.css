@@ -18,3 +18,12 @@ input,select,textarea{font-size:16px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 @page{size:A4;margin:12mm}
 @media print{.no-print,nav,footer,.nexora-sticky-cta,.nexora-vs-banner,.nexora-demo-cta{display:none!important}table{display:table;overflow:visible}tr,.quote-total,.signature-block{break-inside:avoid}a{color:inherit;text-decoration:none}body.nx-locked *{visibility:hidden!important}}
+/* 2026-12-21 conversion fix: Lite sample/items first, demo mailto, B2B pilot note */
+html[lang="ko"] body[data-tier="lite"] .col-main{display:flex;flex-direction:column}
+html[lang="ko"] body[data-tier="lite"] #cardItems{order:-1}
+.nexora-sample-cta{min-height:52px;padding:14px 20px;font-size:17px;font-weight:800}
+.nexora-demo-mailto{min-height:52px}
+.nexora-pilot-note{display:block;margin:12px 0;padding:12px 14px;border:1px solid #dbe4ff;border-radius:12px;background:#f6f8ff;line-height:1.65;font-size:15px}
+.nexora-result-demo{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.nexora-result-demo .nexora-btn{flex:1 1 100%}
+@media print{html[lang="ko"] body[data-tier="lite"] .col-main{display:none!important}.nexora-result-demo,.nexora-pilot-note{display:none!important}}
