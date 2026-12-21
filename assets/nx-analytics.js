@@ -1,7 +1,7 @@
 /* Nexora Labs — 이용 흐름 계측 (GA4 + Microsoft Clarity)
    목적: 방문자가 어느 화면·어느 버튼에서 멈추고 이탈하는지 실측.
    원칙: 입력한 값(금액·상호·이름·이메일)은 전혀 읽지 않고 전송하지 않는다. 이벤트 이름·위치만 보낸다.
-   계산기 퍼널(/lite-en/, /lite-ko/): estimate_start → estimate_complete → estimate_print_click / gumroad_click */
+   계산기 퍼널(/lite-en/, /lite-ko/): calc_start → calc_complete → estimate_print_click / purchase_click */
 (function () {
   if (window.__nxAnalytics) return;
   window.__nxAnalytics = 1;
@@ -92,17 +92,17 @@
         var p = {
           cta_kind: kind,
           cta_section: sectionOf(a),
-          cta_label: label(a),
+          
           page_lang: pageLang()
         };
         var v = utmContent(href);
         if (v) p.cta_variant = v;
-        send('cta_click', p);
+        var conv = a.getAttribute('data-nexora-event') || (kind.indexOf('buy_') === 0 || kind === 'kmong' ? 'purchase_click' : kind === 'soomgo' ? 'demo_request_click' : kind === 'b2b_form' ? 'b2b_consult_click' : ''); if (conv) { if (conv !== 'sample_load') send(conv, { page_path: location.pathname, source_page: location.pathname, cta_kind: kind, cta_section: p.cta_section, page_lang: p.page_lang }); } else { send('cta_click', p); }
         /* 유료 Kit/Pro/Lite로 나가는 클릭은 페이지와 상관없이 별도 전환 이벤트로도 남긴다.
-           (예전에는 계산기 페이지에서만 보내서 /, /kit-*, /b2b/의 구매 클릭이 gumroad_click에
+           (예전에는 계산기 페이지에서만 보내서 /, /kit-*, /b2b/의 구매 클릭이 purchase_click에
             하나도 잡히지 않았다 — 28일 0건의 원인) */
-        if (kind.indexOf('buy_') === 0) {
-          send('gumroad_click', {
+        if (false) { /* purchase_click로 통일 */
+          send('purchase_click', {
             product: kind.replace('buy_', ''),
             cta_section: p.cta_section,
             cta_variant: p.cta_variant || '',
@@ -126,9 +126,9 @@
     if (!calculatorPage()) return;
 
     var demo = t.closest('#btnDemoTop,#btnDemoFill');
-    if (demo) { startEstimate('demo'); return; }
+    if (demo) { if (once('sample_load')) send('sample_load', { page_path: location.pathname, source_page: location.pathname, page_lang: pageLang() }); startEstimate('demo'); return; }
     var sample = t.closest('#btnSample,#btnSampleAgain');
-    if (sample) { startEstimate('sample'); return; }
+    if (sample) { if (once('sample_load')) send('sample_load', { page_path: location.pathname, source_page: location.pathname, page_lang: pageLang() }); startEstimate('sample'); return; }
     var basic = t.closest('#btnBasic');
     if (basic) { startEstimate('basic_items'); return; }
 
@@ -153,7 +153,7 @@
     }
     if (t.closest && t.closest('#itemRows')) {
       if (once('first_item')) {
-        var f = t.id || t.name || t.placeholder || t.getAttribute('aria-label') || '';
+        var f = t.id || t.name || '';
         send('first_item_input', { field: String(f).slice(0, 40), page_lang: pageLang() });
       }
       startEstimate('item_input');
@@ -183,14 +183,14 @@
     return /[1-9]/.test((el.textContent || '').replace(/[^0-9]/g, ''));
   }
 
-  function startEstimate(source) {
+  if (/\/lite(-ko|-en)?\//.test(location.pathname) && once('lite_view')) { send('lite_view', { page_path: location.pathname, source_page: location.pathname, page_lang: pageLang() }); } function startEstimate(source) {
     if (!calculatorPage()) return;
-    if (!once('estimate_start')) return;
-    send('estimate_start', { source: source, page_lang: pageLang() });
+    if (!once('calc_start')) return;
+    send('calc_start', { source: source, page_lang: pageLang() });
     watchComplete();
   }
 
-  // 계산 결과(합계)가 처음으로 0이 아니게 되는 순간 1회만 estimate_complete
+  // 계산 결과(합계)가 처음으로 0이 아니게 되는 순간 1회만 calc_complete
   function watchComplete() {
     if (window.__nxCompleteArmed) return;
     window.__nxCompleteArmed = 1;
@@ -201,7 +201,7 @@
       if (fired || !hasResult(el)) return;
       fired = true;
       var rows = document.querySelectorAll("#itemRows tr").length;
-      send('estimate_complete', { page_lang: pageLang(), rows: rows });
+      send('calc_complete', { page_lang: pageLang(), rows: rows });
       if (mo && mo.disconnect) mo.disconnect();
     }
     var mo = null;
@@ -220,25 +220,3 @@
   }, true);
 })();
 
-/* Conversion events 2026-12-19: existing GA4 tag only; no personal data, amounts, or company names. */
-(function(){
-  function track(name,params){var payload=Object.assign({page_path:location.pathname},params||{});if(typeof window.gtag==='function')window.gtag('event',name,payload);window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:name},payload));}
-    window.nexoraTrack=track;
-      var path=location.pathname;
-        if(path.indexOf('/lite-')===0)track('lite_view',{product:path});
-          if(path.indexOf('/vs/')===0)track('vs_view',{});var vb=document.querySelector('.nexora-vs-banner');if(vb&&vb.parentNode!==document.body)document.body.appendChild(vb);
-            var started=false,completed=false;
-              document.addEventListener('input',function(e){if(started)return;if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){started=true;track('calc_start',{product:path});}},true);
-                document.addEventListener('click',function(e){
-                    var el=e.target.closest?e.target.closest('[data-nexora-event]'):null;
-                        if(el){track(el.getAttribute('data-nexora-event'),{cta_location:el.getAttribute('data-nexora-location')||'unknown'});return;}
-                            var a=e.target.closest?e.target.closest('a,button'):null;if(!a)return;
-                                var text=(a.textContent||'').trim();var href=a.href||'';
-                                    if(/예시 견적|샘플|sample|example/i.test(text)){track('sample_load',{product:path});if(!started){started=true;track('calc_start',{product:path});}if(!completed){completed=true;setTimeout(function(){track('calc_complete',{product:path,method:'sample'});},300);}}
-                                        else if(/데모|demo/i.test(text))track('demo_request_click',{cta_location:path});
-                                            else if(/kmong|gumroad/i.test(href)||/구매|주문|buy|purchase/i.test(text))track('purchase_click',{link_domain:a.hostname||location.hostname});
-                                                else if(href.indexOf('/b2b/')>-1||/forms\.gle|docs\.google\.com\/forms/.test(href))track('b2b_consult_click',{cta_location:path});
-                                                    else if(/게임 시작|start/i.test(text)&&path.indexOf('/vs/')===0)track('vs_game_start',{});
-                                                      },true);
-                                                      })();
-                                                      
