@@ -22,7 +22,7 @@
   gtag("config", "G-RQG9XZQW8C");
 })();
 </script>
-<link rel="stylesheet" href="/assets/nx-conversion.css"><script src="/assets/nx-analytics.js" defer></script>
+<link rel="stylesheet" href="/assets/nx-conversion.css?v=20261221"><script src="/assets/nx-analytics.js?v=20261221" defer></script>
 <script>window.__nxErr=[];window.addEventListener("error",function(e){window.__nxErr.push(String((e&&e.message)||e));});window.addEventListener("unhandledrejection",function(e){window.__nxErr.push("promise:"+String(e&&e.reason));});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src data: blob: https://www.googletagmanager.com https://*.google-analytics.com; font-src data:; media-src 'none'; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
@@ -719,7 +719,7 @@ body[data-paper="letter"] #pageRule{}
       <h1 id="writeTitle">새 견적서</h1>
       <p class="lede">원가를 넣고 목표 마진을 정하면 판매 단가가 채워지고, 얼마까지 깎아도 되는지 바닥선이 함께 계산됩니다.</p>
       <div class="hero-cta">
-        <button class="btn demo" type="button" id="btnDemoFill">
+        <button class="btn demo nexora-sample-cta" type="button" id="btnDemoFill" data-nexora-event="sample_load">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
           예시 견적 불러오기 · 샘플로 3초 체험
         </button>
@@ -738,7 +738,7 @@ body[data-paper="letter"] #pageRule{}
     <div class="col-main">
       <section class="card" id="cardCompany">
         <div class="card-head">
-          <div class="card-title"><span class="step">1</span><h2>우리 업체 정보</h2></div>
+          <div class="card-title"><span class="step">2</span><h2>우리 업체 정보</h2></div>
           <span class="hint">한 번 입력하면 이 브라우저에 저장됩니다</span>
         </div>
         <div class="grid g3">
@@ -763,7 +763,7 @@ body[data-paper="letter"] #pageRule{}
 
       <section class="card" id="cardCustomer">
         <div class="card-head">
-          <div class="card-title"><span class="step">2</span><h2>고객 · 현장</h2></div>
+          <div class="card-title"><span class="step">3</span><h2>고객 · 현장</h2></div>
           <span class="hint" id="customerHint">견적서에 그대로 들어갑니다</span>
         </div>
         <div class="grid">
@@ -787,7 +787,7 @@ body[data-paper="letter"] #pageRule{}
 
       <section class="card" id="cardItems">
         <div class="card-head">
-          <div class="card-title"><span class="step">3</span><h2>품목 · 원가</h2></div>
+          <div class="card-title"><span class="step">1</span><h2>품목 · 원가</h2></div>
           <span class="count-pill" id="lineCount">1 / 12줄</span>
         </div>
         <div class="table-scroll">
@@ -867,7 +867,7 @@ body[data-paper="letter"] #pageRule{}
           </ul>
           <div class="sig-chip unknown" id="sigChip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span id="sigText">원가를 입력하면 마진을 판단합니다</span></div>
           
-          <div class="warn" id="warn"></div>
+          <div class="warn" id="warn"></div><div class="nexora-result-demo"><a class="nexora-btn nexora-btn-primary nexora-demo-mailto" data-nexora-event="demo_request_click" href="mailto:nexoralabs.kr@gmail.com?subject=%5BNexora%20데모%20신청%5D%20업체명%3A&amp;body=안녕하세요.%20Nexora%20Quote%20Desk%20데모%20신청합니다.%0A%0A업체명%3A%20%0A담당자%20연락처%3A%20%0A자주%20쓰는%20품목%205개%3A%0A1.%20%0A2.%20%0A3.%20%0A4.%20%0A5.%20%0A현재%20견적%20방식%3A%20%0A희망%20연락%20시간%3A%20">이메일로 데모 신청하기</a></div>
           <div class="side-actions">
             <button class="btn sm" type="button" id="btnCopyMsg">문자 요약 복사</button>
             <button class="btn sm" type="button" id="btnPrint2">인쇄 / PDF</button>
@@ -924,7 +924,7 @@ body[data-paper="letter"] #pageRule{}
 
     <div class="preview-block">
       <div class="preview-head">
-       <section class="nexora-demo-cta"><h2>계산 결과를 확인하셨나요?</h2><p>자주 쓰는 품목 5개로 업체명과 서식이 들어간 예시 화면을 먼저 확인해 보세요.</p><div class="nexora-cta-row"><a class="nexora-btn nexora-btn-primary" href="https://soomgo.com/profile/users/19533701" target="_blank" rel="noopener" data-nexora-event="demo_request_click" data-nexora-location="lite_complete">우리 업체 품목으로 데모 받기</a></div></section><h2>견적서 미리보기</h2>
+       <section class="nexora-demo-cta"><h2>계산 결과를 확인하셨나요?</h2><p>자주 쓰는 품목 5개로 업체명과 서식이 들어간 예시 화면을 먼저 확인해 보세요.</p><div class="nexora-cta-row"><a class="nexora-btn nexora-btn-primary nexora-demo-mailto" data-nexora-event="demo_request_click" href="mailto:nexoralabs.kr@gmail.com?subject=%5BNexora%20데모%20신청%5D%20업체명%3A&amp;body=안녕하세요.%20Nexora%20Quote%20Desk%20데모%20신청합니다.%0A%0A업체명%3A%20%0A담당자%20연락처%3A%20%0A자주%20쓰는%20품목%205개%3A%0A1.%20%0A2.%20%0A3.%20%0A4.%20%0A5.%20%0A현재%20견적%20방식%3A%20%0A희망%20연락%20시간%3A%20">이메일로 데모 신청하기</a><a class="nexora-btn" data-nexora-event="demo_request_click" href="https://soomgo.com/profile/users/19533701" target="_blank" rel="noopener" data-nexora-event="demo_request_click" data-nexora-location="lite_complete">우리 업체 품목으로 데모 받기</a></div></section><h2>견적서 미리보기</h2>
         <div class="tools">
           
           <label class="sr" for="paperSize">용지</label>
